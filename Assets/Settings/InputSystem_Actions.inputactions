@@ -1048,6 +1048,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleAutoSlash",
+                    "type": "Button",
+                    "id": "b1b2c3d4-1111-4222-8333-123456789007",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1213,6 +1222,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c1b2c3d4-1111-4222-8333-123456789026",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "MultiTap(tapCount=2)",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ToggleAutoSlash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

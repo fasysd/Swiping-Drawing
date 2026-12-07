@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: KappaGreen_Override
+  m_Controller: {fileID: 9100000, guid: acee3777f10f02a498583dab98ec0228, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 9ba107f6a9f268946b57c8659c86a5e2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9ba107f6a9f268946b57c8659c86a5e2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5c02e0ddc13fa6c4c81e85bb1ad6c7a8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5c02e0ddc13fa6c4c81e85bb1ad6c7a8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: e97f1de2fcf111b4787304a41026cacc, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e97f1de2fcf111b4787304a41026cacc, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 873f644133ac9c940b9f06f9bc593705, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 873f644133ac9c940b9f06f9bc593705, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: de3ae319151eb3a42a30e1cc8a9b474d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: de3ae319151eb3a42a30e1cc8a9b474d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: cae8f9f890467ee468dd5c98d7bc4b1c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: cae8f9f890467ee468dd5c98d7bc4b1c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6757697e31e7b624fb603ec49732b0a0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6757697e31e7b624fb603ec49732b0a0, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f8742f4840a4fd74c87a868a4d712c38, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f8742f4840a4fd74c87a868a4d712c38, type: 2}

@@ -1763,7 +1763,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 6, z: -12.9}
+  FollowOffset: {x: 0, y: 6, z: -15}
 --- !u!114 &886483245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1788,7 +1788,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 40
+    FieldOfView: 50
     OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -1816,7 +1816,7 @@ Transform:
   m_GameObject: {fileID: 886483243}
   serializedVersion: 2
   m_LocalRotation: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  m_LocalPosition: {x: 0, y: 6, z: -12.9}
+  m_LocalPosition: {x: 0, y: 6, z: -15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3778,7 +3778,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 40
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: 0
@@ -3845,7 +3845,7 @@ Transform:
   m_GameObject: {fileID: 1547590566}
   serializedVersion: 2
   m_LocalRotation: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  m_LocalPosition: {x: 0, y: 6, z: -12.9}
+  m_LocalPosition: {x: 0, y: 6, z: -15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3865,6 +3865,7 @@ GameObject:
   - component: {fileID: 1577198817}
   - component: {fileID: 1577198816}
   - component: {fileID: 1577198815}
+  - component: {fileID: 1577198820}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -4012,9 +4013,43 @@ MonoBehaviour:
   _playerExperience: {fileID: 1308801917}
   _slashHitbox: {fileID: 522796223}
   _gameplayCamera: {fileID: 1547590567}
+  _drawingController: {fileID: 1577198817}
   _slashAction: {fileID: 7267193998432326983, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _toggleAutoSlashAction: {fileID: 3447032090407299249, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _pointerPositionAction: {fileID: 988142338490662929, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _slashHeightOffset: 0.2
+--- !u!114 &1577198820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577198813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e77e8952a5df23b46b8c0a9536ed6391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemySpawner
+  _matchStateController: {fileID: 1577198814}
+  _playerTransform: {fileID: 1308801921}
+  _playerHealth: {fileID: 1308801918}
+  _playerExperience: {fileID: 1308801917}
+  _enemyPrefabs:
+  - {fileID: 3978025593673503286, guid: e6cde1060947c974f92a0ac2eb3344af, type: 3}
+  - {fileID: 1432613642810797274, guid: 4ca54f451500a7047b52217591b66b02, type: 3}
+  - {fileID: 2474618142175074171, guid: 2549f347e75577745a78a938f2f7fece, type: 3}
+  - {fileID: 4169684964735395728, guid: b57056578cc445b4993fa54b5aef778c, type: 3}
+  - {fileID: 724464370487267598, guid: 47fc1cd0374cb8e409e956ec3b468d27, type: 3}
+  - {fileID: 6855185985188651446, guid: 7a22257cb27db2a419bbddd4d7f1e23f, type: 3}
+  - {fileID: 6575965723226085218, guid: 6cbe10ec92c747046bf9d819c4caa2b3, type: 3}
+  - {fileID: 5747378008624974521, guid: 0a3db514c5275844fb8ac43d5e4d494e, type: 3}
+  _minRadius: 6
+  _maxRadius: 11
+  _minEnemy: 4
+  _maxEnemy: 14
+  _baseSpawnInterval: 2.5
+  _startingEnemyLevel: 1
+  _eliteChance: 0.1
 --- !u!1 &1600521158
 GameObject:
   m_ObjectHideFlags: 0

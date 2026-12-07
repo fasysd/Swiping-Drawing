@@ -12,26 +12,30 @@
 
 ```text
 Assets/_Project/
+├── Animations/
+│   ├── Player/                 # 8 clip (Idle/Run 4 hướng) + PlayerAnimator.controller
+│   └── Enemies/                # EnemyBaseAnimator.controller + thư mục con cho 8 quái (8 clip + AnimatorOverrideController)
+├── Editor/                     # CharacterAnimationSetupTool, MonsterAnimationSetupTool, GameplaySceneSetupTool
 ├── Materials/                  # Material 2.5D Sprite Lit (Alpha Clipping, Cast/Receive Shadows), Ground, Trail
 ├── Prefabs/
 │   ├── Player/                 # Player.prefab, SlashHitbox.prefab
 │   ├── Skills/                 # 5 Prefab kỹ năng Vẽ độc lập (InkWard, TriBladeSeal, ThunderstrikeZ, AstralStarfall, InkSingularity)
-│   ├── Enemies/                # DummyEnemy.prefab
+│   ├── Enemies/                # DummyEnemy.prefab, EnemyProjectile.prefab + 8 Prefab Quái thường
 │   └── UI/                     # GameplayCanvas.prefab, BuffCardItem.prefab
 ├── ScriptableObjects/
 │   ├── Player/                 # DefaultPlayerStatsConfig.asset
 │   ├── Gestures/               # 5 GestureTemplateSO (Circle, Triangle, ZShape, Star, Ampersand)
 │   ├── Skills/                 # 5 DrawSkillDataSO
 │   ├── Buffs/                  # 11 StatBuffCardSO + 5 SkillBuffCardSO + 1 RerollUtilityCardSO
-│   └── Enemies/                # DummyEnemyBaseStats.asset
+│   └── Enemies/                # DummyEnemyBaseStats.asset + 8 EnemyBaseStatsSO cho Quái thường
 ├── Scripts/
 │   ├── Core/                   # MatchState, MatchStateController, CombatFormula, XZPlanePointerUtility
 │   ├── Combat/                 # IDamageable, IStatusReceiver, DamagePayload, DamageResult
-│   ├── Player/                 # PlayerStatsConfigSO, PlayerStats, PlayerHealthAndShield, PlayerInk, PlayerExperience, PlayerMovement
+│   ├── Player/                 # PlayerStatsConfigSO, PlayerStats, PlayerHealthAndShield, PlayerInk, PlayerExperience, PlayerMovement, CharacterAnimatorController
 │   ├── Drawing/                # GestureTemplateSO, DollarOneRecognizer, DrawingController, DrawTrailView
 │   ├── Skills/                 # DrawSkillDataSO, SkillCastContext, DrawSkillInstanceBase, DrawSkillExecutor + 5 Skill Scripts
 │   ├── Buffs/                  # BuffCardCategory, BuffCardSO, StatBuffCardSO, SkillBuffCardSO, RerollUtilityCardSO, BuffDeckController
-│   ├── Enemies/                # EnemyBaseStatsSO, DummyEnemy
+│   ├── Enemies/                # EnemyBaseStatsSO, DummyEnemy, EnemyController, EnemyMovement, EnemyAttackRangeSensor, EnemyAttackLungeMotion, EnemyAttackBehaviourBase, EnemyMeleeLungeAttack, EnemyRangedShotAttack, EnemyProjectile
 │   └── UI/                     # GameplayHudController, BuffSelectionUI, BuffCardItemView, GameOverUI
 └── Shaders/                    # (Tùy chọn) Custom Sprite 2.5D Shadow/Outline Shader
 ```
@@ -45,7 +49,7 @@ Assets/_Project/
    - Bật **Shadows** trên URP Asset và `Directional Light` trong Scene.
    - Tạo Material dùng shader `Universal Render Pipeline/Lit` hoặc `URP/Simple Lit` bật **Alpha Clipping** + `Cast Shadows = On` + `Receive Shadows = On` cho SpriteRenderer 2.5D (cây, đá, nhân vật, quái dựng đứng vuông góc mặt phẳng `XZ`).
 2. **Camera 3D (Cinemachine):**
-   - Dùng `CinemachineCamera` theo dõi `Player` với góc nghiêng cố định nhìn xuống mặt phẳng `XZ`: `Rotation = (25°, 0°, 0°)`, `CinemachineFollow.FollowOffset = (0, 6, -12.9)`, `Main Camera FOV = 40`. Depth Buffer (Z-Buffer) tự xử lý che khuất, **không** cần script sort theo trục Y.
+   - Dùng `CinemachineCamera` theo dõi `Player` với góc nghiêng cố định nhìn xuống mặt phẳng `XZ`: `Rotation = (25°, 0°, 0°)`, `CinemachineFollow.FollowOffset = (0, 6, -15)`, `TrackerSettings.PositionDamping = (1, 1, 1)`, `Main Camera FOV = 50`. Depth Buffer (Z-Buffer) tự xử lý che khuất, **không** cần script sort theo trục Y.
 3. **Physics 3D Layers & Collision Matrix:**
    - Khai báo các Layer: `Player`, `Enemy`, `PlayerAttack` (Slash & Draw Skill Triggers), `Ground`, `Obstacle`.
    - Bật va chạm `PlayerAttack ↔ Enemy`, `Player ↔ Obstacle`, `Enemy ↔ Obstacle`; tắt các cặp không cần thiết để tối ưu hiệu năng.
@@ -54,6 +58,7 @@ Assets/_Project/
      - `Move` (`Value` / `Vector2`): WASD / Arrow Keys.
      - `PointerPosition` (`Value` / `Vector2`): `<Pointer>/position`.
      - `Slash` (`Button`): `<Mouse>/leftButton`.
+     - `ToggleAutoSlash` (`Button` với Interaction `MultiTap(tapCount=2)`): `<Mouse>/leftButton` (Double Click chuột trái bật/tắt chém thường liên tục).
      - `Draw` (`Button`): `<Mouse>/rightButton`.
      - `OpenBuffUI` (`Button`): `<Keyboard>/tab` hoặc `<Keyboard>/e`.
      - `Pause` (`Button`): `<Keyboard>/escape`.
@@ -177,8 +182,10 @@ Mỗi component chỉ phụ trách 1 nhiệm vụ, nhận tham chiếu qua `[Ser
 
 - **`ManualSlashController`:**
   - Khi nhấn giữ `Slash` (Chuột trái) ở trạng thái `Playing`: kích hoạt `SlashHitbox`, di chuyển `SlashHitbox.transform.position` theo tọa độ chuột chiếu xuống mặt phẳng `XZ` (`XZPlanePointerUtility`).
+  - Hỗ trợ chế độ **AutoSlash** qua `ToggleAutoSlash` (Double Click chuột trái): bật/tắt trạng thái chém thường liên tục mà không cần giữ chuột trái (logic va chạm giữ nguyên như vuốt thủ công).
+  - Lắng nghe `DrawingController.OnDrawingStateChanged`: khi người chơi đang Vẽ (`IsDrawing == true`) thì tạm tắt `SlashHitbox`; khi Vẽ xong, nếu trước đó đang bật `AutoSlash` thì tự động khôi phục lại chém liên tục.
   - Mỗi lần bắt đầu 1 nhát vuốt mới, gọi `SlashHitbox.BeginStroke(...)` truyền `ATK`, `CritChance`, `CritDamage`, `PlayerLevel`.
-  - Khi thả chuột trái (hoặc rời trạng thái `Playing`): gọi `SlashHitbox.EndStroke()` để tắt Collider.
+  - Khi thả chuột trái (nếu không bật `AutoSlash`) hoặc rời trạng thái `Playing`: gọi `SlashHitbox.EndStroke()` để tắt Collider.
 - **`SlashHitbox`:**
   - Gắn 3D `SphereCollider` / `CapsuleCollider` (`isTrigger = true`) + `Rigidbody` (`isKinematic = true`) + `TrailRenderer`.
   - Trong `OnTriggerEnter(Collider other)`:
@@ -292,6 +299,47 @@ Vì quái thật chưa có thiết kế cụ thể, `DummyEnemy` đóng vai trò
 
 ---
 
+### 3.7.2. Hệ thống Quái vật Thường (`Scripts/Enemies/` & `Editor/MonsterAnimationSetupTool.cs`)
+
+Áp dụng cho **8 quái vật thường** trong `Assets/_Sprites/Monsters/` (6 Cận chiến: `KappaGreen`, `KappaRed`, `Larva`, `Larva2`, `Mollusc`, `Mollusc2`; 2 Tầm xa: `LanternGreen`, `LanternRed`).
+
+#### A. Tự động hóa Animation Clip & Animator (`MonsterAnimationSetupTool.cs`)
+- **Đầu vào:** Tự động quét 8 thư mục con trong `Assets/_Sprites/Monsters/`, nạp file spritesheet chính (bỏ qua `Faceset.png`), sắp xếp 16 sprite theo thứ tự từ trên xuống dưới, từ trái sang phải (`[0..3]` Down, `[4..7]` Up, `[8..11]` Left, `[12..15]` Right).
+- **Animation Clips sinh ra cho mỗi quái** (`Assets/_Project/Animations/Enemies/<MonsterName>/`):
+  - `Run_Down`, `Run_Up`, `Run_Left`, `Run_Right` (`4 frame`, loop).
+  - `Idle_Down`, `Idle_Up`, `Idle_Left`, `Idle_Right` (`1 frame` lấy sprite đầu tiên của mỗi hướng Run).
+- **Animator & Component điều khiển:**
+  - Dùng chung cấu trúc Blend Tree giống `PlayerAnimator.controller` (`MoveX`, `MoveY`, `IsMoving` + 2 state `Idle`, `Run`) thông qua `EnemyBaseAnimator.controller` và 8 `AnimatorOverrideController` tương ứng từng quái.
+  - **Tái sử dụng trực tiếp** component `CharacterAnimatorController` (từ `Swiping.Player`) gắn trên Prefab quái để điều khiển hướng và chuyển `Idle ↔ Run`.
+
+#### B. Kiến trúc Module Runtime (Tách biệt, không Monolithic)
+1. **`EnemyController` (`IDamageable`, `IStatusReceiver`):**
+   - Quản lý chỉ số theo cấp (`CombatFormula.CalculateEnemyStats`), `CurrentHP`, trạng thái `IsDead`, `IsStunned`, `SlowRatio`, `KnockbackVelocity`, `IsAttacking`, và thưởng EXP khi chết (`Normal` / `Elite x5`).
+   - Giữ tham chiếu mục tiêu (`PlayerHealthAndShield` / `Transform`) và điều phối vòng đời cho `EnemyMovement` cùng `EnemyAttackBehaviourBase`.
+2. **`EnemyMovement`:**
+   - Di chuyển thẳng về phía mục tiêu trên mặt phẳng `XZ` bằng `Rigidbody` (`useGravity = false`, khóa trục `Y` & xoay) theo tốc độ `MoveSpeed * (1 - SlowRatio)`.
+   - Tạm dừng di chuyển khi `MatchState != Playing`, `IsDead`, `IsStunned`, `IsAttacking` hoặc đang chịu lực `Knockback`.
+   - Gọi `CharacterAnimatorController.UpdateLocomotion(dir2D, isMoving)` mỗi frame.
+   - *(Ghi chú: Tạm thời di chuyển thẳng chưa tìm đường; sau này nâng cấp Pathfinding chỉ cần thay/mở rộng riêng component này.)*
+3. **`EnemyAttackRangeSensor`:**
+   - Gắn trên child GameObject có 3D `SphereCollider` (`isTrigger = true`) — bán kính nhỏ cho Cận chiến, bán kính lớn cho Tầm xa.
+   - Dùng `OnTriggerEnter` / `OnTriggerExit` để theo dõi mục tiêu đang ở trong tầm đánh (`HasTargetInRange`, `CurrentTarget`) — **tuyệt đối không dùng `Physics.Overlap*`**.
+4. **`EnemyAttackLungeMotion` (Procedural Attack Animation):**
+   - Thực hiện hiệu ứng lao nhanh một `Transform` (thân hoặc visual child) từ vị trí gốc tới `targetPointXZ` trong `lungeDuration` theo `AnimationCurve`, kích hoạt callback `onReachApex` tại đỉnh cú lao, rồi rụt mượt về vị trí gốc trong `returnDuration`.
+5. **`EnemyAttackBehaviourBase` (Abstract Strategy) & 2 Lớp con Độc lập:**
+   - **`EnemyMeleeLungeAttack`** *(6 quái cận chiến)*:
+     - Điều kiện: `HasTargetInRange && Cooldown <= 0 && !IsStunned && !IsAttacking`.
+     - Hành vi: Cập nhật hướng nhìn về mục tiêu → kích hoạt `EnemyAttackLungeMotion` với đích là vị trí mục tiêu → tại `onReachApex` gọi `target.TakeDamage(payload)` theo công thức `Damage_taken` → rụt về vị trí cũ và đặt cooldown.
+   - **`EnemyRangedShotAttack`** *(`LanternGreen`, `LanternRed`)*:
+     - Điều kiện: `HasTargetInRange && Cooldown <= 0 && !IsStunned && !IsAttacking` **và không có vật cản** giữa quái và mục tiêu (kiểm tra bằng `Physics.Linecast` với `LayerMask _obstacleLayerMask`).
+     - Hành vi: Cập nhật hướng nhìn về mục tiêu → kích hoạt `EnemyAttackLungeMotion` lao một đoạn ngắn (`_lungeDistance`) về hướng mục tiêu → tại `onReachApex` sinh `EnemyProjectile` bay thẳng theo hướng mục tiêu → rụt về vị trí cũ và đặt cooldown.
+6. **`EnemyProjectile`:**
+   - Bay thẳng đều trên mặt phẳng `XZ` bằng `Rigidbody` (`useGravity = false`) + 3D `SphereCollider` (`isTrigger = true`), **không truy đuổi**.
+   - `OnTriggerEnter`: nếu chạm `Player` (`IDamageable`) → gây sát thương `Damage_taken` và `Destroy(gameObject)`; nếu chạm `Obstacle` → `Destroy(gameObject)`.
+   - Tự hủy khi vượt quá `_maxLifetime` (chỉ đếm thời gian khi `MatchState == Playing`).
+
+---
+
 ### 3.8. Giao diện trong trận (`Scripts/UI/`)
 
 Toàn bộ UI hoạt động theo mô hình **Event-Driven** (đăng ký sự kiện trong `OnEnable()`, hủy trong `OnDisable()`, không đọc liên tục trong `Update()`):
@@ -303,7 +351,7 @@ Toàn bộ UI hoạt động theo mô hình **Event-Driven** (đăng ký sự ki
 
 ## 4. Lộ trình Triển khai theo Milestone
 
-Chia nhỏ thành **5 Milestone** để xây dựng, gắn Inspector và nghiệm thu từng bước trong Play Mode:
+Chia nhỏ thành **6 Milestone** để xây dựng, gắn Inspector và nghiệm thu từng bước trong Play Mode:
 
 | Milestone | Phạm vi triển khai | Tiêu chí nghiệm thu trong Play Mode |
 | :---: | :--- | :--- |
@@ -312,3 +360,4 @@ Chia nhỏ thành **5 Milestone** để xây dựng, gắn Inspector và nghiệ
 | **M3 — Buff Deck & Reroll UI** | `BuffCardSO` (11 Stat + 5 Skill + 1 Reroll), `BuffDeckController`, `GameplayHudController`, `BuffSelectionUI`, `GameOverUI`. | Lên cấp cộng `PendingPicks`; `>= 5` bật cảnh báo; `>= 8` ép mở; bắt buộc tiêu `>= 1` lượt mới cho đóng; Reroll 5 lần + thẻ `+3`; roll 2 tầng `75%/20%/5%`. |
 | **M4 — Drawing & `$1` Recognizer** | `DrawingController`, `GestureTemplateSO` (5 hình), `DollarOneRecognizer`, `DrawSkillExecutor`. | Giữ chuột phải vẽ nét liền, tạm dừng hồi mực, tiêu mực theo khoảng cách, nhận diện `>= 75%` đúng 5 hình + đóng/mở, lọc kỹ năng mở khóa & cooldown. |
 | **M5 — 5 Kỹ năng Vẽ Độc lập** | 5 Prefab & Script (`InkWard`, `TriBladeSeal`, `ThunderstrikeZ`, `AstralStarfall`, `InkSingularity`) nhận `cardCount (1..5)`. | Mỗi kỹ năng xuất hiện đúng tâm & kích cỡ vẽ (`[MinSize, MaxSize]`), tính đúng `Scale_Bonus (1.0..1.3)`, đầy đủ hiệu ứng Khiên / Đa nhịp / Stun / Slow / Pull trên `DummyEnemy`. |
+| **M6 — 8 Quái vật Thường (Anim, Move & Attack)** | `MonsterAnimationSetupTool` (64 clip + 8 Override Animator); `EnemyController`, `EnemyMovement`, `EnemyAttackRangeSensor`, `EnemyAttackLungeMotion`, `EnemyMeleeLungeAttack`, `EnemyRangedShotAttack`, `EnemyProjectile` + 8 Prefab Quái. | 8 quái hiển thị đúng Idle/Run 4 hướng; di chuyển thẳng về Player; 6 quái cận chiến lao tới mục tiêu gây sát thương rồi rụt về; 2 Lantern kiểm tra không vật cản, lao ngắn, bắn đạn bay thẳng tự hủy khi trúng Player/Obstacle/hết hạn. |

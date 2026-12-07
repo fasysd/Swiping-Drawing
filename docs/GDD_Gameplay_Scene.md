@@ -47,6 +47,9 @@ Người chơi sử dụng bàn phím để di chuyển và chuột để thực
 
 ### 2.2. Kiểu tấn công 1: Vuốt (Manual Slash — Chuột trái)
 - **Cơ chế:** Giống lối chơi chém hoa quả — người chơi giữ và kéo chuột trái để tạo đường chém trực tiếp (chiếu từ con trỏ chuột xuống mặt phẳng `XZ` trong World Space); vuốt đến đâu gây sát thương đến đó.
+- **Chế độ Chém liên tục (AutoSlash — Double Click chuột trái):**
+  - Nhấp đúp (Double Click) chuột trái để bật chế độ chém thường liên tục theo con trỏ mà không cần giữ chuột trái; nhấp đúp lại để tắt.
+  - Trong lúc giữ chuột phải để **Vẽ kỹ năng**, chém thường sẽ tự động tạm tắt; ngay khi kết thúc vẽ, nếu trước đó đang ở chế độ `AutoSlash` thì hệ thống tự động khôi phục lại chém thường liên tục.
 - **Điều kiện gây sát thương:**
   - Đường chém sử dụng 3D `Collider` (dạng Trigger) di chuyển theo vị trí chiếu của con trỏ trên mặt phẳng `XZ`.
   - Sát thương **chỉ được kích hoạt khi vùng chém đi vào hitbox của mục tiêu** thông qua callback `OnTriggerEnter` (không dùng `Physics.Overlap*`). Mỗi lần vùng chém đi ra rồi đi vào lại hitbox mục tiêu sẽ tiếp tục kích hoạt `OnTriggerEnter` bình thường (không chặn trùng lặp theo nhát giữ chuột).
@@ -232,13 +235,25 @@ $$\text{ATK\_enemy} = \text{ATK\_base} \times \left(1 + 0.045 \times (\text{Lv\_
 
 $$\text{Armor\_enemy} = \text{Armor\_base} + \lfloor 0.45 \times (\text{Lv\_enemy} - 1) \rfloor$$
 
-### 4.3. Danh mục Chỉ số gốc Quái vật *(TBD — hoàn thiện sau)*
+### 4.3. Danh sách 8 Quái vật Thường (Giai đoạn hiện tại)
 
-Mỗi loại quái sẽ được cấu hình bằng một `ScriptableObject` riêng:
+Nguồn asset sprite nằm tại `Assets/_Sprites/Monsters/`. Mỗi loại quái cấu hình bằng một `EnemyBaseStatsSO` (`ScriptableObject`) riêng; chỉ số gốc (`HP_base`, `ATK_base`, `Armor_base`, `MoveSpeed`) sẽ tiếp tục tinh chỉnh theo thực tế cân bằng.
 
-| Tên Quái | Phân loại | `HP_base` | `ATK_base` | `Armor_base` | Tốc độ di chuyển | Hành vi tấn công |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| *TBD* | Thường / Tinh nhuệ | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| Tên Quái | Phân loại | Nhóm tấn công | Di chuyển (Tạm thời) | Hành vi tấn công |
+| :--- | :---: | :---: | :--- | :--- |
+| **KappaGreen** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` *(chưa có tìm đường)* | Khi mục tiêu nằm trong phạm vi nhỏ xung quanh: lao nhanh thẳng vào vị trí mục tiêu (Procedural Attack) → gây sát thương `Damage_taken` → rụt về vị trí cũ. |
+| **KappaRed** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Giống `KappaGreen` (lao cận chiến thẳng vào mục tiêu → gây sát thương → rụt về). |
+| **Larva** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Lao cận chiến thẳng vào mục tiêu → gây sát thương → rụt về. |
+| **Larva2** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Lao cận chiến thẳng vào mục tiêu → gây sát thương → rụt về. |
+| **Mollusc** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Lao cận chiến thẳng vào mục tiêu → gây sát thương → rụt về. |
+| **Mollusc2** | Thường | **Cận chiến (Melee)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Lao cận chiến thẳng vào mục tiêu → gây sát thương → rụt về. |
+| **LanternGreen** | Thường | **Tầm xa (Ranged)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Khi mục tiêu trong phạm vi lớn **và không có vật cản giữa quái và mục tiêu**: lao nhẹ một đoạn ngắn về hướng mục tiêu → bắn 1 viên đạn bay thẳng về phía mục tiêu (không truy đuổi; tự hủy khi chạm mục tiêu, chạm vật cản hoặc quá thời gian tồn tại) → rụt về vị trí cũ. |
+| **LanternRed** | Thường | **Tầm xa (Ranged)** | Di chuyển thẳng về phía mục tiêu trên `XZ` | Giống `LanternGreen` (kiểm tra không vật cản → lao ngắn → bắn đạn bay thẳng không truy đuổi → rụt về). |
+
+#### Quy chuẩn Animation Quái vật Thường
+- **Run (4 frame / hướng):** Tách từ spritesheet theo thứ tự từ trên xuống dưới, từ trái sang phải (`Down`, `Up`, `Left`, `Right` — tổng `16 sprite`).
+- **Idle (1 frame / hướng):** Không có animation Idle riêng; lấy **sprite đầu tiên của từng hướng Run** làm Idle tương ứng (`Idle_Down`, `Idle_Up`, `Idle_Left`, `Idle_Right`).
+- **Attack (Procedural bằng code):** Không dùng frame sprite; mô phỏng cú đánh bằng chuyển động **lao nhanh tới một điểm đích trên `XZ` rồi rụt lại về vị trí cũ** (Cận chiến: điểm đích là mục tiêu; Tầm xa: điểm đích cách quái một đoạn ngắn theo hướng mục tiêu).
 
 ---
 
@@ -323,7 +338,8 @@ Tuân thủ các quy ước trong [AGENTS.md](file:///f:/Leaning/Project/Swiping
 
 ## 8. Danh sách hạng mục cần hoàn thiện sau (TBD)
 
-- [ ] Chỉ số gốc (`HP_base`, `ATK_base`, `Armor_base`, tốc độ, hành vi) của từng loại Quái thường và Quái tinh nhuệ.
+- [ ] Chỉ số gốc cân bằng (`HP_base`, `ATK_base`, `Armor_base`, `MoveSpeed`) cho 8 Quái vật thường và thiết kế nhóm Quái tinh nhuệ.
+- [ ] Hệ thống tìm đường (Pathfinding) nâng cao cho quái vật (hiện tạm thời di chuyển thẳng về phía mục tiêu).
 - [ ] Luật tăng cấp độ quái (`Lv_enemy`) và đường cong sinh quái (Spawn Rate / Wave) theo thời gian trận đấu.
 - [ ] Thông số chi tiết theo từng mốc thẻ (`1 → 5`) của 5 Kỹ năng Vẽ (hình mẫu `$1` chuẩn, `MinSize` / `MaxSize`, lượng Khiên, thời gian Stun, lực hút...).
 - [ ] Thông số tiêu hao mực khi vẽ (`InkCostPerUnit`) và khoảng cách lấy mẫu điểm neo (`MinAnchorDistance`).

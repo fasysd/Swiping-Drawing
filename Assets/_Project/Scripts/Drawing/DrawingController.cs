@@ -36,6 +36,7 @@ namespace Swiping.Drawing
         public bool IsDrawing { get; private set; }
 
         public event Action<string> OnDrawingFeedback;
+        public event Action<bool> OnDrawingStateChanged;
 
         private void Awake()
         {
@@ -134,8 +135,8 @@ namespace Swiping.Drawing
                 _worldAnchorsXZ.Add(worldPointXZ);
                 UpdateLineRenderer();
 
-                // Nếu cạn mực thì kết thúc vẽ ngay lập tức
-                if (!hasRemainingInk)
+                // Nếu cạn mực và OnInkDepleted chưa kết thúc nét vẽ thì kết thúc ngay
+                if (!hasRemainingInk && IsDrawing)
                 {
                     FinishAndRecognize();
                 }
@@ -171,6 +172,7 @@ namespace Swiping.Drawing
             worldPointXZ.y = _trailHeightOffset;
             IsDrawing = true;
             _playerInk.SetRegenPaused(true);
+            OnDrawingStateChanged?.Invoke(true);
 
             _screenAnchors.Clear();
             _worldAnchorsXZ.Clear();
@@ -208,23 +210,35 @@ namespace Swiping.Drawing
 
         private void FinishAndRecognize()
         {
-            // Bước 1: Kết thúc trạng thái vẽ, bật lại hồi mực và xóa nét vẽ tạm
+            // Bước 1: Chặn gọi trùng lặp (ví dụ giữa OnInkDepleted và Update) trong cùng 1 nét vẽ
+            if (!IsDrawing)
+            {
+                return;
+            }
+
+            // Bước 2: Kết thúc trạng thái vẽ, bật lại hồi mực và xóa nét vẽ tạm
             IsDrawing = false;
             _playerInk.SetRegenPaused(false);
             _drawLineRenderer.positionCount = 0;
+            OnDrawingStateChanged?.Invoke(false);
 
-            // Bước 2: Kiểm tra số điểm neo tối thiểu trước khi chạy thuật toán $1
+            // Bước 3: Kiểm tra số điểm neo tối thiểu trước khi chạy thuật toán $1
             if (_screenAnchors.Count < _minAnchorCount)
             {
+                _screenAnchors.Clear();
+                _worldAnchorsXZ.Clear();
                 OnDrawingFeedback?.Invoke("Nét vẽ quá ngắn");
                 return;
             }
 
-            // Bước 3: Tính tâm và kích cỡ World Space trên mặt phẳng XZ
+            // Bước 4: Tính tâm và kích cỡ World Space trên mặt phẳng XZ rồi dọn bộ đệm điểm neo
             CalculateWorldBoundsXZ(_worldAnchorsXZ, out Vector3 centerXZ, out float drawnWorldSize);
+            List<Vector2> candidatePoints = new List<Vector2>(_screenAnchors);
+            _screenAnchors.Clear();
+            _worldAnchorsXZ.Clear();
 
-            // Bước 4: Nhận diện bằng thuật toán $1 và chuyển ứng viên sang DrawSkillExecutor
-            List<GestureMatchResult> matches = DollarOneRecognizer.Recognize(_screenAnchors, _gestureTemplates, _minRecognitionScore);
+            // Bước 5: Nhận diện bằng thuật toán $1 và chuyển ứng viên sang DrawSkillExecutor (tối đa 1 kỹ năng)
+            List<GestureMatchResult> matches = DollarOneRecognizer.Recognize(candidatePoints, _gestureTemplates, _minRecognitionScore);
             if (matches.Count == 0)
             {
                 OnDrawingFeedback?.Invoke("Không nhận diện được hình vẽ (<75%)");
@@ -244,6 +258,7 @@ namespace Swiping.Drawing
         private void CancelDrawingWithoutCast()
         {
             // Bước 1: Hủy trạng thái vẽ hiện tại và khôi phục hồi mực
+            bool wasDrawing = IsDrawing;
             IsDrawing = false;
             if (_playerInk != null)
             {
@@ -257,6 +272,11 @@ namespace Swiping.Drawing
 
             _screenAnchors.Clear();
             _worldAnchorsXZ.Clear();
+
+            if (wasDrawing)
+            {
+                OnDrawingStateChanged?.Invoke(false);
+            }
         }
 
         private void UpdateLineRenderer()

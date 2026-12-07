@@ -61,6 +61,7 @@ namespace Swiping.Editor
             InputActionReference moveAction = FindInputActionReference("Gameplay/Move");
             InputActionReference pointerAction = FindInputActionReference("Gameplay/PointerPosition");
             InputActionReference slashAction = FindInputActionReference("Gameplay/Slash");
+            InputActionReference toggleAutoSlashAction = FindInputActionReference("Gameplay/ToggleAutoSlash");
             InputActionReference drawAction = FindInputActionReference("Gameplay/Draw");
             InputActionReference openBuffAction = FindInputActionReference("Gameplay/OpenBuffUI");
             InputActionReference pauseAction = FindInputActionReference("Gameplay/Pause");
@@ -1062,6 +1063,7 @@ namespace Swiping.Editor
             moveAction = FindInputActionReference("Gameplay/Move");
             pointerAction = FindInputActionReference("Gameplay/PointerPosition");
             slashAction = FindInputActionReference("Gameplay/Slash");
+            InputActionReference toggleAutoSlashAction = FindInputActionReference("Gameplay/ToggleAutoSlash");
             drawAction = FindInputActionReference("Gameplay/Draw");
             openBuffAction = FindInputActionReference("Gameplay/OpenBuffUI");
             pauseAction = FindInputActionReference("Gameplay/Pause");
@@ -1092,10 +1094,10 @@ namespace Swiping.Editor
             Camera mainCam = camGo.AddComponent<Camera>();
             mainCam.clearFlags = CameraClearFlags.SolidColor;
             mainCam.backgroundColor = new Color(0.11f, 0.13f, 0.16f, 1f);
-            mainCam.fieldOfView = 45f;
+            mainCam.fieldOfView = 50f;
             camGo.AddComponent<AudioListener>();
             camGo.AddComponent<CinemachineBrain>();
-            camGo.transform.position = new Vector3(0f, 6f, -12.9f);
+            camGo.transform.position = new Vector3(0f, 6f, -15f);
             camGo.transform.rotation = Quaternion.Euler(25f, 0f, 0f);
 
             // 3. Ground & Arena Obstacles (Mặt phẳng XZ)
@@ -1176,10 +1178,10 @@ namespace Swiping.Editor
             GameObject cmGo = new GameObject("CinemachineCamera");
             CinemachineCamera cmCam = cmGo.AddComponent<CinemachineCamera>();
             cmCam.Follow = playerGo.transform;
-            cmGo.transform.position = new Vector3(0f, 6f, -12.9f);
+            cmGo.transform.position = new Vector3(0f, 6f, -15f);
             cmGo.transform.rotation = Quaternion.Euler(25f, 0f, 0f);
             CinemachineFollow cmFollow = cmGo.AddComponent<CinemachineFollow>();
-            cmFollow.FollowOffset = new Vector3(0f, 6f, -12.9f);
+            cmFollow.FollowOffset = new Vector3(0f, 6f, -15f);
 
             // 7. DummyEnemy (Bao cát)
             DummyEnemy dummyInstance = ((GameObject)PrefabUtility.InstantiatePrefab(dummyPrefab.gameObject)).GetComponent<DummyEnemy>();
@@ -1201,7 +1203,9 @@ namespace Swiping.Editor
             WireObject(slashController, "_playerExperience", playerExp);
             WireObject(slashController, "_slashHitbox", slashInstance);
             WireObject(slashController, "_gameplayCamera", mainCam);
+            WireObject(slashController, "_drawingController", drawingController);
             WireObject(slashController, "_slashAction", slashAction);
+            WireObject(slashController, "_toggleAutoSlashAction", toggleAutoSlashAction);
             WireObject(slashController, "_pointerPositionAction", pointerAction);
 
             WireObject(skillExecutor, "_matchStateController", matchState);

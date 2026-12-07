@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Swiping.Player
 {
-    public class PlayerHealthAndShield : MonoBehaviour
+    public class PlayerHealthAndShield : MonoBehaviour, IDamageable
     {
         [Header("References")]
         [SerializeField] private PlayerStats _stats;
@@ -15,6 +15,7 @@ namespace Swiping.Player
         public float CurrentHP { get; private set; }
         public float CurrentShield { get; private set; }
         public float MaxHP => _stats != null ? _stats.MaxHP : 100f;
+        public int CurrentLevel => _experience != null ? _experience.Level : 1;
         public bool IsDead { get; private set; }
 
         public event Action<float, float> OnHealthChanged;
