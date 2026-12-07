@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e4f0b5830314746bc96c4d15352ab3, type: 3}
+  m_Name: Buff_Stat_MaxHP
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
+  _cardId: max_hp
+  _title: "Sinh L\u1EF1c d\u1ED3i d\xE0o"
+  _description: "+25 M\xE1u t\u1ED1i \u0111a (\u0111\u1ED3ng th\u1EDDi h\u1ED3i +25 HP)"
+  _icon: {fileID: 0}
+  _statType: 0
+  _fixedBonus: 25
+  _bonusCurrentHpIfMaxHp: 25

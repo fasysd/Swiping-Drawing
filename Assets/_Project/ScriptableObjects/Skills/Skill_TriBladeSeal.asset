@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401200cdad4839a4ea98a67696305428, type: 3}
+  m_Name: Skill_TriBladeSeal
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
+  _skillId: tri_blade_seal
+  _displayName: "Tam Gi\xE1c Tr\u1EA3m"
+  _shapeLabel: "\u0394"
+  _accentColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
+  _gestureTemplate: {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
+  _skillPrefab: {fileID: 6693305429287526384, guid: 84e2e80a96718524cb33db9322fec944, type: 3}
+  _baseCooldown: 6
+  _minWorldSize: 2.2
+  _maxWorldSize: 6

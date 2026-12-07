@@ -1,0 +1,294 @@
+using System;
+using System.Collections.Generic;
+using Swiping.Core;
+using Swiping.Player;
+using Swiping.Skills;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+namespace Swiping.Drawing
+{
+    public class DrawingController : MonoBehaviour
+    {
+        [Header("References")]
+        [SerializeField] private MatchStateController _matchStateController;
+        [SerializeField] private PlayerInk _playerInk;
+        [SerializeField] private DrawSkillExecutor _skillExecutor;
+        [SerializeField] private Camera _gameplayCamera;
+        [SerializeField] private LineRenderer _drawLineRenderer;
+
+        [Header("Input")]
+        [SerializeField] private InputActionReference _drawAction;
+        [SerializeField] private InputActionReference _pointerPositionAction;
+
+        [Header("Templates & Settings")]
+        [SerializeField] private List<GestureTemplateSO> _gestureTemplates = new List<GestureTemplateSO>();
+        [SerializeField] private float _minAnchorDistance = 0.25f;
+        [SerializeField] private float _inkCostPerUnit = 6f;
+        [SerializeField] private int _minAnchorCount = 6;
+        [SerializeField] [Range(0.5f, 0.95f)] private float _minRecognitionScore = 0.75f;
+        [SerializeField] private float _trailHeightOffset = 0.08f;
+
+        private readonly List<Vector2> _screenAnchors = new List<Vector2>();
+        private readonly List<Vector3> _worldAnchorsXZ = new List<Vector3>();
+
+        public bool IsDrawing { get; private set; }
+
+        public event Action<string> OnDrawingFeedback;
+
+        private void Awake()
+        {
+            // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
+            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _drawLineRenderer == null)
+            {
+                Debug.LogError($"[{nameof(DrawingController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
+                enabled = false;
+                return;
+            }
+
+            if (_drawAction == null || _drawAction.action == null || _pointerPositionAction == null || _pointerPositionAction.action == null)
+            {
+                Debug.LogError($"[{nameof(DrawingController)}] Thiếu Draw hoặc PointerPosition InputActionReference trên {gameObject.name}.", this);
+                enabled = false;
+                return;
+            }
+
+            // Bước 2: Khởi tạo LineRenderer trống lúc bắt đầu
+            _drawLineRenderer.positionCount = 0;
+            IsDrawing = false;
+        }
+
+        private void OnEnable()
+        {
+            // Bước 1: Đăng ký sự kiện bắt đầu/kết thúc vẽ, cạn mực và đổi trạng thái trận đấu
+            _drawAction.action.started += HandleDrawStarted;
+            _drawAction.action.canceled += HandleDrawCanceled;
+            _drawAction.action.Enable();
+            _pointerPositionAction.action.Enable();
+
+            if (_playerInk != null)
+            {
+                _playerInk.OnInkDepleted += HandleInkDepleted;
+            }
+
+            if (_matchStateController != null)
+            {
+                _matchStateController.OnStateChanged += HandleMatchStateChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            // Bước 1: Hủy đăng ký sự kiện và dọn trạng thái vẽ
+            if (_drawAction != null && _drawAction.action != null)
+            {
+                _drawAction.action.started -= HandleDrawStarted;
+                _drawAction.action.canceled -= HandleDrawCanceled;
+            }
+
+            if (_playerInk != null)
+            {
+                _playerInk.OnInkDepleted -= HandleInkDepleted;
+            }
+
+            if (_matchStateController != null)
+            {
+                _matchStateController.OnStateChanged -= HandleMatchStateChanged;
+            }
+
+            CancelDrawingWithoutCast();
+        }
+
+        private void Update()
+        {
+            // Bước 1: Chỉ lấy mẫu điểm neo và tiêu hao mực khi đang Vẽ ở trạng thái Playing
+            if (!IsDrawing)
+            {
+                return;
+            }
+
+            if (_matchStateController.CurrentState != MatchState.Playing)
+            {
+                CancelDrawingWithoutCast();
+                return;
+            }
+
+            Vector2 screenPos = _pointerPositionAction.action.ReadValue<Vector2>();
+            if (!XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, out Vector3 worldPointXZ))
+            {
+                return;
+            }
+
+            worldPointXZ.y = _trailHeightOffset;
+            Vector3 lastWorld = _worldAnchorsXZ[_worldAnchorsXZ.Count - 1];
+            float distance = Vector3.Distance(worldPointXZ, lastWorld);
+
+            // Bước 2: Nếu vượt ngưỡng khoảng cách tối thiểu thì tiêu hao mực và thêm điểm neo mới
+            if (distance >= _minAnchorDistance)
+            {
+                float inkCost = distance * _inkCostPerUnit;
+                bool hasRemainingInk = _playerInk.TryConsumeInk(inkCost);
+
+                _screenAnchors.Add(screenPos);
+                _worldAnchorsXZ.Add(worldPointXZ);
+                UpdateLineRenderer();
+
+                // Nếu cạn mực thì kết thúc vẽ ngay lập tức
+                if (!hasRemainingInk)
+                {
+                    FinishAndRecognize();
+                }
+            }
+        }
+
+        private void HandleDrawStarted(InputAction.CallbackContext context)
+        {
+            // Bước 1: Kiểm tra trạng thái Playing, không bấm lên UI và còn mực
+            if (_matchStateController.CurrentState != MatchState.Playing)
+            {
+                return;
+            }
+
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+
+            if (_playerInk.CurrentInk <= 0f)
+            {
+                OnDrawingFeedback?.Invoke("Hết mực!");
+                return;
+            }
+
+            Vector2 screenPos = _pointerPositionAction.action.ReadValue<Vector2>();
+            if (!XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, out Vector3 worldPointXZ))
+            {
+                return;
+            }
+
+            // Bước 2: Bắt đầu vẽ và tạm dừng cơ chế tự hồi mực
+            worldPointXZ.y = _trailHeightOffset;
+            IsDrawing = true;
+            _playerInk.SetRegenPaused(true);
+
+            _screenAnchors.Clear();
+            _worldAnchorsXZ.Clear();
+            _screenAnchors.Add(screenPos);
+            _worldAnchorsXZ.Add(worldPointXZ);
+            UpdateLineRenderer();
+        }
+
+        private void HandleDrawCanceled(InputAction.CallbackContext context)
+        {
+            // Bước 1: Kết thúc vẽ và phân tích hình khi người chơi thả chuột phải
+            if (IsDrawing)
+            {
+                FinishAndRecognize();
+            }
+        }
+
+        private void HandleInkDepleted()
+        {
+            // Bước 1: Tự động hoàn tất nét vẽ nếu bình mực chạm 0
+            if (IsDrawing)
+            {
+                FinishAndRecognize();
+            }
+        }
+
+        private void HandleMatchStateChanged(MatchState newState)
+        {
+            // Bước 1: Hủy nét vẽ tạm nếu trận đấu chuyển sang tạm dừng hoặc kết thúc
+            if (newState != MatchState.Playing && IsDrawing)
+            {
+                CancelDrawingWithoutCast();
+            }
+        }
+
+        private void FinishAndRecognize()
+        {
+            // Bước 1: Kết thúc trạng thái vẽ, bật lại hồi mực và xóa nét vẽ tạm
+            IsDrawing = false;
+            _playerInk.SetRegenPaused(false);
+            _drawLineRenderer.positionCount = 0;
+
+            // Bước 2: Kiểm tra số điểm neo tối thiểu trước khi chạy thuật toán $1
+            if (_screenAnchors.Count < _minAnchorCount)
+            {
+                OnDrawingFeedback?.Invoke("Nét vẽ quá ngắn");
+                return;
+            }
+
+            // Bước 3: Tính tâm và kích cỡ World Space trên mặt phẳng XZ
+            CalculateWorldBoundsXZ(_worldAnchorsXZ, out Vector3 centerXZ, out float drawnWorldSize);
+
+            // Bước 4: Nhận diện bằng thuật toán $1 và chuyển ứng viên sang DrawSkillExecutor
+            List<GestureMatchResult> matches = DollarOneRecognizer.Recognize(_screenAnchors, _gestureTemplates, _minRecognitionScore);
+            if (matches.Count == 0)
+            {
+                OnDrawingFeedback?.Invoke("Không nhận diện được hình vẽ (<75%)");
+                return;
+            }
+
+            if (_skillExecutor.TryCastFromCandidates(matches, centerXZ, drawnWorldSize, out string castInfo))
+            {
+                OnDrawingFeedback?.Invoke(castInfo);
+            }
+            else
+            {
+                OnDrawingFeedback?.Invoke($"Nhận diện {matches[0].Template.TemplateName} ({matches[0].Score * 100f:F0}%) nhưng chưa mở khóa hoặc đang hồi chiêu");
+            }
+        }
+
+        private void CancelDrawingWithoutCast()
+        {
+            // Bước 1: Hủy trạng thái vẽ hiện tại và khôi phục hồi mực
+            IsDrawing = false;
+            if (_playerInk != null)
+            {
+                _playerInk.SetRegenPaused(false);
+            }
+
+            if (_drawLineRenderer != null)
+            {
+                _drawLineRenderer.positionCount = 0;
+            }
+
+            _screenAnchors.Clear();
+            _worldAnchorsXZ.Clear();
+        }
+
+        private void UpdateLineRenderer()
+        {
+            // Bước 1: Đồng bộ toàn bộ điểm neo World Space lên LineRenderer
+            _drawLineRenderer.positionCount = _worldAnchorsXZ.Count;
+            for (int i = 0; i < _worldAnchorsXZ.Count; i++)
+            {
+                _drawLineRenderer.SetPosition(i, _worldAnchorsXZ[i]);
+            }
+        }
+
+        private static void CalculateWorldBoundsXZ(IReadOnlyList<Vector3> worldPoints, out Vector3 centerXZ, out float worldSize)
+        {
+            // Bước 1: Tìm khung bao nhỏ nhất trên mặt phẳng XZ
+            float minX = float.MaxValue;
+            float maxX = float.MinValue;
+            float minZ = float.MaxValue;
+            float maxZ = float.MinValue;
+
+            for (int i = 0; i < worldPoints.Count; i++)
+            {
+                Vector3 p = worldPoints[i];
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.z < minZ) minZ = p.z;
+                if (p.z > maxZ) maxZ = p.z;
+            }
+
+            // Bước 2: Tâm hình vẽ là tâm khung bao, kích cỡ là cạnh lớn hơn của khung bao XZ
+            centerXZ = new Vector3((minX + maxX) * 0.5f, 0f, (minZ + maxZ) * 0.5f);
+            worldSize = Mathf.Max(maxX - minX, maxZ - minZ);
+        }
+    }
+}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e4f0b5830314746bc96c4d15352ab3, type: 3}
+  m_Name: Buff_Stat_ATK
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
+  _cardId: atk
+  _title: "N\xE9t Ch\xE9m S\u1EAFc B\xE9n"
+  _description: "+5 T\u1EA5n c\xF4ng (ATK)"
+  _icon: {fileID: 0}
+  _statType: 4
+  _fixedBonus: 5
+  _bonusCurrentHpIfMaxHp: 0

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
+  m_Name: Buff_Skill_Skill_AstralStarfall
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
+  _cardId: skill_astral_starfall
+  _title: "Tinh Tr\u1EADn H\u1EE7y Di\u1EC7t"
+  _description: "V\u1EBD Ng\xF4i Sao (\u2605): L\xE0m ch\u1EADm, n\u1ED5 li\xEAn ho\xE0n \u0111\u1EC9nh sao + n\u1ED5 l\u1EDBn (CD 12s)"
+  _icon: {fileID: 0}
+  _targetSkill: {fileID: 11400000, guid: e65e582f255ebff4ba425c6ab83c1a2a, type: 2}
+  _maxStacks: 5

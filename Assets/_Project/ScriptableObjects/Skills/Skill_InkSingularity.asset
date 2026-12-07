@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401200cdad4839a4ea98a67696305428, type: 3}
+  m_Name: Skill_InkSingularity
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
+  _skillId: ink_singularity
+  _displayName: "Xo\xE1y M\u1EF1c H\u1ED7n Nguy\xEAn"
+  _shapeLabel: '&'
+  _accentColor: {r: 0.65, g: 0.35, b: 1, a: 1}
+  _gestureTemplate: {fileID: 11400000, guid: 040693cb373cae0448c5a86d47bd6b6d, type: 2}
+  _skillPrefab: {fileID: 1299226372833908057, guid: dcfd598b87962ce4ea6dec057566550b, type: 3}
+  _baseCooldown: 16
+  _minWorldSize: 3
+  _maxWorldSize: 8

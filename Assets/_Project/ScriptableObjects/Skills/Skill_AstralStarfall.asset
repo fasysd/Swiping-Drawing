@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 401200cdad4839a4ea98a67696305428, type: 3}
+  m_Name: Skill_AstralStarfall
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
+  _skillId: astral_starfall
+  _displayName: "Tinh Tr\u1EADn H\u1EE7y Di\u1EC7t"
+  _shapeLabel: "\u2605"
+  _accentColor: {r: 1, g: 0.45, b: 0.8, a: 1}
+  _gestureTemplate: {fileID: 11400000, guid: 70124f6e12e9ea440a6f70fc9475a540, type: 2}
+  _skillPrefab: {fileID: 7275171349967181757, guid: 6382804d21deff64aa60fdea33c6e47b, type: 3}
+  _baseCooldown: 12
+  _minWorldSize: 3
+  _maxWorldSize: 7.5

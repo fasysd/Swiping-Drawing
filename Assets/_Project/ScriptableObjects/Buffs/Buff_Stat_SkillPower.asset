@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e4f0b5830314746bc96c4d15352ab3, type: 3}
+  m_Name: Buff_Stat_SkillPower
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
+  _cardId: skill_power
+  _title: "B\xFAt Ph\xE1p Th\u1EA7n S\u1EA7u"
+  _description: "+10% S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng"
+  _icon: {fileID: 0}
+  _statType: 9
+  _fixedBonus: 0.1
+  _bonusCurrentHpIfMaxHp: 0

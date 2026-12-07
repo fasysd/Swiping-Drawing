@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
+  m_Name: Buff_Skill_Skill_TriBladeSeal
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
+  _cardId: skill_tri_blade_seal
+  _title: "Tam Gi\xE1c Tr\u1EA3m"
+  _description: "V\u1EBD Tam Gi\xE1c (\u0394): \u1EA4n xoay g\xE2y s\xE1t th\u01B0\u01A1ng \u0111a nh\u1ECBp (CD 6s)"
+  _icon: {fileID: 0}
+  _targetSkill: {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
+  _maxStacks: 5
