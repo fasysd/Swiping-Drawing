@@ -835,10 +835,16 @@ namespace Swiping.Editor
             statsSer.FindProperty("_experience").objectReferenceValue = exp;
             statsSer.ApplyModifiedPropertiesWithoutUndo();
 
+            Animator anim = visualGo.AddComponent<Animator>();
+            CharacterAnimatorController charAnim = root.AddComponent<CharacterAnimatorController>();
+            SerializedObject charAnimSer = new SerializedObject(charAnim);
+            charAnimSer.FindProperty("_animator").objectReferenceValue = anim;
+            charAnimSer.ApplyModifiedPropertiesWithoutUndo();
+
             SerializedObject moveSer = new SerializedObject(movement);
             moveSer.FindProperty("_rb").objectReferenceValue = rb;
             moveSer.FindProperty("_stats").objectReferenceValue = stats;
-            moveSer.FindProperty("_spriteRenderer").objectReferenceValue = sr;
+            moveSer.FindProperty("_characterAnimator").objectReferenceValue = charAnim;
             moveSer.FindProperty("_moveAction").objectReferenceValue = moveAction;
             moveSer.ApplyModifiedPropertiesWithoutUndo();
 
@@ -1089,8 +1095,8 @@ namespace Swiping.Editor
             mainCam.fieldOfView = 45f;
             camGo.AddComponent<AudioListener>();
             camGo.AddComponent<CinemachineBrain>();
-            camGo.transform.position = new Vector3(0f, 11f, -9f);
-            camGo.transform.rotation = Quaternion.Euler(50f, 0f, 0f);
+            camGo.transform.position = new Vector3(0f, 6f, -12.9f);
+            camGo.transform.rotation = Quaternion.Euler(25f, 0f, 0f);
 
             // 3. Ground & Arena Obstacles (Mặt phẳng XZ)
             GameObject envRoot = new GameObject("Environment");
@@ -1170,10 +1176,10 @@ namespace Swiping.Editor
             GameObject cmGo = new GameObject("CinemachineCamera");
             CinemachineCamera cmCam = cmGo.AddComponent<CinemachineCamera>();
             cmCam.Follow = playerGo.transform;
-            cmGo.transform.position = new Vector3(0f, 11f, -9f);
-            cmGo.transform.rotation = Quaternion.Euler(50f, 0f, 0f);
+            cmGo.transform.position = new Vector3(0f, 6f, -12.9f);
+            cmGo.transform.rotation = Quaternion.Euler(25f, 0f, 0f);
             CinemachineFollow cmFollow = cmGo.AddComponent<CinemachineFollow>();
-            cmFollow.FollowOffset = new Vector3(0f, 11f, -9f);
+            cmFollow.FollowOffset = new Vector3(0f, 6f, -12.9f);
 
             // 7. DummyEnemy (Bao cát)
             DummyEnemy dummyInstance = ((GameObject)PrefabUtility.InstantiatePrefab(dummyPrefab.gameObject)).GetComponent<DummyEnemy>();

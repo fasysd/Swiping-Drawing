@@ -10,7 +10,7 @@ namespace Swiping.Player
         [SerializeField] private Rigidbody _rb;
         [SerializeField] private PlayerStats _stats;
         [SerializeField] private MatchStateController _matchStateController;
-        [SerializeField] private SpriteRenderer _spriteRenderer;
+        [SerializeField] private CharacterAnimatorController _characterAnimator;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _moveAction;
@@ -20,9 +20,9 @@ namespace Swiping.Player
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_rb == null || _stats == null || _matchStateController == null)
+            if (_rb == null || _stats == null || _matchStateController == null || _characterAnimator == null)
             {
-                Debug.LogError($"[{nameof(PlayerMovement)}] Thiếu tham chiếu (_rb, _stats hoặc _matchStateController) trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(PlayerMovement)}] Thiếu tham chiếu (_rb, _stats, _matchStateController hoặc _characterAnimator) trên {gameObject.name}. Hãy gán trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -61,16 +61,15 @@ namespace Swiping.Player
             if (_matchStateController.CurrentState != MatchState.Playing)
             {
                 _moveInput = Vector2.zero;
+                _characterAnimator.SetAction(CharacterAnimAction.Idle);
                 return;
             }
 
             _moveInput = _moveAction.action.ReadValue<Vector2>();
 
-            // Bước 2: Lật hướng sprite theo trục X nếu có gắn SpriteRenderer
-            if (_spriteRenderer != null && Mathf.Abs(_moveInput.x) > 0.05f)
-            {
-                _spriteRenderer.flipX = _moveInput.x < 0f;
-            }
+            // Bước 2: Truyền hướng và trạng thái di chuyển qua CharacterAnimatorController (không thao tác Animator trực tiếp)
+            bool isMoving = _moveInput.sqrMagnitude > 0.0025f;
+            _characterAnimator.UpdateLocomotion(_moveInput, isMoving);
         }
 
         private void FixedUpdate()

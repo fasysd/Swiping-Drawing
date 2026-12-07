@@ -45,7 +45,7 @@ Assets/_Project/
    - Bật **Shadows** trên URP Asset và `Directional Light` trong Scene.
    - Tạo Material dùng shader `Universal Render Pipeline/Lit` hoặc `URP/Simple Lit` bật **Alpha Clipping** + `Cast Shadows = On` + `Receive Shadows = On` cho SpriteRenderer 2.5D (cây, đá, nhân vật, quái dựng đứng vuông góc mặt phẳng `XZ`).
 2. **Camera 3D (Cinemachine):**
-   - Dùng `CinemachineCamera` theo dõi `Player` với góc nghiêng cố định nhìn xuống mặt phẳng `XZ` (ví dụ `Rotation X = 45°–60°`). Depth Buffer (Z-Buffer) tự xử lý che khuất, **không** cần script sort theo trục Y.
+   - Dùng `CinemachineCamera` theo dõi `Player` với góc nghiêng cố định nhìn xuống mặt phẳng `XZ`: `Rotation = (25°, 0°, 0°)`, `CinemachineFollow.FollowOffset = (0, 6, -12.9)`, `Main Camera FOV = 40`. Depth Buffer (Z-Buffer) tự xử lý che khuất, **không** cần script sort theo trục Y.
 3. **Physics 3D Layers & Collision Matrix:**
    - Khai báo các Layer: `Player`, `Enemy`, `PlayerAttack` (Slash & Draw Skill Triggers), `Ground`, `Obstacle`.
    - Bật va chạm `PlayerAttack ↔ Enemy`, `Player ↔ Obstacle`, `Enemy ↔ Obstacle`; tắt các cặp không cần thiết để tối ưu hiệu năng.
@@ -166,7 +166,10 @@ Mỗi component chỉ phụ trách 1 nhiệm vụ, nhận tham chiếu qua `[Ser
 | `PlayerHealthAndShield` | Lưu `CurrentHP` và **1 bể Khiên duy nhất `CurrentShield`** (vĩnh viễn đến khi vỡ/xóa). Hồi HP mỗi giây theo `HPRegen` khi `MatchState == Playing`. Cung cấp `TakeDamage(DamagePayload)` (trừ `CurrentShield` trước → tràn sang `CurrentHP`), `AddShield(float)`, `StripAllShield()`, `Heal(float)`. | `OnHealthChanged`, `OnShieldChanged`, `OnPlayerDied` |
 | `PlayerInk` | Lưu `CurrentInk`. Tự hồi mỗi giây theo `InkRegen` khi `MatchState == Playing` và `!IsRegenPaused`. Cung cấp `SetRegenPaused(bool)` và `TryConsumeInk(float amount)` (trả về lượng mực còn lại / báo cạn mực). | `OnInkChanged`, `OnInkDepleted` |
 | `PlayerExperience` | Lưu `Level` (khởi đầu `1`) và `CurrentEXP`. `AddExp(float)` dùng vòng lặp `while (CurrentEXP >= EXP_next(Level))` để hỗ trợ lên nhiều cấp liên tiếp. | `OnExpChanged`, `OnLevelUp(int newLevel)` |
-| `PlayerMovement` | Đọc `Move` từ Input System, tính `MoveSpeed / PPU`, áp dụng vận tốc lên `Rigidbody.linearVelocity` trên mặt phẳng `XZ` trong `FixedUpdate()`. Validate `_rb != null` và cảnh báo nếu `_rb.useGravity == true` trong `Awake()`. | — |
+| `PlayerMovement` | Đọc `Move` từ Input System, tính `MoveSpeed / PPU`, áp dụng vận tốc lên `Rigidbody.linearVelocity` trên mặt phẳng `XZ` trong `FixedUpdate()`, truyền hướng & trạng thái di chuyển qua `CharacterAnimatorController`. Validate `_rb != null` và cảnh báo nếu `_rb.useGravity == true` trong `Awake()`. | — |
+| `CharacterAnimatorController` | Thành phần trung gian điều khiển `Animator` (`PlayerAnimator`, 2 Blend Tree `Idle`/`Run` với parameter `MoveX`, `MoveY`, `IsMoving`) thông qua `SetDirection`, `SetAction`, `UpdateLocomotion`. | — |
+
+- **Cấu hình `VisualSprite25D` (child của `Player`):** `localPosition = (0, 0, 0)`, `localRotation = (0, 0, 0)`, `localScale = (1, 1, 1)`, `Sprite = Character_0` (`Assets/_Sprites/Character.png`), `Material = M_Sprite25D_Lit`, `Cast Shadows = On`, `Receive Shadows = True`, `Animator = PlayerAnimator`.
 
 ---
 
