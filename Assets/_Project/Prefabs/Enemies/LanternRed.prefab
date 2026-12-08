@@ -75,6 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8bbe2b44d5ab324f8ee2c1a1c2d1c23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.WorldCurveVisualFollower
+  _alignRotationWithSurface: 0
 --- !u!1 &4386971995657944197
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,6 +507,7 @@ GameObject:
   - component: {fileID: 3166411026586461128}
   - component: {fileID: 972747007414455488}
   - component: {fileID: 8665845798655653556}
+  - component: {fileID: 5190101496480289077}
   m_Layer: 7
   m_Name: LanternRed
   m_TagString: Untagged
@@ -643,6 +645,8 @@ MonoBehaviour:
   _rb: {fileID: 4506252640351212901}
   _characterAnimator: {fileID: 246938665570589057}
   _rangeSensor: {fileID: 2903270940243971175}
+  _navAgent: {fileID: 5190101496480289077}
+  _repathInterval: 0.2
 --- !u!114 &972747007414455488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -706,3 +710,25 @@ MonoBehaviour:
   _lungeDistance: 0.45
   _projectileSpeed: 7.5
   _castCheckHeight: 0.55
+--- !u!195 &5190101496480289077
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8561079663058392383}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.6
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1

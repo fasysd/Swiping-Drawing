@@ -75,6 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8bbe2b44d5ab324f8ee2c1a1c2d1c23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.WorldCurveVisualFollower
+  _alignRotationWithSurface: 0
 --- !u!1 &2468778437001774576
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,6 +428,7 @@ GameObject:
   - component: {fileID: 6033999773977747202}
   - component: {fileID: 7061799118523955457}
   - component: {fileID: 2691423600835855143}
+  - component: {fileID: -2018784958773363131}
   m_Layer: 7
   m_Name: KappaRed
   m_TagString: Untagged
@@ -564,6 +566,8 @@ MonoBehaviour:
   _rb: {fileID: 6158757026909762393}
   _characterAnimator: {fileID: 502522814286668927}
   _rangeSensor: {fileID: 8306000680104283600}
+  _navAgent: {fileID: -2018784958773363131}
+  _repathInterval: 0.2
 --- !u!114 &7061799118523955457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,6 +624,28 @@ MonoBehaviour:
   _lungeMotion: {fileID: 7061799118523955457}
   _characterAnimator: {fileID: 502522814286668927}
   _attackCooldown: 1.6
+--- !u!195 &-2018784958773363131
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8638233790847564567}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.6
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
 --- !u!1 &9066770717490358092
 GameObject:
   m_ObjectHideFlags: 0

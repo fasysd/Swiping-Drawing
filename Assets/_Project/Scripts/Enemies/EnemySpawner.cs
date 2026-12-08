@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Swiping.Core;
 using Swiping.Player;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Swiping.Enemies
 {
@@ -23,12 +24,19 @@ namespace Swiping.Enemies
         [SerializeField] private int _maxEnemy = 14;
         [SerializeField] private float _baseSpawnInterval = 2.5f;
 
+        [Header("Spawn Validation (NavMesh)")]
+        [Tooltip("Số lần thử tìm vị trí ngẫu nhiên hợp lệ trên NavMesh trước khi bỏ qua lượt spawn này.")]
+        [SerializeField] private int _maxSpawnAttempts = 12;
+        [Tooltip("Bán kính dò tìm điểm hợp lệ trên NavMesh (nhỏ để đảm bảo điểm ngẫu nhiên không nằm sâu trong vật cản/nước).")]
+        [SerializeField] private float _navMeshSampleRadius = 0.5f;
+
         [Header("Enemy Scaling")]
         [SerializeField] private int _startingEnemyLevel = 1;
         [SerializeField] [Range(0f, 1f)] private float _eliteChance = 0.10f;
 
         private readonly List<EnemyController> _activeEnemies = new List<EnemyController>();
         private float _spawnTimer;
+        private bool _hasLoggedSpawnValidationWarning;
 
         public int ActiveEnemyCount => _activeEnemies.Count;
 
@@ -55,6 +63,8 @@ namespace Swiping.Enemies
             _minEnemy = Mathf.Max(0, _minEnemy);
             _maxEnemy = Mathf.Max(_minEnemy, _maxEnemy);
             _baseSpawnInterval = Mathf.Max(0.1f, _baseSpawnInterval);
+            _maxSpawnAttempts = Mathf.Max(1, _maxSpawnAttempts);
+            _navMeshSampleRadius = Mathf.Max(0.1f, _navMeshSampleRadius);
             _spawnTimer = 0f;
         }
 
@@ -69,10 +79,14 @@ namespace Swiping.Enemies
             // Bước 2: Dọn dẹp tham chiếu quái đã bị hủy khỏi danh sách theo dõi
             PruneDeadOrDestroyedEnemies();
 
-            // Bước 3: Nếu số lượng nhỏ hơn minEnemy thì lập tức spawn thêm cho đủ
+            // Bước 3: Nếu số lượng nhỏ hơn minEnemy thì lập tức spawn thêm cho đủ (dừng nếu không tìm thấy vị trí hợp lệ để tránh lặp vô hạn)
             while (_activeEnemies.Count < _minEnemy)
             {
-                SpawnOneEnemy();
+                if (!SpawnOneEnemy())
+                {
+                    break;
+                }
+
                 _spawnTimer = 0f;
             }
 
@@ -109,20 +123,28 @@ namespace Swiping.Enemies
             return _baseSpawnInterval / speedMultiplier;
         }
 
-        private void SpawnOneEnemy()
+        private bool SpawnOneEnemy()
         {
             // Bước 1: Chọn ngẫu nhiên một Prefab quái hợp lệ từ danh sách
             EnemyController prefab = PickRandomValidPrefab();
             if (prefab == null)
             {
-                return;
+                return false;
             }
 
-            // Bước 2: Tính vị trí spawn ngẫu nhiên trong vành khuyên [minR, maxR] quanh Player trên mặt phẳng XZ
-            float angleRad = Random.Range(0f, Mathf.PI * 2f);
-            float radius = Random.Range(_minRadius, _maxRadius);
-            Vector3 offsetXZ = new Vector3(Mathf.Cos(angleRad) * radius, 0f, Mathf.Sin(angleRad) * radius);
-            Vector3 spawnPosXZ = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z) + offsetXZ;
+            // Bước 2: Thử tìm vị trí spawn hợp lệ trên NavMesh (tránh vật cản và nước) trong vành khuyên [minR, maxR]
+            if (!TryFindValidSpawnPosition(out Vector3 spawnPosXZ))
+            {
+                if (!_hasLoggedSpawnValidationWarning)
+                {
+                    _hasLoggedSpawnValidationWarning = true;
+                    Debug.LogWarning($"[{nameof(EnemySpawner)}] Không tìm thấy vị trí spawn hợp lệ trên NavMesh sau {_maxSpawnAttempts} lần thử. Hãy kiểm tra NavMesh đã được Bake chưa.", this);
+                }
+
+                return false;
+            }
+
+            _hasLoggedSpawnValidationWarning = false;
 
             // Bước 3: Sinh quái, truyền các tham chiếu trận đấu và đăng ký sự kiện chết
             EnemyController instance = Instantiate(prefab, spawnPosXZ, Quaternion.identity);
@@ -136,6 +158,36 @@ namespace Swiping.Enemies
 
             instance.OnEnemyDied += HandleEnemyDied;
             _activeEnemies.Add(instance);
+            return true;
+        }
+
+        private bool TryFindValidSpawnPosition(out Vector3 validPosXZ)
+        {
+            Vector3 playerPosXZ = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
+
+            for (int attempt = 0; attempt < _maxSpawnAttempts; attempt++)
+            {
+                // Bước 1: Lấy ngẫu nhiên một điểm trong vành khuyên [minRadius, maxRadius] quanh Player trên mặt phẳng XZ
+                float angleRad = Random.Range(0f, Mathf.PI * 2f);
+                float radius = Random.Range(_minRadius, _maxRadius);
+                Vector3 offsetXZ = new Vector3(Mathf.Cos(angleRad) * radius, 0f, Mathf.Sin(angleRad) * radius);
+                Vector3 candidatePosXZ = playerPosXZ + offsetXZ;
+
+                // Bước 2: Kiểm tra điểm ứng viên có nằm trên vùng đi được của NavMesh hay không (loại bỏ vùng Obstacle và Water)
+                if (NavMesh.SamplePosition(candidatePosXZ, out NavMeshHit hit, _navMeshSampleRadius, NavMesh.AllAreas))
+                {
+                    Vector3 snappedPosXZ = new Vector3(hit.position.x, 0f, hit.position.z);
+                    float distanceToPlayerSq = (snappedPosXZ - playerPosXZ).sqrMagnitude;
+                    if (distanceToPlayerSq >= _minRadius * _minRadius)
+                    {
+                        validPosXZ = snappedPosXZ;
+                        return true;
+                    }
+                }
+            }
+
+            validPosXZ = Vector3.zero;
+            return false;
         }
 
         private EnemyController PickRandomValidPrefab()
