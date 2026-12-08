@@ -1763,7 +1763,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 6, z: -15}
+  FollowOffset: {x: 0, y: 6.5, z: -9}
 --- !u!114 &886483245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1788,7 +1788,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 50
+    FieldOfView: 77.6
     OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -1815,13 +1815,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 886483243}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  m_LocalPosition: {x: 0, y: 6, z: -15}
+  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 0, y: 6.5, z: -9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 40, y: 0, z: 0}
 --- !u!1 &919224742
 GameObject:
   m_ObjectHideFlags: 0
@@ -2626,8 +2626,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1202125794}
   - component: {fileID: 1202125797}
-  - component: {fileID: 1202125796}
   - component: {fileID: 1202125795}
+  - component: {fileID: 1202125798}
   m_Layer: 9
   m_Name: Ground_XZ
   m_TagString: Untagged
@@ -2645,7 +2645,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 6, y: 1, z: 6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1814290710}
@@ -2699,8 +2699,16 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1202125796
-MeshCollider:
+--- !u!33 &1202125797
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202125793}
+  m_Mesh: {fileID: 4300000, guid: c3ae2e743e77fb94a816d9264ae081d4, type: 2}
+--- !u!65 &1202125798
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2717,18 +2725,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!33 &1202125797
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1202125793}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  serializedVersion: 3
+  m_Size: {x: 60, y: 0.1, z: 60}
+  m_Center: {x: 0, y: -0.05, z: 0}
 --- !u!1 &1291152083
 GameObject:
   m_ObjectHideFlags: 0
@@ -3739,6 +3738,7 @@ GameObject:
   - component: {fileID: 1547590569}
   - component: {fileID: 1547590568}
   - component: {fileID: 1547590571}
+  - component: {fileID: 1547590572}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3779,7 +3779,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 50
+  field of view: 77.6
   orthographic: 0
   orthographic size: 10
   m_Depth: 0
@@ -3845,8 +3845,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1547590566}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  m_LocalPosition: {x: 0, y: 6, z: -15}
+  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 0, y: 6.5, z: -9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3896,6 +3896,24 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1547590572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547590566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb0cbe2ddfe22943bbaac1a9ac9dca8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.WorldCurveController
+  _targetCamera: {fileID: 1547590567}
+  _curveEnabled: 1
+  _curveRadius: 60
+  _autoComputeFocusFromCamera: 1
+  _manualFocusZOffset: 15
+  _applyInSceneView: 0
 --- !u!1 &1577198813
 GameObject:
   m_ObjectHideFlags: 0
@@ -4017,6 +4035,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c5e455773660cd438e48a9719ccdb8b, type: 2}
   _minAnchorDistance: 0.125
   _inkCostPerUnit: 6
+  _failedDrawInkRefundRatio: 0.5
   _minAnchorCount: 6
   _minRecognitionScore: 0.75
   _trailHeightOffset: 0.08

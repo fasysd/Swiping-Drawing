@@ -909,6 +909,7 @@ namespace Swiping.Editor
             worldCanvas.renderMode = RenderMode.WorldSpace;
             RectTransform canvasRect = canvasGo.GetComponent<RectTransform>();
             canvasRect.sizeDelta = new Vector2(260f, 90f);
+            canvasGo.AddComponent<WorldCurveVisualFollower>();
 
             GameObject hpBg = CreateUIImage(canvasGo.transform, "HpBg", squareSprite, new Color(0.1f, 0.1f, 0.1f, 0.85f), Vector2.zero, new Vector2(180f, 18f));
             hpBg.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -24f);

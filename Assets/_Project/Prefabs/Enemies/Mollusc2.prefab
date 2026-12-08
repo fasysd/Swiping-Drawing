@@ -382,6 +382,8 @@ MonoBehaviour:
   _normalTint: {r: 1, g: 1, b: 1, a: 1}
   _eliteTint: {r: 1, g: 0.85, b: 0.35, a: 1}
   _hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  _textSpawnHeightOffset: 1.2
+  _pullTextCooldown: 0.6
 --- !u!114 &1553452275503413608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +483,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2822199184745221593}
   - component: {fileID: 671941704452624128}
+  - component: {fileID: 1822241166609303947}
   m_Layer: 0
   m_Name: WorldCanvas
   m_TagString: Untagged
@@ -533,6 +536,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1822241166609303947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6434676393964999490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8bbe2b44d5ab324f8ee2c1a1c2d1c23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.WorldCurveVisualFollower
 --- !u!1 &8484488016795041802
 GameObject:
   m_ObjectHideFlags: 0

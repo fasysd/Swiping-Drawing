@@ -471,6 +471,7 @@ namespace Swiping.Editor
             Canvas canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvasGo.GetComponent<RectTransform>().sizeDelta = new Vector2(200f, 60f);
+            canvasGo.AddComponent<WorldCurveVisualFollower>();
 
             GameObject hpBg = new GameObject("HpBg");
             hpBg.transform.SetParent(canvasGo.transform, false);
