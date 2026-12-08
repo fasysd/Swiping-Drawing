@@ -27,6 +27,10 @@ namespace Swiping.Enemies
         [SerializeField] private float _respawnDelay = 1.5f;
         [SerializeField] private float _knockbackDamping = 8f;
 
+        [Header("Floating Text")]
+        [SerializeField] private float _textSpawnHeightOffset = 1.2f;
+        [SerializeField] private float _pullTextCooldown = 0.6f;
+
         [Header("Visual Colors")]
         [SerializeField] private Color _normalColor = new Color(0.85f, 0.72f, 0.55f, 1f);
         [SerializeField] private Color _eliteColor = new Color(1f, 0.75f, 0.2f, 1f);
@@ -39,6 +43,7 @@ namespace Swiping.Enemies
         private float _slowTimer;
         private float _slowRatio;
         private float _hitFlashTimer;
+        private float _pullTextTimer;
         private Coroutine _respawnCoroutine;
 
         public int CurrentLevel => _level;
@@ -93,6 +98,11 @@ namespace Swiping.Enemies
                 _hitFlashTimer = Mathf.Max(0f, _hitFlashTimer - Time.deltaTime);
             }
 
+            if (_pullTextTimer > 0f)
+            {
+                _pullTextTimer = Mathf.Max(0f, _pullTextTimer - Time.deltaTime);
+            }
+
             UpdateVisuals();
         }
 
@@ -136,6 +146,16 @@ namespace Swiping.Enemies
             _currentHP = Mathf.Max(0f, _currentHP - finalDamage);
             _hitFlashTimer = 0.12f;
 
+            // Bước 2.1: Yêu cầu TextValueManager hiển thị lượng sát thương thực tế mà Enemy nhận vào
+            if (finalDamage > 0f)
+            {
+                TextValueManager.Instance.Show(
+                    TextValueType.EnemyDamageReceived,
+                    finalDamage,
+                    GetTextSpawnPosition(),
+                    payload.IsCritical);
+            }
+
             Debug.Log($"[DummyEnemy] Hit! Raw={payload.RawDamage:F1}, DR={drEnemy * 100f:F1}%, Final={finalDamage:F1}, Crit={payload.IsCritical}, HP={_currentHP:F1}/{_computedStats.MaxHP:F1}", this);
 
             // Bước 3: Kiểm tra kết liễu, cộng EXP cho Player và đăng ký Kill
@@ -166,6 +186,9 @@ namespace Swiping.Enemies
 
             Vector3 flatDir = new Vector3(directionXZ.x, 0f, directionXZ.z).normalized;
             _knockbackVelocity += flatDir * force;
+
+            // Bước 2: Hiển thị hiệu ứng Đẩy lùi tại vị trí Dummy
+            TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
         }
 
         public void ApplyStun(float duration)
@@ -176,7 +199,13 @@ namespace Swiping.Enemies
                 return;
             }
 
+            bool isNewStun = _stunTimer <= 0f;
             _stunTimer = Mathf.Max(_stunTimer, duration);
+            if (isNewStun)
+            {
+                TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
+            }
+
             UpdateVisuals();
         }
 
@@ -188,8 +217,19 @@ namespace Swiping.Enemies
                 return;
             }
 
-            _slowRatio = Mathf.Clamp01(Mathf.Max(_slowRatio, slowRatio));
+            float clampedRatio = Mathf.Clamp01(slowRatio);
+            bool shouldShowText = _slowTimer <= 0f || clampedRatio > _slowRatio + 0.01f;
+            _slowRatio = Mathf.Max(_slowRatio, clampedRatio);
             _slowTimer = Mathf.Max(_slowTimer, duration);
+
+            if (shouldShowText)
+            {
+                TextValueManager.Instance.ShowText(
+                    TextValueType.StatusSlow,
+                    $"Làm chậm -{Mathf.RoundToInt(clampedRatio * 100f)}%",
+                    GetTextSpawnPosition());
+            }
+
             UpdateVisuals();
         }
 
@@ -204,6 +244,18 @@ namespace Swiping.Enemies
             Vector3 targetPos = new Vector3(targetCenterXZ.x, transform.position.y, targetCenterXZ.z);
             Vector3 nextPos = Vector3.MoveTowards(transform.position, targetPos, pullSpeed * deltaTime);
             _rb.MovePosition(nextPos);
+
+            // Bước 2: Hiển thị chữ Hút theo nhịp cooldown để tránh spam mỗi frame
+            if (_pullTextTimer <= 0f)
+            {
+                _pullTextTimer = _pullTextCooldown;
+                TextValueManager.Instance.ShowText(TextValueType.StatusPull, "Hút", GetTextSpawnPosition());
+            }
+        }
+
+        private Vector3 GetTextSpawnPosition()
+        {
+            return transform.position + Vector3.up * _textSpawnHeightOffset;
         }
 
         private void HandleDeath()

@@ -23,7 +23,7 @@ namespace Swiping.Combat
         [SerializeField] private InputActionReference _pointerPositionAction;
 
         [Header("Settings")]
-        [SerializeField] private float _slashHeightOffset = 0.2f;
+        [SerializeField] private float _slashHeightOffset = 0.5f;
 
         private bool _isSlashing;
         private bool _isAutoSlashEnabled;
@@ -115,9 +115,8 @@ namespace Swiping.Combat
             }
 
             Vector2 screenPos = _pointerPositionAction.action.ReadValue<Vector2>();
-            if (XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, out Vector3 worldPointXZ))
+            if (XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, _slashHeightOffset, out Vector3 worldPointXZ))
             {
-                worldPointXZ.y = _slashHeightOffset;
                 _slashHitbox.MoveStroke(worldPointXZ);
             }
         }
@@ -218,14 +217,13 @@ namespace Swiping.Combat
 
         private void StartSlashAtPointer()
         {
-            // Bước 1: Chiếu tọa độ con trỏ chuột xuống mặt phẳng XZ và kích hoạt SlashHitbox
+            // Bước 1: Chiếu tọa độ con trỏ chuột xuống mặt phẳng XZ tại độ cao _slashHeightOffset và kích hoạt SlashHitbox
             Vector2 screenPos = _pointerPositionAction.action.ReadValue<Vector2>();
-            if (!XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, out Vector3 worldPointXZ))
+            if (!XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, _slashHeightOffset, out Vector3 worldPointXZ))
             {
                 return;
             }
 
-            worldPointXZ.y = _slashHeightOffset;
             _isSlashing = true;
             _slashHitbox.BeginStroke(
                 worldPointXZ,

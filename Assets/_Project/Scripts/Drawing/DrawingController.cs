@@ -26,12 +26,14 @@ namespace Swiping.Drawing
         [SerializeField] private List<GestureTemplateSO> _gestureTemplates = new List<GestureTemplateSO>();
         [SerializeField] private float _minAnchorDistance = 0.25f;
         [SerializeField] private float _inkCostPerUnit = 6f;
+        [SerializeField] [Range(0f, 1f)] private float _failedDrawInkRefundRatio = 0.5f;
         [SerializeField] private int _minAnchorCount = 6;
         [SerializeField] [Range(0.5f, 0.95f)] private float _minRecognitionScore = 0.75f;
         [SerializeField] private float _trailHeightOffset = 0.08f;
 
         private readonly List<Vector2> _screenAnchors = new List<Vector2>();
         private readonly List<Vector3> _worldAnchorsXZ = new List<Vector3>();
+        private float _consumedInkThisStroke;
 
         public bool IsDrawing { get; private set; }
 
@@ -129,7 +131,9 @@ namespace Swiping.Drawing
             if (distance >= _minAnchorDistance)
             {
                 float inkCost = distance * _inkCostPerUnit;
+                float inkBefore = _playerInk.CurrentInk;
                 bool hasRemainingInk = _playerInk.TryConsumeInk(inkCost);
+                _consumedInkThisStroke += Mathf.Max(0f, inkBefore - _playerInk.CurrentInk);
 
                 _screenAnchors.Add(screenPos);
                 _worldAnchorsXZ.Add(worldPointXZ);
@@ -168,10 +172,12 @@ namespace Swiping.Drawing
                 return;
             }
 
-            // Bước 2: Bắt đầu vẽ và tạm dừng cơ chế tự hồi mực
+            // Bước 2: Bắt đầu vẽ, tạm dừng hồi mực và tạm dừng thời gian trận đấu
             worldPointXZ.y = _trailHeightOffset;
             IsDrawing = true;
+            _consumedInkThisStroke = 0f;
             _playerInk.SetRegenPaused(true);
+            _matchStateController.SetDrawingPaused(true);
             OnDrawingStateChanged?.Invoke(true);
 
             _screenAnchors.Clear();
@@ -216,9 +222,10 @@ namespace Swiping.Drawing
                 return;
             }
 
-            // Bước 2: Kết thúc trạng thái vẽ, bật lại hồi mực và xóa nét vẽ tạm
+            // Bước 2: Kết thúc trạng thái vẽ, bật lại hồi mực, khôi phục thời gian trận đấu và xóa nét vẽ tạm
             IsDrawing = false;
             _playerInk.SetRegenPaused(false);
+            _matchStateController.SetDrawingPaused(false);
             _drawLineRenderer.positionCount = 0;
             OnDrawingStateChanged?.Invoke(false);
 
@@ -227,6 +234,7 @@ namespace Swiping.Drawing
             {
                 _screenAnchors.Clear();
                 _worldAnchorsXZ.Clear();
+                RefundFailedStrokeInk();
                 OnDrawingFeedback?.Invoke("Nét vẽ quá ngắn");
                 return;
             }
@@ -241,28 +249,50 @@ namespace Swiping.Drawing
             List<GestureMatchResult> matches = DollarOneRecognizer.Recognize(candidatePoints, _gestureTemplates, _minRecognitionScore);
             if (matches.Count == 0)
             {
+                RefundFailedStrokeInk();
                 OnDrawingFeedback?.Invoke("Không nhận diện được hình vẽ (<75%)");
                 return;
             }
 
             if (_skillExecutor.TryCastFromCandidates(matches, centerXZ, drawnWorldSize, out string castInfo))
             {
+                _consumedInkThisStroke = 0f;
                 OnDrawingFeedback?.Invoke(castInfo);
             }
             else
             {
+                RefundFailedStrokeInk();
                 OnDrawingFeedback?.Invoke($"Nhận diện {matches[0].Template.TemplateName} ({matches[0].Score * 100f:F0}%) nhưng chưa mở khóa hoặc đang hồi chiêu");
+            }
+        }
+
+        private void RefundFailedStrokeInk()
+        {
+            // Bước 1: Hoàn lại 50% (theo cấu hình) lượng mực đã tiêu thụ khi tổng kết hình không có kỹ năng phù hợp
+            float refundAmount = _consumedInkThisStroke * _failedDrawInkRefundRatio;
+            _consumedInkThisStroke = 0f;
+
+            if (refundAmount > 0f && _playerInk != null)
+            {
+                _playerInk.RestoreInk(refundAmount);
             }
         }
 
         private void CancelDrawingWithoutCast()
         {
-            // Bước 1: Hủy trạng thái vẽ hiện tại và khôi phục hồi mực
+            // Bước 1: Hủy trạng thái vẽ hiện tại, khôi phục hồi mực và thời gian trận đấu
             bool wasDrawing = IsDrawing;
             IsDrawing = false;
+            _consumedInkThisStroke = 0f;
+
             if (_playerInk != null)
             {
                 _playerInk.SetRegenPaused(false);
+            }
+
+            if (_matchStateController != null)
+            {
+                _matchStateController.SetDrawingPaused(false);
             }
 
             if (_drawLineRenderer != null)

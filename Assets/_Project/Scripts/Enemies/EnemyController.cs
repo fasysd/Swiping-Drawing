@@ -28,11 +28,16 @@ namespace Swiping.Enemies
         [SerializeField] private Color _eliteTint = new Color(1f, 0.85f, 0.35f, 1f);
         [SerializeField] private Color _hitFlashColor = new Color(1f, 0.35f, 0.35f, 1f);
 
+        [Header("Floating Text")]
+        [SerializeField] private float _textSpawnHeightOffset = 1.2f;
+        [SerializeField] private float _pullTextCooldown = 0.6f;
+
         private EnemyComputedStats _computedStats;
         private float _currentHP;
         private float _stunTimer;
         private float _slowTimer;
         private float _hitFlashTimer;
+        private float _pullTextTimer;
 
         public int CurrentLevel => _level;
         public bool IsDead { get; private set; }
@@ -124,6 +129,11 @@ namespace Swiping.Enemies
                 _hitFlashTimer = Mathf.Max(0f, _hitFlashTimer - Time.deltaTime);
             }
 
+            if (_pullTextTimer > 0f)
+            {
+                _pullTextTimer = Mathf.Max(0f, _pullTextTimer - Time.deltaTime);
+            }
+
             if (KnockbackVelocity.sqrMagnitude > 0.001f)
             {
                 KnockbackVelocity = Vector3.MoveTowards(KnockbackVelocity, Vector3.zero, _knockbackDamping * Time.deltaTime);
@@ -161,6 +171,16 @@ namespace Swiping.Enemies
             _currentHP = Mathf.Max(0f, _currentHP - finalDamage);
             _hitFlashTimer = 0.12f;
 
+            // Bước 2.1: Yêu cầu TextValueManager hiển thị lượng sát thương thực tế mà quái nhận vào
+            if (finalDamage > 0f)
+            {
+                TextValueManager.Instance.Show(
+                    TextValueType.EnemyDamageReceived,
+                    finalDamage,
+                    GetTextSpawnPosition(),
+                    payload.IsCritical);
+            }
+
             bool killed = _currentHP <= 0f;
             if (killed)
             {
@@ -188,6 +208,9 @@ namespace Swiping.Enemies
 
             Vector3 flatDir = new Vector3(directionXZ.x, 0f, directionXZ.z).normalized;
             KnockbackVelocity += flatDir * force;
+
+            // Bước 2: Hiển thị hiệu ứng Đẩy lùi tại vị trí quái
+            TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
         }
 
         public void ApplyStun(float duration)
@@ -198,7 +221,12 @@ namespace Swiping.Enemies
                 return;
             }
 
+            bool isNewStun = _stunTimer <= 0f;
             _stunTimer = Mathf.Max(_stunTimer, duration);
+            if (isNewStun)
+            {
+                TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
+            }
         }
 
         public void ApplySlow(float slowRatio, float duration)
@@ -209,8 +237,18 @@ namespace Swiping.Enemies
                 return;
             }
 
-            SlowRatio = Mathf.Clamp01(Mathf.Max(SlowRatio, slowRatio));
+            float clampedRatio = Mathf.Clamp01(slowRatio);
+            bool shouldShowText = _slowTimer <= 0f || clampedRatio > SlowRatio + 0.01f;
+            SlowRatio = Mathf.Max(SlowRatio, clampedRatio);
             _slowTimer = Mathf.Max(_slowTimer, duration);
+
+            if (shouldShowText)
+            {
+                TextValueManager.Instance.ShowText(
+                    TextValueType.StatusSlow,
+                    $"Làm chậm -{Mathf.RoundToInt(clampedRatio * 100f)}%",
+                    GetTextSpawnPosition());
+            }
         }
 
         public void ApplyPull(Vector3 targetCenterXZ, float pullSpeed, float deltaTime)
@@ -223,6 +261,18 @@ namespace Swiping.Enemies
 
             Vector3 targetPos = new Vector3(targetCenterXZ.x, transform.position.y, targetCenterXZ.z);
             transform.position = Vector3.MoveTowards(transform.position, targetPos, pullSpeed * deltaTime);
+
+            // Bước 2: Hiển thị chữ Hút theo nhịp cooldown để tránh spam mỗi frame
+            if (_pullTextTimer <= 0f)
+            {
+                _pullTextTimer = _pullTextCooldown;
+                TextValueManager.Instance.ShowText(TextValueType.StatusPull, "Hút", GetTextSpawnPosition());
+            }
+        }
+
+        private Vector3 GetTextSpawnPosition()
+        {
+            return transform.position + Vector3.up * _textSpawnHeightOffset;
         }
 
         private void HandleDeath()

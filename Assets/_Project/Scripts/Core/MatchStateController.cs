@@ -10,7 +10,10 @@ namespace Swiping.Core
         [Header("Input")]
         [SerializeField] private InputActionReference _pauseAction;
 
+        private bool _isDrawingPaused;
+
         public MatchState CurrentState { get; private set; } = MatchState.Playing;
+        public bool IsSimulationPaused => CurrentState != MatchState.Playing || _isDrawingPaused;
         public float ElapsedMatchTime { get; private set; }
         public int TotalKills { get; private set; }
 
@@ -29,9 +32,10 @@ namespace Swiping.Core
 
             // Bước 2: Khởi tạo trạng thái ban đầu là Playing và đồng bộ Time.timeScale
             CurrentState = MatchState.Playing;
+            _isDrawingPaused = false;
             ElapsedMatchTime = 0f;
             TotalKills = 0;
-            Time.timeScale = 1f;
+            SyncTimeScale();
         }
 
         private void OnEnable()
@@ -87,9 +91,21 @@ namespace Swiping.Core
 
             // Bước 3: Cập nhật trạng thái, điều chỉnh Time.timeScale và phát sự kiện cho UI/hệ thống khác
             CurrentState = newState;
-            Time.timeScale = CurrentState == MatchState.Playing ? 1f : 0f;
+            SyncTimeScale();
             OnStateChanged?.Invoke(CurrentState);
             return true;
+        }
+
+        public void SetDrawingPaused(bool isPaused)
+        {
+            // Bước 1: Bật/tắt tạm dừng thời gian khi người chơi đang vẽ mà không làm đổi MatchState
+            if (_isDrawingPaused == isPaused)
+            {
+                return;
+            }
+
+            _isDrawingPaused = isPaused;
+            SyncTimeScale();
         }
 
         public void SetGameOver()
@@ -101,7 +117,8 @@ namespace Swiping.Core
             }
 
             CurrentState = MatchState.GameOver;
-            Time.timeScale = 0f;
+            _isDrawingPaused = false;
+            SyncTimeScale();
             OnStateChanged?.Invoke(CurrentState);
         }
 
@@ -133,9 +150,16 @@ namespace Swiping.Core
         public void RestartMatch()
         {
             // Bước 1: Khôi phục Time.timeScale trước khi tải lại scene hiện tại
+            _isDrawingPaused = false;
             Time.timeScale = 1f;
             Scene activeScene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(activeScene.buildIndex);
+        }
+
+        private void SyncTimeScale()
+        {
+            // Bước 1: Chỉ cho thời gian chạy khi ở trạng thái Playing và không đang tạm dừng để vẽ
+            Time.timeScale = (CurrentState == MatchState.Playing && !_isDrawingPaused) ? 1f : 0f;
         }
 
         private void HandlePausePerformed(InputAction.CallbackContext context)

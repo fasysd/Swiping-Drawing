@@ -104,6 +104,19 @@ namespace Swiping.Player
             return true;
         }
 
+        public void RestoreInk(float amount)
+        {
+            // Bước 1: Bỏ qua nếu lượng mực hoàn lại không hợp lệ
+            if (amount <= 0f)
+            {
+                return;
+            }
+
+            // Bước 2: Cộng lại mực (không vượt quá MaxInk) và thông báo cho HUD
+            CurrentInk = Mathf.Min(MaxInk, CurrentInk + amount);
+            OnInkChanged?.Invoke(CurrentInk, MaxInk, IsRegenPaused);
+        }
+
         private void HandleStatsChanged()
         {
             // Bước 1: Kẹp lượng mực hiện tại theo MaxInk mới và cập nhật HUD

@@ -12,6 +12,9 @@ namespace Swiping.Player
         [SerializeField] private PlayerExperience _experience;
         [SerializeField] private MatchStateController _matchStateController;
 
+        [Header("Floating Text")]
+        [SerializeField] private float _textSpawnHeightOffset = 1.2f;
+
         public float CurrentHP { get; private set; }
         public float CurrentShield { get; private set; }
         public float MaxHP => _stats != null ? _stats.MaxHP : 100f;
@@ -95,12 +98,13 @@ namespace Swiping.Player
 
             float damageTaken = CombatFormula.CalculateEnemyDamageToPlayer(payload.RawDamage, drPlayer);
 
-            // Bước 3: Trừ vào bể Khiên chung trước, phần sát thương dư mới trừ vào HP
+            // Bước 3: Trừ vào bể Khiên chung trước, phần sát thương dư mới trừ vào HP và hiển thị TextValue tương ứng
             float absorbed = Mathf.Min(CurrentShield, damageTaken);
             if (absorbed > 0f)
             {
                 CurrentShield -= absorbed;
                 OnShieldChanged?.Invoke(CurrentShield);
+                TextValueManager.Instance.Show(TextValueType.ShieldDamageBlocked, absorbed, GetTextSpawnPosition());
             }
 
             float overflow = damageTaken - absorbed;
@@ -108,6 +112,7 @@ namespace Swiping.Player
             {
                 CurrentHP = Mathf.Max(0f, CurrentHP - overflow);
                 OnHealthChanged?.Invoke(CurrentHP, MaxHP);
+                TextValueManager.Instance.Show(TextValueType.CharacterDamageReceived, overflow, GetTextSpawnPosition(), payload.IsCritical);
             }
 
             // Bước 4: Kiểm tra điều kiện Game Over nếu máu chạm 0
@@ -154,14 +159,26 @@ namespace Swiping.Player
 
         public void Heal(float amount)
         {
-            // Bước 1: Hồi máu và giới hạn trong MaxHP
+            // Bước 1: Hồi máu, giới hạn trong MaxHP và hiển thị lượng máu thực tế đã hồi
             if (IsDead || amount <= 0f)
             {
                 return;
             }
 
+            float previousHP = CurrentHP;
             CurrentHP = Mathf.Min(MaxHP, CurrentHP + amount);
+            float actualHeal = CurrentHP - previousHP;
+
             OnHealthChanged?.Invoke(CurrentHP, MaxHP);
+            if (actualHeal > 0f)
+            {
+                TextValueManager.Instance.Show(TextValueType.CharacterHeal, actualHeal, GetTextSpawnPosition());
+            }
+        }
+
+        private Vector3 GetTextSpawnPosition()
+        {
+            return transform.position + Vector3.up * _textSpawnHeightOffset;
         }
 
         private void HandleStatsChanged()

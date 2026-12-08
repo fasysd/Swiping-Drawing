@@ -62,7 +62,7 @@ Người chơi giữ chuột phải để vẽ một nét liền trên màn hìn
 
 ```mermaid
 flowchart TD
-    S1["1. Nhấn giữ chuột phải<br/>Bắt đầu trạng thái Vẽ"] --> S2["2. Tạm dừng hồi Mực<br/>(Ink Regen = 0)"]
+    S1["1. Nhấn giữ chuột phải<br/>Bắt đầu trạng thái Vẽ"] --> S2["2. Tạm dừng game (Time.timeScale = 0)<br/>& Tạm dừng hồi Mực (Ink Regen = 0)"]
     S2 --> S3["3. Di chuyển chuột<br/>Tiêu hao Mực theo độ dài nét vẽ"]
     S3 --> S4{"Khoảng cách từ con trỏ đến<br/>điểm neo cuối >= Ngưỡng?"}
     S4 -- "Có" --> S5["Cập nhật thêm điểm neo mới"]
@@ -70,19 +70,20 @@ flowchart TD
     S5 --> S7{"Thả chuột phải<br/>HOẶC Mực hiện tại <= 0?"}
     S6 --> S7
     S7 -- "Chưa" --> S3
-    S7 -- "Rồi" --> S8["4. Kết thúc Vẽ & Bật lại hồi Mực"]
+    S7 -- "Rồi" --> S8["4. Kết thúc Vẽ, khôi phục thời gian game<br/>& Bật lại hồi Mực"]
     S8 --> S9["5. Phân tích nét vẽ bằng thuật toán $1<br/>Lọc hình khớp có độ chính xác >= 75%<br/>& đúng quy tắc đóng/mở"]
     S9 --> S10["6. Duyệt danh sách kỹ năng phù hợp<br/>(Đã mở khóa + Không đang hồi chiêu)"]
     S10 --> S11{"Tìm thấy kỹ năng phù hợp?"}
     S11 -- "Có" --> S12["7. Sinh GameObject kỹ năng tại World Space<br/>với vị trí & kích cỡ (clamp Min..Max)<br/>Đặt Cooldown & Kết thúc"]
-    S11 -- "Không" --> S13["Không thi triển kỹ năng<br/>(Mực đã vẽ không hoàn lại)"]
+    S11 -- "Không" --> S13["Không thi triển kỹ năng<br/>Hoàn lại 50% lượng mực đã tiêu thụ"]
 ```
 
 #### Các quy tắc chi tiết của cơ chế Vẽ
-1. **Tiêu hao & Hồi Mực (Ink):**
-   - Trong suốt quá trình đang vẽ, cơ chế **tự động hồi mực tạm dừng hoàn toàn**.
-   - Vẽ đến đâu tiêu hao mực đến đó (tốc độ tiêu hao theo khoảng cách vẽ sẽ cấu hình trong Inspector).
-   - Ngay khi kết thúc vẽ (do thả tay hoặc cạn mực), hồi mực hoạt động trở lại.
+1. **Tạm dừng trận đấu, Tiêu hao & Hoàn Mực (Pause & Ink):**
+   - Trong suốt quá trình đang vẽ (từ lúc nhấn giữ chuột phải cho đến khi thả tay hoặc cạn mực), **thời gian trận đấu tạm dừng (`Time.timeScale = 0`)**: nhân vật, quái vật, bộ đếm thời gian và hồi chiêu đều đứng yên, đồng thời cơ chế **tự động hồi mực tạm dừng hoàn toàn**.
+   - Vẽ đến đâu tiêu hao mực đến đó (tốc độ tiêu hao theo khoảng cách vẽ cấu hình trong Inspector).
+   - Ngay khi kết thúc vẽ (do thả tay hoặc cạn mực), thời gian trận đấu và cơ chế hồi mực hoạt động trở lại.
+   - Khi tổng kết hình vẽ mà **không có kỹ năng nào phù hợp được thi triển** (nét vẽ quá ngắn, không khớp hình `< 75%`, hoặc kỹ năng chưa mở khóa / đang hồi chiêu), hệ thống **hoàn lại 50% lượng mực thực tế đã tiêu thụ** trong nét vẽ đó (`_failedDrawInkRefundRatio = 0.5`). Nếu hủy vẽ giữa chừng do trận đấu chuyển sang `Paused`, `BuffSelection` hoặc `GameOver`, nét vẽ bị hủy và không tính hoàn mực.
 2. **Lấy mẫu điểm neo (Anchor Point Sampling):**
    - Nét vẽ là một đường **liên tục duy nhất** (single continuous stroke).
    - Chỉ thêm điểm neo mới vào danh sách khi ngòi bút di chuyển cách điểm neo mới nhất một khoảng tối thiểu (`MinAnchorDistance`) để giảm nhiễu và tối ưu hiệu năng cho thuật toán nhận diện.

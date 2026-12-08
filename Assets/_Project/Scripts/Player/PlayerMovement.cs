@@ -57,8 +57,8 @@ namespace Swiping.Player
 
         private void Update()
         {
-            // Bước 1: Đọc vector di chuyển 8 hướng từ Unity Input System
-            if (_matchStateController.CurrentState != MatchState.Playing)
+            // Bước 1: Đọc vector di chuyển 8 hướng từ Unity Input System (khóa khi trận đấu tạm dừng hoặc đang vẽ)
+            if (_matchStateController.IsSimulationPaused)
             {
                 _moveInput = Vector2.zero;
                 _characterAnimator.SetAction(CharacterAnimAction.Idle);
@@ -74,8 +74,8 @@ namespace Swiping.Player
 
         private void FixedUpdate()
         {
-            // Bước 1: Dừng vận tốc ngay nếu không ở trạng thái Playing
-            if (_matchStateController.CurrentState != MatchState.Playing)
+            // Bước 1: Dừng vận tốc ngay nếu trận đấu đang tạm dừng (bao gồm lúc đang vẽ)
+            if (_matchStateController.IsSimulationPaused)
             {
                 _rb.linearVelocity = Vector3.zero;
                 return;

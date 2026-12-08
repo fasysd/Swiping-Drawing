@@ -103,7 +103,7 @@ flowchart TB
 
 #### `MatchState` & `MatchStateController`
 - `public enum MatchState { Playing, BuffSelection, Paused, GameOver }`
-- **Trách nhiệm:** Giữ trạng thái duy nhất của trận đấu, cập nhật `Time.timeScale` (`1f` khi `Playing`, `0f` ở 3 trạng thái còn lại) và phát sự kiện `event Action<MatchState> OnStateChanged`.
+- **Trách nhiệm:** Giữ trạng thái duy nhất của trận đấu, đồng bộ `Time.timeScale` (`1f` khi `Playing && !_isDrawingPaused`, `0f` khi đang vẽ hoặc ở 3 trạng thái còn lại) thông qua `SetDrawingPaused(bool)` và `IsSimulationPaused`, và phát sự kiện `event Action<MatchState> OnStateChanged`.
 - **Quy tắc chuyển trạng thái:** Khi đang ở `GameOver` thì chặn mọi yêu cầu chuyển về `Playing`/`BuffSelection`/`Paused`.
 
 #### `CombatFormula` (Static Pure C# Class)
@@ -169,9 +169,9 @@ Mỗi component chỉ phụ trách 1 nhiệm vụ, nhận tham chiếu qua `[Ser
 | `PlayerStatsConfigSO` | `ScriptableObject` lưu 11 giá trị Level 1, mức tăng trưởng/cấp, trần cứng `MaxCDR = 0.50f`, `MaxCritChance = 1.00f`, `PixelsPerUnit`. | — |
 | `PlayerStats` | Tính toán 11 chỉ số hiện tại = `Base(Lv) + FlatBuffTotal`. Cung cấp API `AddStatBonus(StatType, float amount)` và `IsStatAtCap(StatType)` (kiểm tra `CDR >= 50%`, `CritChance >= 100%`). | `OnStatsChanged` |
 | `PlayerHealthAndShield` | Lưu `CurrentHP` và **1 bể Khiên duy nhất `CurrentShield`** (vĩnh viễn đến khi vỡ/xóa). Hồi HP mỗi giây theo `HPRegen` khi `MatchState == Playing`. Cung cấp `TakeDamage(DamagePayload)` (trừ `CurrentShield` trước → tràn sang `CurrentHP`), `AddShield(float)`, `StripAllShield()`, `Heal(float)`. | `OnHealthChanged`, `OnShieldChanged`, `OnPlayerDied` |
-| `PlayerInk` | Lưu `CurrentInk`. Tự hồi mỗi giây theo `InkRegen` khi `MatchState == Playing` và `!IsRegenPaused`. Cung cấp `SetRegenPaused(bool)` và `TryConsumeInk(float amount)` (trả về lượng mực còn lại / báo cạn mực). | `OnInkChanged`, `OnInkDepleted` |
+| `PlayerInk` | Lưu `CurrentInk`. Tự hồi mỗi giây theo `InkRegen` khi `MatchState == Playing` và `!IsRegenPaused`. Cung cấp `SetRegenPaused(bool)`, `TryConsumeInk(float amount)` (trả về trạng thái còn mực / báo cạn mực) và `RestoreInk(float amount)` (hoàn lại mực, kẹp theo `MaxInk`). | `OnInkChanged`, `OnInkDepleted` |
 | `PlayerExperience` | Lưu `Level` (khởi đầu `1`) và `CurrentEXP`. `AddExp(float)` dùng vòng lặp `while (CurrentEXP >= EXP_next(Level))` để hỗ trợ lên nhiều cấp liên tiếp. | `OnExpChanged`, `OnLevelUp(int newLevel)` |
-| `PlayerMovement` | Đọc `Move` từ Input System, tính `MoveSpeed / PPU`, áp dụng vận tốc lên `Rigidbody.linearVelocity` trên mặt phẳng `XZ` trong `FixedUpdate()`, truyền hướng & trạng thái di chuyển qua `CharacterAnimatorController`. Validate `_rb != null` và cảnh báo nếu `_rb.useGravity == true` trong `Awake()`. | — |
+| `PlayerMovement` | Đọc `Move` từ Input System (khóa khi `MatchStateController.IsSimulationPaused == true`), tính `MoveSpeed / PPU`, áp dụng vận tốc lên `Rigidbody.linearVelocity` trên mặt phẳng `XZ` trong `FixedUpdate()`, truyền hướng & trạng thái di chuyển qua `CharacterAnimatorController`. Validate `_rb != null` và cảnh báo nếu `_rb.useGravity == true` trong `Awake()`. | — |
 | `CharacterAnimatorController` | Thành phần trung gian điều khiển `Animator` (`PlayerAnimator`, 2 Blend Tree `Idle`/`Run` với parameter `MoveX`, `MoveY`, `IsMoving`) thông qua `SetDirection`, `SetAction`, `UpdateLocomotion`. | — |
 
 - **Cấu hình `VisualSprite25D` (child của `Player`):** `localPosition = (0, 0, 0)`, `localRotation = (0, 0, 0)`, `localScale = (1, 1, 1)`, `Sprite = Character_0` (`Assets/_Sprites/Character.png`), `Material = M_Sprite25D_Lit`, `Cast Shadows = On`, `Receive Shadows = True`, `Animator = PlayerAnimator`.
@@ -198,16 +198,17 @@ Mỗi component chỉ phụ trách 1 nhiệm vụ, nhận tham chiếu qua `[Ser
 ### 3.5. Kiểu tấn công 2: Vẽ & Thuật toán `$1` (`Scripts/Drawing/` & `Scripts/Skills/`)
 
 #### Luồng Vẽ (`DrawingController`)
-1. **Bắt đầu (`Draw` started):** Kiểm tra `MatchState == Playing` và `CurrentInk > 0` → đặt `IsDrawing = true` → gọi `_playerInk.SetRegenPaused(true)` → ghi điểm neo đầu tiên trên mặt phẳng `XZ` (lưu song song cả `List<Vector2>` chiếu 2D để phân tích `$1` và `List<Vector3>` trên `XZ` để tính tâm/kích cỡ World Space).
+1. **Bắt đầu (`Draw` started):** Kiểm tra `MatchState == Playing` và `CurrentInk > 0` → đặt `IsDrawing = true`, reset `_consumedInkThisStroke = 0f` → gọi `_playerInk.SetRegenPaused(true)` và `_matchStateController.SetDrawingPaused(true)` (`Time.timeScale = 0f`) → ghi điểm neo đầu tiên trên mặt phẳng `XZ` (lưu song song cả `List<Vector2>` chiếu 2D để phân tích `$1` và `List<Vector3>` trên `XZ` để tính tâm/kích cỡ World Space).
 2. **Đang vẽ (`Update`):**
    - Chiếu con trỏ chuột xuống `XZ`. Tính `distance = Vector3.Distance(currentPoint, lastAnchor)`.
    - Nếu `distance >= _minAnchorDistance`:
-     - Tiêu hao mực `cost = distance * _inkCostPerUnit`.
+     - Tiêu hao mực `cost = distance * _inkCostPerUnit` qua `_playerInk.TryConsumeInk(cost)` và cộng dồn lượng mực thực tế đã trừ vào `_consumedInkThisStroke`.
      - Thêm điểm neo mới vào danh sách và cập nhật `LineRenderer` hiển thị nét vẽ.
      - Nếu `CurrentInk <= 0` → tự động kết thúc vẽ ngay lập tức.
 3. **Kết thúc (`Draw` canceled hoặc hết mực):**
-   - Đặt `IsDrawing = false`, gọi `_playerInk.SetRegenPaused(false)`, xóa nét vẽ tạm.
-   - Nếu số điểm neo đủ tối thiểu → gọi `DollarOneRecognizer.Recognize(...)` → truyền danh sách kết quả khớp (`>= 75%`) sang `DrawSkillExecutor.TryCastFromCandidates(...)`.
+   - Đặt `IsDrawing = false`, gọi `_playerInk.SetRegenPaused(false)`, gọi `_matchStateController.SetDrawingPaused(false)` (khôi phục `Time.timeScale = 1f`), xóa nét vẽ tạm.
+   - Tổng kết nét vẽ: kiểm tra `_minAnchorCount`, gọi `DollarOneRecognizer.Recognize(...)` và truyền danh sách kết quả khớp (`>= 75%`) sang `DrawSkillExecutor.TryCastFromCandidates(...)`.
+   - Nếu **không có kỹ năng phù hợp được thi triển** (nét quá ngắn, `< 75%`, hoặc kỹ năng chưa mở khóa/đang hồi chiêu) → hoàn lại `50%` (`_failedDrawInkRefundRatio = 0.5f`) lượng mực thực tế đã tiêu thụ qua `_playerInk.RestoreInk(...)`.
 
 #### Thuật toán `$1` (`DollarOneRecognizer` — Pure C# Class)
 - Cài đặt đúng chuẩn `$1 Unistroke Recognizer` (Wobbrock et al.):
