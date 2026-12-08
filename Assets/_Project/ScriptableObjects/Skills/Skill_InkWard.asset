@@ -20,4 +20,4 @@ MonoBehaviour:
   _skillPrefab: {fileID: 4686229988541695457, guid: 28794df225b017a4795d451706f7a2a6, type: 3}
   _baseCooldown: 4
   _minWorldSize: 2
-  _maxWorldSize: 5.5
+  _maxWorldSize: 15

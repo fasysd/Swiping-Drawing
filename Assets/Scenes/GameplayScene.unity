@@ -360108,10 +360108,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
   - {fileID: 11400000, guid: 8c5e455773660cd438e48a9719ccdb8b, type: 2}
   _minAnchorDistance: 0.125
-  _inkCostPerUnit: 6
+  _inkCostPerUnit: 3
   _failedDrawInkRefundRatio: 0.5
   _minAnchorCount: 6
-  _minRecognitionScore: 0.75
+  _minRecognitionScore: 0.5
   _trailHeightOffset: 0.08
 --- !u!4 &1577198818
 Transform:
@@ -360183,6 +360183,7 @@ MonoBehaviour:
   _baseSpawnInterval: 2.5
   _maxSpawnAttempts: 12
   _navMeshSampleRadius: 0.5
+  _despawnRadiusBuffer: 0
   _startingEnemyLevel: 1
   _eliteChance: 0.1
 --- !u!1001 &1584613466

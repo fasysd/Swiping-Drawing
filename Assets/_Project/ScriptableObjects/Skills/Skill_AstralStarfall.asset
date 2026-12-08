@@ -19,5 +19,5 @@ MonoBehaviour:
   _gestureTemplate: {fileID: 11400000, guid: 70124f6e12e9ea440a6f70fc9475a540, type: 2}
   _skillPrefab: {fileID: 7275171349967181757, guid: 6382804d21deff64aa60fdea33c6e47b, type: 3}
   _baseCooldown: 12
-  _minWorldSize: 3
-  _maxWorldSize: 7.5
+  _minWorldSize: 2
+  _maxWorldSize: 15
