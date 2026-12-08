@@ -29,6 +29,13 @@ namespace Swiping.Enemies
             }
         }
 
+        private void OnDisable()
+        {
+            // Bước 1: Xóa mục tiêu đang lưu khi quái bị tắt để trả về Pool
+            CurrentTargetDamageable = null;
+            CurrentTargetTransform = null;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             // Bước 1: Lọc đúng Layer mục tiêu (Player) và kiểm tra IDamageable

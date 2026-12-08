@@ -24,17 +24,21 @@ namespace Swiping.Enemies
         [SerializeField] private int _maxEnemy = 14;
         [SerializeField] private float _baseSpawnInterval = 2.5f;
 
-        [Header("Spawn Validation (NavMesh)")]
+        [Header("Spawn Validation & Despawn (NavMesh)")]
         [Tooltip("Số lần thử tìm vị trí ngẫu nhiên hợp lệ trên NavMesh trước khi bỏ qua lượt spawn này.")]
         [SerializeField] private int _maxSpawnAttempts = 12;
         [Tooltip("Bán kính dò tìm điểm hợp lệ trên NavMesh (nhỏ để đảm bảo điểm ngẫu nhiên không nằm sâu trong vật cản/nước).")]
         [SerializeField] private float _navMeshSampleRadius = 0.5f;
+        [Tooltip("Khoảng đệm cộng thêm vào MaxRadius trước khi thu hồi quái về Pool (0 = thu hồi ngay khi vượt MaxRadius).")]
+        [SerializeField] private float _despawnRadiusBuffer = 0f;
 
         [Header("Enemy Scaling")]
         [SerializeField] private int _startingEnemyLevel = 1;
         [SerializeField] [Range(0f, 1f)] private float _eliteChance = 0.10f;
 
         private readonly List<EnemyController> _activeEnemies = new List<EnemyController>();
+        private readonly Dictionary<EnemyController, Stack<EnemyController>> _enemyPools = new Dictionary<EnemyController, Stack<EnemyController>>();
+        private readonly Dictionary<EnemyController, EnemyController> _instanceToPrefab = new Dictionary<EnemyController, EnemyController>();
         private float _spawnTimer;
         private bool _hasLoggedSpawnValidationWarning;
 
@@ -65,6 +69,7 @@ namespace Swiping.Enemies
             _baseSpawnInterval = Mathf.Max(0.1f, _baseSpawnInterval);
             _maxSpawnAttempts = Mathf.Max(1, _maxSpawnAttempts);
             _navMeshSampleRadius = Mathf.Max(0.1f, _navMeshSampleRadius);
+            _despawnRadiusBuffer = Mathf.Max(0f, _despawnRadiusBuffer);
             _spawnTimer = 0f;
         }
 
@@ -76,8 +81,9 @@ namespace Swiping.Enemies
                 return;
             }
 
-            // Bước 2: Dọn dẹp tham chiếu quái đã bị hủy khỏi danh sách theo dõi
+            // Bước 2: Dọn dẹp tham chiếu quái đã bị hủy và thu hồi quái đi ra khỏi phạm vi MaxRadius về Pool
             PruneDeadOrDestroyedEnemies();
+            DespawnOutOfRangeEnemies();
 
             // Bước 3: Nếu số lượng nhỏ hơn minEnemy thì lập tức spawn thêm cho đủ (dừng nếu không tìm thấy vị trí hợp lệ để tránh lặp vô hạn)
             while (_activeEnemies.Count < _minEnemy)
@@ -146,8 +152,8 @@ namespace Swiping.Enemies
 
             _hasLoggedSpawnValidationWarning = false;
 
-            // Bước 3: Sinh quái, truyền các tham chiếu trận đấu và đăng ký sự kiện chết
-            EnemyController instance = Instantiate(prefab, spawnPosXZ, Quaternion.identity);
+            // Bước 3: Lấy quái từ Pool (hoặc Instantiate mới nếu Pool trống), truyền tham chiếu trận đấu và đăng ký sự kiện chết
+            EnemyController instance = AcquireEnemyInstance(prefab, spawnPosXZ);
             bool isElite = Random.value < _eliteChance;
             instance.InitializeRuntimeDependencies(
                 _matchStateController,
@@ -159,6 +165,73 @@ namespace Swiping.Enemies
             instance.OnEnemyDied += HandleEnemyDied;
             _activeEnemies.Add(instance);
             return true;
+        }
+
+        private EnemyController AcquireEnemyInstance(EnemyController prefab, Vector3 spawnPosXZ)
+        {
+            // Bước 1: Kiểm tra Pool theo đúng Prefab gốc xem có quái đang rảnh để tái sử dụng không
+            if (_enemyPools.TryGetValue(prefab, out Stack<EnemyController> pool))
+            {
+                while (pool.Count > 0)
+                {
+                    EnemyController pooledEnemy = pool.Pop();
+                    if (pooledEnemy != null)
+                    {
+                        pooledEnemy.transform.SetPositionAndRotation(spawnPosXZ, Quaternion.identity);
+                        pooledEnemy.gameObject.SetActive(true);
+                        return pooledEnemy;
+                    }
+                }
+            }
+
+            // Bước 2: Tạo mới nếu Pool chưa có sẵn và ghi nhận ánh xạ về Prefab gốc
+            EnemyController newInstance = Instantiate(prefab, spawnPosXZ, Quaternion.identity);
+            _instanceToPrefab[newInstance] = prefab;
+            return newInstance;
+        }
+
+        private void DespawnOutOfRangeEnemies()
+        {
+            // Bước 1: Tính bình phương bán kính thu hồi trên mặt phẳng XZ quanh Player
+            float despawnRadius = _maxRadius + _despawnRadiusBuffer;
+            float despawnRadiusSq = despawnRadius * despawnRadius;
+            Vector3 playerPosXZ = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
+
+            for (int i = _activeEnemies.Count - 1; i >= 0; i--)
+            {
+                EnemyController enemy = _activeEnemies[i];
+                if (enemy == null || enemy.IsDead)
+                {
+                    continue;
+                }
+
+                Vector3 enemyPosXZ = new Vector3(enemy.transform.position.x, 0f, enemy.transform.position.z);
+                if ((enemyPosXZ - playerPosXZ).sqrMagnitude > despawnRadiusSq)
+                {
+                    // Bước 2: Thu hồi về Pool mà không gọi HandleDeath/OnEnemyDied để không tính là bị tiêu diệt
+                    ReturnEnemyToPool(enemy, i);
+                }
+            }
+        }
+
+        private void ReturnEnemyToPool(EnemyController enemy, int activeIndex)
+        {
+            enemy.OnEnemyDied -= HandleEnemyDied;
+            _activeEnemies.RemoveAt(activeIndex);
+
+            enemy.PrepareForPoolReturn();
+            enemy.gameObject.SetActive(false);
+
+            if (_instanceToPrefab.TryGetValue(enemy, out EnemyController prefab) && prefab != null)
+            {
+                if (!_enemyPools.TryGetValue(prefab, out Stack<EnemyController> pool))
+                {
+                    pool = new Stack<EnemyController>();
+                    _enemyPools[prefab] = pool;
+                }
+
+                pool.Push(enemy);
+            }
         }
 
         private bool TryFindValidSpawnPosition(out Vector3 validPosXZ)
@@ -208,11 +281,12 @@ namespace Swiping.Enemies
 
         private void HandleEnemyDied(EnemyController deadEnemy)
         {
-            // Bước 1: Gỡ quái đã chết khỏi danh sách theo dõi ngay lập tức
+            // Bước 1: Gỡ quái đã chết khỏi danh sách theo dõi và bảng ánh xạ Pool ngay lập tức
             if (deadEnemy != null)
             {
                 deadEnemy.OnEnemyDied -= HandleEnemyDied;
                 _activeEnemies.Remove(deadEnemy);
+                _instanceToPrefab.Remove(deadEnemy);
             }
         }
 
@@ -226,6 +300,7 @@ namespace Swiping.Enemies
                     if (enemy != null)
                     {
                         enemy.OnEnemyDied -= HandleEnemyDied;
+                        _instanceToPrefab.Remove(enemy);
                     }
 
                     _activeEnemies.RemoveAt(i);

@@ -84,13 +84,36 @@ namespace Swiping.Enemies
             int level,
             bool isElite)
         {
-            // Bước 1: Nhận tham chiếu hệ thống từ Spawner bên ngoài và cập nhật cấp độ / Elite
+            // Bước 1: Nhận tham chiếu hệ thống từ Spawner bên ngoài và đặt lại toàn bộ trạng thái khi lấy từ Pool
             _matchStateController = matchStateController;
             _targetPlayerHealth = targetPlayerHealth;
             _playerExperience = playerExperience;
             _level = Mathf.Max(1, level);
             _isElite = isElite;
+
+            ResetTransientStatesForPool();
             RecalculateStats();
+        }
+
+        public void PrepareForPoolReturn()
+        {
+            // Bước 1: Dọn sạch trạng thái chiến đấu/di chuyển trước khi trả về Pool (không kích hoạt HandleDeath hay thưởng EXP/Kill)
+            ResetTransientStatesForPool();
+        }
+
+        private void ResetTransientStatesForPool()
+        {
+            _stunTimer = 0f;
+            _slowTimer = 0f;
+            SlowRatio = 0f;
+            _hitFlashTimer = 0f;
+            _pullTextTimer = 0f;
+            IsAttacking = false;
+            KnockbackVelocity = Vector3.zero;
+            if (_bodyCollider != null)
+            {
+                _bodyCollider.enabled = true;
+            }
         }
 
         private void RecalculateStats()
