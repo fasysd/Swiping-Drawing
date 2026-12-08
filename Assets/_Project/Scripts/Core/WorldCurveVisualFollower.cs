@@ -79,9 +79,18 @@ namespace Swiping.Core
             Vector3 flatWorldPos = transform.parent.TransformPoint(_baseLocalPosition);
             float radius = WorldCurveController.ActiveRadius;
             float originZ = WorldCurveController.ActiveOriginZ;
+            float dz = flatWorldPos.z - originZ;
 
-            // Bước 3: Áp dụng đúng công thức uốn hình trụ quanh trục X giống Vertex Shader
-            float angleRad = Mathf.Clamp((flatWorldPos.z - originZ) / radius, -1.55f, 1.55f);
+            // Bước 3: Phần phía sau đỉnh cong (dz <= 0) giữ phẳng hoàn toàn theo đúng WorldCurve.hlsl
+            if (dz <= 0f)
+            {
+                transform.localPosition = _baseLocalPosition;
+                transform.localRotation = _baseLocalRotation;
+                return;
+            }
+
+            // Bước 4: Áp dụng đúng công thức uốn hình trụ cho phần phía trước (dz > 0)
+            float angleRad = Mathf.Clamp(dz / radius, 0f, 1.55f);
             float r = radius + flatWorldPos.y;
             float sinA = Mathf.Sin(angleRad);
             float cosA = Mathf.Cos(angleRad);

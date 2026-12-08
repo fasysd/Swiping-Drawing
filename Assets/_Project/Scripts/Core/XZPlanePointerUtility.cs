@@ -21,10 +21,10 @@ namespace Swiping.Core
 
             Ray ray = targetCamera.ScreenPointToRay(screenPosition);
 
-            // Bước 2: Nếu đang bật hiệu ứng cong hình trụ, giải phương trình giao điểm Tia - Hình trụ tại độ cao planeHeightY
+            // Bước 2: Nếu đang bật hiệu ứng cong 1 phía, kiểm tra vùng phẳng (z <= originZ) rồi tới vùng cong (z > originZ)
             if (WorldCurveController.IsActiveCurve && WorldCurveController.ActiveRadius > 0.01f)
             {
-                return TryIntersectCurvedCylinder(
+                return TryIntersectOneSidedCurvedSurface(
                     ray,
                     WorldCurveController.ActiveOriginZ,
                     WorldCurveController.ActiveRadius,
@@ -32,7 +32,7 @@ namespace Swiping.Core
                     out worldPointXZ);
             }
 
-            // Bước 3: Fallback về giao điểm mặt phẳng phẳng XZ tại độ cao planeHeightY khi không uốn cong
+            // Bước 3: Fallback về giao điểm mặt phẳng phẳng XZ tại độ cao planeHeightY khi tắt hiệu ứng cong
             Plane plane = new Plane(Vector3.up, new Vector3(0f, planeHeightY, 0f));
             if (plane.Raycast(ray, out float enterDistance))
             {
@@ -45,10 +45,22 @@ namespace Swiping.Core
             return false;
         }
 
-        public static bool TryIntersectCurvedCylinder(Ray ray, float originZ, float baseRadius, float planeHeightY, out Vector3 worldPointXZ)
+        public static bool TryIntersectOneSidedCurvedSurface(Ray ray, float originZ, float baseRadius, float planeHeightY, out Vector3 worldPointXZ)
         {
-            // Phương trình hình trụ có trục song song X, tâm (y = -baseRadius, z = originZ), bán kính hiệu dụng tại độ cao y = baseRadius + planeHeightY:
-            // (oy + t*dy + baseRadius)^2 + (oz + t*dz - originZ)^2 = (baseRadius + planeHeightY)^2
+            // Bước 1: Kiểm tra giao điểm với nửa mặt phẳng phía gần Camera (z <= originZ)
+            Plane flatPlane = new Plane(Vector3.up, new Vector3(0f, planeHeightY, 0f));
+            if (flatPlane.Raycast(ray, out float flatT))
+            {
+                Vector3 flatHit = ray.GetPoint(flatT);
+                if (flatHit.z <= originZ)
+                {
+                    flatHit.y = planeHeightY;
+                    worldPointXZ = flatHit;
+                    return true;
+                }
+            }
+
+            // Bước 2: Giải giao điểm với nửa mặt trụ phía trước (z >= originZ, y + baseRadius >= 0)
             float effectiveRadius = Mathf.Max(0.01f, baseRadius + planeHeightY);
             Vector3 o = ray.origin;
             Vector3 d = ray.direction;
@@ -67,7 +79,7 @@ namespace Swiping.Core
             float c = uy * uy + uz * uz - effectiveRadius * effectiveRadius;
             float discriminant = b * b - 4f * a * c;
 
-            // Bước 1: Nếu Delta < 0 nghĩa là tia chuột trỏ lên vùng bầu trời (không chạm mặt đất cong)
+            // Delta < 0 nghĩa là tia chuột trỏ lên bầu trời phía trên đường chân trời cong
             if (discriminant < 0f)
             {
                 worldPointXZ = Vector3.zero;
@@ -79,25 +91,44 @@ namespace Swiping.Core
             float t1 = (-b - sqrtDisc) * inv2A;
             float t2 = (-b + sqrtDisc) * inv2A;
 
-            // Bước 2: Chọn nghiệm dương gần camera nhất
-            float hitT = t1 > 0f ? t1 : t2;
-            if (hitT <= 0f)
+            // Chọn nghiệm dương gần nhất thuộc nửa mặt trụ trên phía trước (z >= originZ && cosPart >= 0)
+            if (TryEvaluateFrontCylinderHit(o, d, t1, originZ, baseRadius, planeHeightY, out worldPointXZ))
+            {
+                return true;
+            }
+
+            if (TryEvaluateFrontCylinderHit(o, d, t2, originZ, baseRadius, planeHeightY, out worldPointXZ))
+            {
+                return true;
+            }
+
+            worldPointXZ = Vector3.zero;
+            return false;
+        }
+
+        private static bool TryEvaluateFrontCylinderHit(
+            Vector3 rayOrigin,
+            Vector3 rayDir,
+            float t,
+            float originZ,
+            float baseRadius,
+            float planeHeightY,
+            out Vector3 worldPointXZ)
+        {
+            if (t <= 0f)
             {
                 worldPointXZ = Vector3.zero;
                 return false;
             }
 
-            Vector3 hitCurved = o + d * hitT;
+            Vector3 hitCurved = rayOrigin + rayDir * t;
             float cosPart = hitCurved.y + baseRadius;
-
-            // Bước 3: Chỉ nhận mặt trên của hình trụ (|theta| <= 90 độ), loại bỏ mặt khuất sau chân trời
-            if (cosPart < 0f)
+            if (cosPart < 0f || hitCurved.z < originZ)
             {
                 worldPointXZ = Vector3.zero;
                 return false;
             }
 
-            // Bước 4: Quy đổi ngược từ góc theta trên hình trụ về tọa độ phẳng World Space XZ tại độ cao planeHeightY
             float theta = Mathf.Atan2(hitCurved.z - originZ, cosPart);
             float flatZ = originZ + baseRadius * theta;
             worldPointXZ = new Vector3(hitCurved.x, planeHeightY, flatZ);

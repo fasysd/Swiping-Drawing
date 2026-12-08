@@ -14,6 +14,7 @@ namespace Swiping.Core
         [SerializeField] [Min(5f)] private float _curveRadius = 45f;
         [SerializeField] private bool _autoComputeFocusFromCamera = true;
         [SerializeField] private float _manualFocusZOffset = 15f;
+        [SerializeField] private float _curveStartZBias = 0f;
         [SerializeField] private bool _applyInSceneView = false;
 
         private static readonly int WorldCurveEnabledId = Shader.PropertyToID("_WorldCurveEnabled");
@@ -92,11 +93,11 @@ namespace Swiping.Core
                 if (fwd.y < -0.05f && pos.y > 0.01f)
                 {
                     float t = -pos.y / fwd.y;
-                    return pos.z + fwd.z * t;
+                    return pos.z + fwd.z * t + _curveStartZBias;
                 }
             }
 
-            return camTf.position.z + _manualFocusZOffset;
+            return camTf.position.z + _manualFocusZOffset + _curveStartZBias;
         }
 
         private void HandleBeginCameraRendering(ScriptableRenderContext context, Camera renderingCamera)

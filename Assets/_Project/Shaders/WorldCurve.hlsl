@@ -14,10 +14,16 @@ float3 ApplyWorldCurveWS(float3 positionWS, out float angleRad)
         return positionWS;
     }
 
-    // Uốn quanh hình trụ có trục song song với trục X, tâm (y = -radius, z = originZ)
+    // Chỉ uốn cong phần phía trước đỉnh cong (dz > 0) để tạo đường chân trời + bầu trời;
+    // phần phía sau (dz <= 0) giữ phẳng hoàn toàn để sprite gần Camera không bị ngả/bẹp góc nhìn.
     float radius = _WorldCurveRadius;
     float dz = positionWS.z - _WorldCurveOriginZ;
-    angleRad = clamp(dz / radius, -1.55, 1.55);
+    if (dz <= 0.0)
+    {
+        return positionWS;
+    }
+
+    angleRad = clamp(dz / radius, 0.0, 1.55);
     float r = radius + positionWS.y;
 
     float s, c;
