@@ -57,8 +57,9 @@ Shader "Swiping/CurvedUnlitTransparent"
             {
                 Varyings OUT;
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 OUT.positionHCS = TransformWorldToHClip(curvedWS);
                 OUT.uv = IN.uv;
                 OUT.color = IN.color * _Color;

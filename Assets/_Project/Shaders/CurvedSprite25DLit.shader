@@ -67,9 +67,10 @@ Shader "Swiping/CurvedSprite25DLit"
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
                 float3 rawNormalWS = TransformObjectToWorldNormal(IN.normalOS);
 
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
-                float3 curvedNormalWS = RotateWorldNormalYZ(rawNormalWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
+                float3 curvedNormalWS = RotateWorldNormalWS(rawNormalWS, forwardAngleRad, lateralAngleRad);
 
                 OUT.positionWS = curvedWS;
                 OUT.normalWS = curvedNormalWS;
@@ -151,9 +152,10 @@ Shader "Swiping/CurvedSprite25DLit"
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
                 float3 rawNormalWS = TransformObjectToWorldNormal(IN.normalOS);
 
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
-                float3 curvedNormalWS = RotateWorldNormalYZ(rawNormalWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
+                float3 curvedNormalWS = RotateWorldNormalWS(rawNormalWS, forwardAngleRad, lateralAngleRad);
 
                 float4 positionCS = TransformWorldToHClip(ApplyShadowBias(curvedWS, curvedNormalWS, _LightDirection));
                 #if UNITY_REVERSED_Z
@@ -219,8 +221,9 @@ Shader "Swiping/CurvedSprite25DLit"
             {
                 Varyings OUT;
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 OUT.positionHCS = TransformWorldToHClip(curvedWS);
                 OUT.uv = IN.uv;
                 OUT.color = IN.color * _Color;

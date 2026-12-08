@@ -70,9 +70,10 @@ Shader "Swiping/CurvedGroundLit"
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
                 float3 rawNormalWS = TransformObjectToWorldNormal(IN.normalOS);
 
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
-                float3 curvedNormalWS = RotateWorldNormalYZ(rawNormalWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
+                float3 curvedNormalWS = RotateWorldNormalWS(rawNormalWS, forwardAngleRad, lateralAngleRad);
 
                 OUT.positionWS = curvedWS;
                 OUT.normalWS = curvedNormalWS;
@@ -140,8 +141,9 @@ Shader "Swiping/CurvedGroundLit"
             {
                 Varyings OUT;
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
-                float angleRad;
-                float3 curvedWS = ApplyWorldCurveWS(rawWS, angleRad);
+                float forwardAngleRad;
+                float lateralAngleRad;
+                float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 OUT.positionHCS = TransformWorldToHClip(curvedWS);
                 return OUT;
             }
