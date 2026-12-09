@@ -11,6 +11,10 @@ namespace Swiping.Skills
         [SerializeField] private float _duration = 2.4f;
         [SerializeField] private float _eruptionDelay = 1.2f;
 
+        [Header("Pre-Eruption Pull")]
+        [SerializeField] private float _pullInterval = 0.25f;
+        [SerializeField] private float _pullSpeed = 4.0f;
+
         [Header("Damage, Knockback & Shield Scaling")]
         [SerializeField] private float _baseDamageCoeff = 1.50f;
         [SerializeField] private float _damageCoeffPerLevel = 0.20f;
@@ -27,17 +31,31 @@ namespace Swiping.Skills
 
         private IEnumerator GeyserRoutine()
         {
-            // Bước 1: Đợi đủ thời gian trễ _eruptionDelay trước khi kích hoạt phun trào
+            // Bước 1: Chờ khung vật lý kế tiếp để Trigger thu thập mục tiêu trong vùng
+            yield return new WaitForFixedUpdate();
+
+            // Bước 2: Từ khi bắt đầu đến _eruptionDelay, liên tục hút kẻ địch về trung tâm mỗi _pullInterval (0.25s)
             float triggerTime = Mathf.Clamp(_eruptionDelay, 0f, _duration);
-            if (triggerTime > 0f)
+            float pullStep = Mathf.Max(0.05f, _pullInterval);
+            float elapsed = 0f;
+            float nextPullTime = 0f;
+
+            while (elapsed < triggerTime)
             {
-                yield return new WaitForSeconds(triggerTime);
+                if (elapsed >= nextPullTime)
+                {
+                    PullTargetsToCenter(pullStep);
+                    nextPullTime += pullStep;
+                }
+
+                elapsed += Time.deltaTime;
+                yield return null;
             }
 
-            // Bước 2: Đẩy lùi kẻ địch, gây sát thương và cộng Khiên theo % Máu tối đa cho nhân vật
+            // Bước 3: Đẩy lùi kẻ địch, gây sát thương và cộng Khiên theo % Máu tối đa cho nhân vật
             ExecuteEruption();
 
-            // Bước 3: Chờ hết phần thời gian tồn tại còn lại của kỹ năng rồi trả về Pool
+            // Bước 4: Chờ hết phần thời gian tồn tại còn lại của kỹ năng rồi trả về Pool
             float remainingTime = Mathf.Max(0f, _duration - triggerTime);
             if (remainingTime > 0f)
             {
@@ -45,6 +63,19 @@ namespace Swiping.Skills
             }
 
             FinishAndReturnToPool();
+        }
+
+        private void PullTargetsToCenter(float pullDeltaTime)
+        {
+            // Bước 1: Hút toàn bộ mục tiêu còn sống trong phạm vi về tâm kỹ năng trên mặt phẳng XZ
+            IReadOnlyList<IDamageable> targets = GetAliveTargetsInsideSnapshot();
+            for (int i = 0; i < targets.Count; i++)
+            {
+                if (targets[i] is Component comp && comp.TryGetComponent<IStatusReceiver>(out var receiver))
+                {
+                    receiver.ApplyPull(Context.CenterXZ, _pullSpeed, pullDeltaTime);
+                }
+            }
         }
 
         private void ExecuteEruption()

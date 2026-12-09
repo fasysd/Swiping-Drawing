@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: armor
   _title: "Gi\xE1p M\u1EF1c C\u1EE9ng"
-  _description: "+4 Gi\xE1p"
+  _description: "+8 Gi\xE1p"
   _icon: {fileID: 0}
   _statType: 2
-  _fixedBonus: 4
+  _fixedBonus: 8
   _bonusCurrentHpIfMaxHp: 0

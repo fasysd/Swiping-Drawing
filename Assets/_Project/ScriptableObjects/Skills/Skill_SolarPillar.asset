@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Skill_SolarPillar
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
   _skillId: solar_pillar
-  _displayName: "Th\u00e1nh Quang Tr\u1ee5"
+  _displayName: "Th\xE1nh Quang Tr\u1EE5"
   _shapeLabel: "\u0394"
   _accentColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
   _skillPrefab: {fileID: 8575815950372558793, guid: 53a8b053107badd4da4cee8a1e3f4fc4, type: 3}
   _baseCooldown: 6
-  _minWorldSize: 1.5
+  _minWorldSize: 0.25
   _maxWorldSize: 9

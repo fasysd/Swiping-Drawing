@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Skill_TidalGeyser
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
   _skillId: tidal_geyser
-  _displayName: "Th\u1ee7y Tri\u1ec1u Phun Tr\u00e0o"
+  _displayName: "Th\u1EE7y Tri\u1EC1u Phun Tr\xE0o"
   _shapeLabel: O
   _accentColor: {r: 0.25, g: 0.78, b: 1, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: 36548b8490f203f408fec13ab3b950a5, type: 2}
   _skillPrefab: {fileID: 4071570290322694912, guid: 01f529aa4773ac347b262977f803f02c, type: 3}
   _baseCooldown: 4
-  _minWorldSize: 1.5
+  _minWorldSize: 0.25
   _maxWorldSize: 9

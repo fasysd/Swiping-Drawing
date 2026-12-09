@@ -75,7 +75,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.75
+  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &323235337373180350
 PrefabInstance:
@@ -95,11 +95,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: 78127632b3d4f774e8263196137bb894, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.375
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 78127632b3d4f774e8263196137bb894, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.375
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 78127632b3d4f774e8263196137bb894, type: 3}
       propertyPath: m_LocalPosition.x

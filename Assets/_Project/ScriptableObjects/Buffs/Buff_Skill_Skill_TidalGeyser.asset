@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Buff_Skill_Skill_TidalGeyser
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
   _cardId: skill_tidal_geyser
-  _title: "Th\u1ee7y Tri\u1ec1u Phun Tr\u00e0o"
-  _description: "V\u1ebd Tr\u00f2n (O): Xung k\u00edch \u0111\u1ea9y l\u00f9i + c\u1ed9ng Khi\u00ean v\u00e0o b\u1ec3 chung (CD 4s)"
+  _title: "Th\u1EE7y Tri\u1EC1u Phun Tr\xE0o"
+  _description: "V\u1EBD Tr\xF2n (O): Li\xEAn t\u1EE5c h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o trung t\xE2m. Sau 1.2s s\u1EBD phun tr\xE0o g\xE2y s\xE1t th\u01B0\u01A1ng b\u1EB1ng 150% T\u1EA5n c\xF4ng (+20%/level) v\xE0 \u0111\u1EA9y l\xF9i k\u1EBB \u0111\u1ECBch trong ph\u1EA1m vi ra xa. \u0110\u1ED3ng th\u1EDDi nh\u1EADn Khi\xEAn b\u1EB1ng 10% M\xE1u t\u1ED1i \u0111a (+2%/level). (CD 4s)"
   _icon: {fileID: 0}
   _targetSkill: {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
   _maxStacks: 5

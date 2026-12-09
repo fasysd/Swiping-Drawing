@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: hp_regen
   _title: "H\u1ED3i Ph\u1EE5c B\u1EC1n B\u1EC9"
-  _description: "+0.4 H\u1ED3i m\xE1u / gi\xE2y"
+  _description: "+3 H\u1ED3i m\xE1u / gi\xE2y"
   _icon: {fileID: 0}
   _statType: 1
-  _fixedBonus: 0.4
+  _fixedBonus: 3
   _bonusCurrentHpIfMaxHp: 0
