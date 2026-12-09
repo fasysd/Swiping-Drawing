@@ -98,7 +98,7 @@ namespace Swiping.Core
         {
             // Bước 1: Tính thưởng EXP cơ bản và nhân 5 nếu là quái Tinh nhuệ
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
-            float normalExp = 6f + 1.2f * lvMinusOne;
+            float normalExp = 15f + 3.2f * lvMinusOne;
             return normalExp * (isElite ? 5f : 1f);
         }
     }

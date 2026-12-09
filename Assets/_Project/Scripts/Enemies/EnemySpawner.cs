@@ -33,16 +33,24 @@ namespace Swiping.Enemies
         [SerializeField] private float _despawnRadiusBuffer = 0f;
 
         [Header("Enemy Scaling")]
-        [SerializeField] private int _startingEnemyLevel = 1;
+        [SerializeField] private int _initialBaseLevel = 5;
+        [SerializeField] private int _levelIncreasePerInterval = 10;
+        [SerializeField] private float _levelScaleIntervalSeconds = 60f;
+        [SerializeField] private int _playerLevelLeadThreshold = 5;
+        [SerializeField] private int _levelMinOffsetExclusive = -5;
+        [SerializeField] private int _levelMaxOffsetInclusive = 5;
         [SerializeField] [Range(0f, 1f)] private float _eliteChance = 0.10f;
 
         private readonly List<EnemyController> _activeEnemies = new List<EnemyController>();
         private readonly Dictionary<EnemyController, Stack<EnemyController>> _enemyPools = new Dictionary<EnemyController, Stack<EnemyController>>();
         private readonly Dictionary<EnemyController, EnemyController> _instanceToPrefab = new Dictionary<EnemyController, EnemyController>();
         private float _spawnTimer;
+        private float _levelScaleTimer;
+        private int _currentBaseLevel;
         private bool _hasLoggedSpawnValidationWarning;
 
         public int ActiveEnemyCount => _activeEnemies.Count;
+        public int CurrentBaseLevel => _currentBaseLevel;
 
         private void Awake()
         {
@@ -70,16 +78,53 @@ namespace Swiping.Enemies
             _maxSpawnAttempts = Mathf.Max(1, _maxSpawnAttempts);
             _navMeshSampleRadius = Mathf.Max(0.1f, _navMeshSampleRadius);
             _despawnRadiusBuffer = Mathf.Max(0f, _despawnRadiusBuffer);
+            _initialBaseLevel = Mathf.Max(1, _initialBaseLevel);
+            _levelIncreasePerInterval = Mathf.Max(0, _levelIncreasePerInterval);
+            _levelScaleIntervalSeconds = Mathf.Max(1f, _levelScaleIntervalSeconds);
+            _playerLevelLeadThreshold = Mathf.Max(1, _playerLevelLeadThreshold);
+            if (_levelMaxOffsetInclusive < _levelMinOffsetExclusive + 1)
+            {
+                _levelMaxOffsetInclusive = _levelMinOffsetExclusive + 1;
+            }
+            _currentBaseLevel = _initialBaseLevel;
+            _levelScaleTimer = 0f;
             _spawnTimer = 0f;
+        }
+
+        private void OnEnable()
+        {
+            // Bước 1: Lắng nghe sự kiện lên cấp của Player để kiểm tra điều kiện đẩy nhanh baseLevel
+            if (_playerExperience != null)
+            {
+                _playerExperience.OnLevelUp += HandlePlayerLevelUp;
+            }
+        }
+
+        private void OnDisable()
+        {
+            // Bước 1: Hủy đăng ký sự kiện lên cấp của Player khi component bị tắt
+            if (_playerExperience != null)
+            {
+                _playerExperience.OnLevelUp -= HandlePlayerLevelUp;
+            }
+        }
+
+        private void Start()
+        {
+            // Bước 1: Đồng bộ baseLevel ngay đầu trận nếu Player có cấp khởi điểm cao hơn ngưỡng
+            TryCatchUpBaseLevelToPlayer();
         }
 
         private void Update()
         {
-            // Bước 1: Chỉ spawn quái khi trận đấu đang ở trạng thái Playing
+            // Bước 1: Chỉ spawn quái và tăng baseLevel khi trận đấu đang ở trạng thái Playing
             if (_matchStateController.CurrentState != MatchState.Playing)
             {
                 return;
             }
+
+            // Bước 2: Cập nhật baseLevel theo chu kỳ thời gian và kiểm tra ngưỡng vượt cấp của Player
+            UpdateBaseLevelScaling(Time.deltaTime);
 
             // Bước 2: Dọn dẹp tham chiếu quái đã bị hủy và thu hồi quái đi ra khỏi phạm vi MaxRadius về Pool
             PruneDeadOrDestroyedEnemies();
@@ -152,19 +197,70 @@ namespace Swiping.Enemies
 
             _hasLoggedSpawnValidationWarning = false;
 
-            // Bước 3: Lấy quái từ Pool (hoặc Instantiate mới nếu Pool trống), truyền tham chiếu trận đấu và đăng ký sự kiện chết
+            // Bước 3: Lấy quái từ Pool (hoặc Instantiate mới nếu Pool trống), tính level ngẫu nhiên theo baseLevel và đăng ký sự kiện chết
             EnemyController instance = AcquireEnemyInstance(prefab, spawnPosXZ);
+            int enemyLevel = RollEnemyLevel();
             bool isElite = Random.value < _eliteChance;
             instance.InitializeRuntimeDependencies(
                 _matchStateController,
                 _playerHealth,
                 _playerExperience,
-                _startingEnemyLevel,
+                enemyLevel,
                 isElite);
 
             instance.OnEnemyDied += HandleEnemyDied;
             _activeEnemies.Add(instance);
             return true;
+        }
+
+        private void UpdateBaseLevelScaling(float deltaTime)
+        {
+            // Bước 1: Cộng dồn thời gian và tăng baseLevel mỗi khi đủ chu kỳ (mặc định 60 giây)
+            _levelScaleTimer += deltaTime;
+            while (_levelScaleTimer >= _levelScaleIntervalSeconds)
+            {
+                _levelScaleTimer -= _levelScaleIntervalSeconds;
+                _currentBaseLevel += _levelIncreasePerInterval;
+            }
+
+            // Bước 2: Kiểm tra nếu Player vượt ngưỡng baseLevel + 5 thì tăng baseLevel và đặt lại bộ đếm thời gian
+            TryCatchUpBaseLevelToPlayer();
+        }
+
+        private void HandlePlayerLevelUp(int newLevel)
+        {
+            // Bước 1: Kiểm tra ngay khi Player vừa lên cấp để cập nhật baseLevel kịp thời
+            TryCatchUpBaseLevelToPlayer();
+        }
+
+        private void TryCatchUpBaseLevelToPlayer()
+        {
+            // Bước 1: Nếu Level của Player >= baseLevel + 5 thì cộng thêm 10 cho baseLevel và đặt lại giãn cách tự động tăng
+            if (_playerExperience == null || _levelIncreasePerInterval <= 0)
+            {
+                return;
+            }
+
+            while (_playerExperience.Level >= _currentBaseLevel + _playerLevelLeadThreshold)
+            {
+                _currentBaseLevel += _levelIncreasePerInterval;
+                _levelScaleTimer = 0f;
+            }
+        }
+
+        private int RollEnemyLevel()
+        {
+            // Bước 1: Quy đổi khoảng nửa mở (baseLevel + minExclusive; baseLevel + maxInclusive] sang khoảng số nguyên [minInclusive, maxInclusive]
+            int minInclusive = _currentBaseLevel + _levelMinOffsetExclusive + 1;
+            int maxInclusive = _currentBaseLevel + _levelMaxOffsetInclusive;
+            if (maxInclusive < minInclusive)
+            {
+                maxInclusive = minInclusive;
+            }
+
+            // Bước 2: Random level trong khoảng hợp lệ và đảm bảo tối thiểu là cấp 1
+            int rolledLevel = Random.Range(minInclusive, maxInclusive + 1);
+            return Mathf.Max(1, rolledLevel);
         }
 
         private EnemyController AcquireEnemyInstance(EnemyController prefab, Vector3 spawnPosXZ)
