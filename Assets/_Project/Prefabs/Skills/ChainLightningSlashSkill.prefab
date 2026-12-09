@@ -150,7 +150,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 10
+  m_Radius: 5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &1668805358672612703
 Rigidbody:
@@ -242,13 +242,14 @@ MonoBehaviour:
   _searchSensorTemplate: {fileID: 3730030788655626912}
   _strikeHitboxTemplate: {fileID: 4324727920074017397}
   _triggerChance: 0.15
-  _spawnCooldown: 1
+  _spawnCooldown: 2
   _baseChainTargets: 2
   _chainTargetsPerLevel: 1
   _damageDelay: 0.5
   _strikeVisualDuration: 0.3
-  _baseDamageCoeff: 0.55
-  _damageCoeffPerLevel: 0.15
+  _stunDuration: 1
+  _baseDamageCoeff: 1.25
+  _damageCoeffPerLevel: 0.35
 --- !u!1001 &2802388243939245764
 PrefabInstance:
   m_ObjectHideFlags: 0

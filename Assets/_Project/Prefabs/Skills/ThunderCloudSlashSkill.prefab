@@ -143,13 +143,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.Slash.ThunderCloudSlashSkill
   _cloudTemplate: {fileID: 4506549274511390762}
   _triggerChance: 0.15
-  _spawnCooldown: 3
+  _spawnCooldown: 2
   _moveSpeed: 4.5
   _initialDelay: 0.3
   _tickInterval: 0.2
   _baseDuration: 2.1
   _baseMaxTicks: 7
-  _baseDamageCoeff: 0.5
+  _baseDamageCoeff: 1
   _damageCoeffPerLevel: 0.2
   _level5Duration: 4.2
   _level5MaxTicks: 17
@@ -207,7 +207,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.8
+  m_Radius: 2
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &6239703467622125204
 Rigidbody:

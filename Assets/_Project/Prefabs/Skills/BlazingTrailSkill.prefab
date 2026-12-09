@@ -149,8 +149,8 @@ MonoBehaviour:
   _spawnCooldown: 0.5
   _zoneDuration: 5
   _damageTickInterval: 0.25
-  _baseDamageCoeff: 0.15
-  _damageCoeffPerLevel: 0.05
+  _baseDamageCoeff: 0.75
+  _damageCoeffPerLevel: 0.25
 --- !u!1001 &2450615405858710919
 PrefabInstance:
   m_ObjectHideFlags: 0

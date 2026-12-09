@@ -144,13 +144,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.Slash.VoidVortexSlashSkill
   _vortexTemplate: {fileID: 7935461002292902786}
   _triggerChance: 0.15
-  _spawnCooldown: 3
+  _spawnCooldown: 2.5
   _detonateDelay: 0.5
   _lingerAfterDetonate: 0.2
   _pullSpeed: 12
   _pullDuration: 0.25
-  _baseDamageCoeff: 0.55
-  _damageCoeffPerLevel: 0.15
+  _baseDamageCoeff: 150
+  _damageCoeffPerLevel: 0.25
 --- !u!1001 &6030656575331057058
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -18,6 +18,7 @@ namespace Swiping.Skills.Slash
         [SerializeField] private int _chainTargetsPerLevel = 1;
         [SerializeField] private float _damageDelay = 0.15f;
         [SerializeField] private float _strikeVisualDuration = 0.25f;
+        [SerializeField] private float _stunDuration = 1f;
 
         [Header("Damage Scaling")]
         [SerializeField] private float _baseDamageCoeff = 0.55f;
@@ -87,8 +88,17 @@ namespace Swiping.Skills.Slash
                 activeStrikes.Add(originStrike);
             }
 
-            // Bước 2: Chờ 1 khung vật lý để Trigger Collider thu thập mục tiêu
+            // Bước 2: Chờ qua pha Physics hiện tại và thêm 1 chu kỳ FixedUpdate để PhysX ghi nhận va chạm cho originStrike và searchSensor
+            // (Vì HandleTargetHit được gọi từ OnTriggerEnter trong lúc pha Physics đang kết thúc)
             yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+
+            // Bước 2.1: Gây choáng ngay lập tức cho các kẻ địch trong phạm vi tia sét gốc vừa xuất hiện
+            List<IDamageable> hitBuffer = new List<IDamageable>();
+            if (IsMatchPlaying() && originStrike != null)
+            {
+                ApplyStunInHitbox(originStrike, hitBuffer);
+            }
 
             // Bước 3: Chọn tối đa 2 (+1/level) kẻ địch khác trong phạm vi cảm biến gần mục tiêu gốc nhất
             List<IDamageable> candidates = new List<IDamageable>();
@@ -108,6 +118,7 @@ namespace Swiping.Skills.Slash
             });
 
             int chainCount = Mathf.Min(maxChains, candidates.Count);
+            int firstChainIndex = activeStrikes.Count;
             for (int i = 0; i < chainCount; i++)
             {
                 Vector3 chainPosXZ = GetTargetPositionXZ(candidates[i], originPosXZ);
@@ -118,10 +129,18 @@ namespace Swiping.Skills.Slash
                 }
             }
 
-            // Bước 4: Nếu có tia sét lan truyền mới sinh thêm, chờ 1 khung vật lý để collider lan truyền thu thập đa mục tiêu
+            // Bước 4: Nếu có tia sét lan truyền mới sinh thêm, chờ 1 chu kỳ FixedUpdate để collider lan truyền thu thập đa mục tiêu rồi gây choáng ngay
             if (chainCount > 0)
             {
                 yield return new WaitForFixedUpdate();
+
+                if (IsMatchPlaying())
+                {
+                    for (int i = firstChainIndex; i < activeStrikes.Count; i++)
+                    {
+                        ApplyStunInHitbox(activeStrikes[i], hitBuffer);
+                    }
+                }
             }
 
             // Bước 5: Chờ khoảng thời gian delay sau khi xuất hiện rồi mới gây sát thương
@@ -134,7 +153,6 @@ namespace Swiping.Skills.Slash
             if (IsMatchPlaying())
             {
                 float coeff = _baseDamageCoeff + Mathf.Max(0, CurrentLevel - 1) * _damageCoeffPerLevel;
-                List<IDamageable> hitBuffer = new List<IDamageable>();
                 for (int i = 0; i < activeStrikes.Count; i++)
                 {
                     activeStrikes[i].GetAliveTargetsSnapshot(hitBuffer, Context.PlayerHealth);
@@ -158,6 +176,25 @@ namespace Swiping.Skills.Slash
             for (int i = 0; i < activeStrikes.Count; i++)
             {
                 ReturnSubHitbox(_strikeHitboxTemplate, activeStrikes[i]);
+            }
+        }
+
+        private void ApplyStunInHitbox(SlashSkillSubHitbox strikeHitbox, List<IDamageable> buffer)
+        {
+            // Bước 1: Quét các mục tiêu còn sống trong hitbox tia sét và áp dụng hiệu ứng choáng
+            if (strikeHitbox == null || _stunDuration <= 0f)
+            {
+                return;
+            }
+
+            strikeHitbox.GetAliveTargetsSnapshot(buffer, Context.PlayerHealth);
+            for (int i = 0; i < buffer.Count; i++)
+            {
+                IDamageable victim = buffer[i];
+                if (victim != null && !victim.IsDead && victim is Component comp && comp.TryGetComponent<IStatusReceiver>(out var receiver))
+                {
+                    receiver.ApplyStun(_stunDuration);
+                }
             }
         }
     }

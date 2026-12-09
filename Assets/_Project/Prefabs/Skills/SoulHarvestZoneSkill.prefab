@@ -53,10 +53,10 @@ MonoBehaviour:
   _minSpawnCooldown: 0.5
   _zoneDuration: 5
   _despawnDelayAfterTrigger: 0.25
-  _baseHealPercent: 0.05
-  _healPercentPerLevel: 0.01
-  _baseShieldPercent: 0.05
-  _shieldPercentPerLevel: 0.01
+  _baseHealPercent: 0.1
+  _healPercentPerLevel: 0.05
+  _baseShieldPercent: 0.1
+  _shieldPercentPerLevel: 0.5
 --- !u!1 &5318180744361390025
 GameObject:
   m_ObjectHideFlags: 0
