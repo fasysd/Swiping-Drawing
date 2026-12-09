@@ -66,7 +66,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.75
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5183795155391845926
 PrefabInstance:
@@ -86,11 +86,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: 1da48c77589db5a48b2c9aeaeb9c8ae1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 1da48c77589db5a48b2c9aeaeb9c8ae1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 1da48c77589db5a48b2c9aeaeb9c8ae1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -176,7 +176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2817a89662157f040b75a6f54773f0a3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.000001937151
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2817a89662157f040b75a6f54773f0a3, type: 3}
       propertyPath: m_LocalRotation.w
