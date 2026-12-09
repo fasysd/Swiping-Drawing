@@ -164,7 +164,7 @@ namespace Swiping.Enemies
             // Bước 3: Áp dụng vận tốc di chuyển theo công thức MoveSpeed * (1 - SlowRatio)
             if (_canMove)
             {
-                float effectiveSpeed = _enemyController.MoveSpeed * (1f - _enemyController.SlowRatio);
+                float effectiveSpeed = _enemyController.MoveSpeed * 0.01f * (1f - _enemyController.SlowRatio);
                 _rb.linearVelocity = _desiredDirectionXZ * effectiveSpeed;
             }
             else

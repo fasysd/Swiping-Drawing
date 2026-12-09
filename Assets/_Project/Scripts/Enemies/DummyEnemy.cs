@@ -307,6 +307,7 @@ namespace Swiping.Enemies
                 _baseStats.BaseHP,
                 _baseStats.BaseATK,
                 _baseStats.BaseArmor,
+                _baseStats.MoveSpeed,
                 _level);
 
             if (restoreFullHp)

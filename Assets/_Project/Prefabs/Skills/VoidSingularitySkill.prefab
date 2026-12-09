@@ -48,12 +48,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.VoidSingularitySkill
   _triggerCollider: {fileID: -7806205039844982950}
-  _duration: 2.5
+  _duration: 5
   _initialDelay: 0.3
   _tickInterval: 0.25
-  _maxTicks: 7
-  _baseDamageCoeff: 0.25
-  _damageCoeffPerLevel: 0.15
+  _maxTicks: 18
+  _baseDamageCoeff: 0.8
+  _damageCoeffPerLevel: 0.2
   _pullSpeed: 4
   _slowRatio: 0.3
   _slowDuration: 0.5

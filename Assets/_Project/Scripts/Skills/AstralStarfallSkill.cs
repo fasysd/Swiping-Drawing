@@ -54,7 +54,7 @@ namespace Swiping.Skills
                 elapsed += Time.deltaTime;
                 yield return null;
             }
-            Context.PlayerHealth.Heal(Context.PlayerStats.MaxHP * 0.2f);
+            Context.PlayerHealth.Heal(Context.PlayerStats.MaxHP * 0.2f * Context.ScaleBonus);
 
             // Bước 3: Hết thời gian tồn tại, kết thúc kỹ năng và trả về Pool
             FinishAndReturnToPool();
@@ -70,7 +70,7 @@ namespace Swiping.Skills
                 DamageResult result = target.TakeDamage(CreateSkillDamagePayload(coeff));
                 if (result.FinalDamage > 0f && target is Component comp && comp.TryGetComponent<IStatusReceiver>(out var receiver))
                 {
-                    receiver.ApplyStun(_stunDuration);
+                    receiver.ApplyStun(_stunDuration * Context.ScaleBonus);
                 }
             }
         }

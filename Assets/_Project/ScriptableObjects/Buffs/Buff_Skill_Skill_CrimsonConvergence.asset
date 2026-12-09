@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
   _cardId: skill_crimson_convergence
   _title: "X\xEDch Quang H\u1ED9i T\u1EE5"
-  _description: "V\u1EBD Ch\u1EEF Z (Z): G\xE2y t\u1ED1i \u0111a 10 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 25% T\u1EA5n c\xF4ng (+1%/level). M\u1ED7i k\u1EBB \u0111\u1ECBch tr\xFAng \u0111\xF2n n\u1EBFu b\u1ECB ti\xEAu di\u1EC7t trong v\xF2ng 2s b\u1EDFi b\u1EA5t k\u1EF3 ngu\u1ED3n n\xE0o s\u1EBD h\u1ED3i 1% M\xE1u t\u1ED1i \u0111a cho nh\xE2n v\u1EADt. (CD 8s)"
+  _description: "V\u1EBD Ch\u1EEF Z (Z): G\xE2y t\u1ED1i \u0111a 10 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 150% T\u1EA5n c\xF4ng (+50%/level). M\u1ED7i k\u1EBB \u0111\u1ECBch tr\xFAng \u0111\xF2n n\u1EBFu b\u1ECB ti\xEAu di\u1EC7t trong v\xF2ng 2s b\u1EDFi b\u1EA5t k\u1EF3 ngu\u1ED3n n\xE0o s\u1EBD h\u1ED3i 5% M\xE1u t\u1ED1i \u0111a cho nh\xE2n v\u1EADt. (CD 8s)"
   _icon: {fileID: 0}
   _targetSkill: {fileID: 11400000, guid: 6d0b1574545f2434abd3fe27705969a6, type: 2}
   _maxStacks: 5

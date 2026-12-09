@@ -76,11 +76,11 @@ namespace Swiping.Skills
                 {
                     if (isFinalHit)
                     {
-                        receiver.ApplyStun(stunDuration, resetTimer: true);
+                        receiver.ApplyStun(stunDuration * Context.ScaleBonus, resetTimer: true);
                     }
                     else if (!receiver.IsStunned)
                     {
-                        receiver.ApplyStun(stunDuration, resetTimer: false);
+                        receiver.ApplyStun(stunDuration * Context.ScaleBonus, resetTimer: false);
                     }
                 }
             }

@@ -120,7 +120,7 @@ namespace Swiping.Enemies
         private void RecalculateStats()
         {
             _level = Mathf.Max(1, _level);
-            _computedStats = CombatFormula.CalculateEnemyStats(_baseStats.BaseHP, _baseStats.BaseATK, _baseStats.BaseArmor, _level);
+            _computedStats = CombatFormula.CalculateEnemyStats(_baseStats.BaseHP, _baseStats.BaseATK, _baseStats.BaseArmor, _baseStats.MoveSpeed, _level);
             _currentHP = _computedStats.MaxHP;
             IsDead = false;
             UpdateVisuals();

@@ -361869,7 +361869,12 @@ MonoBehaviour:
   _playerStats: {fileID: 1308801919}
   _playerHealth: {fileID: 1308801918}
   _playerExperience: {fileID: 1308801917}
-  _initialUnlockedSkills: []
+  _initialUnlockedSkills:
+  - {fileID: 11400000, guid: e65e582f255ebff4ba425c6ab83c1a2a, type: 2}
+  - {fileID: 11400000, guid: 6d0b1574545f2434abd3fe27705969a6, type: 2}
+  - {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
+  - {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
+  - {fileID: 11400000, guid: f43e5b2006402f544aec2fedacd6e997, type: 2}
 --- !u!114 &1577198817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361976,6 +361981,10 @@ MonoBehaviour:
   _levelIncreasePerInterval: 10
   _levelScaleIntervalSeconds: 60
   _playerLevelLeadThreshold: 5
+  _minEnemyIncreasePerTier: 1
+  _maxEnemyIncreasePerTier: 3
+  _spawnIntervalDecreasePerTier: 0.1
+  _minSpawnInterval: 0.2
   _levelMinOffsetExclusive: -5
   _levelMaxOffsetInclusive: 5
   _eliteChance: 0.1

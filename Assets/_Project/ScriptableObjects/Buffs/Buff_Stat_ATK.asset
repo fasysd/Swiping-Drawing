@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: atk
   _title: "N\xE9t Ch\xE9m S\u1EAFc B\xE9n"
-  _description: "+5 T\u1EA5n c\xF4ng (ATK)"
+  _description: "+12 T\u1EA5n c\xF4ng (ATK)"
   _icon: {fileID: 0}
   _statType: 4
-  _fixedBonus: 5
+  _fixedBonus: 12
   _bonusCurrentHpIfMaxHp: 0

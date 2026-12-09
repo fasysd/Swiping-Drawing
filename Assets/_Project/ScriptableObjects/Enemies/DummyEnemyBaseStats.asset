@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DummyEnemyBaseStats
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: "Dummy Bao C\xE1t"
-  _baseHP: 120
+  _baseHP: 100
   _baseATK: 12
   _baseArmor: 10
   _moveSpeed: 0

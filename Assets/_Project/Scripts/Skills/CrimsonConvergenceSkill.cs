@@ -127,7 +127,7 @@ namespace Swiping.Skills
             // Bước 1: Hồi máu theo % Máu tối đa cho nhân vật
             if (Context.PlayerHealth != null && _killHealMaxHpRatio > 0f)
             {
-                Context.PlayerHealth.Heal(Context.PlayerHealth.MaxHP * _killHealMaxHpRatio);
+                Context.PlayerHealth.Heal(Context.PlayerHealth.MaxHP * _killHealMaxHpRatio * Context.ScaleBonus);
             }
         }
 

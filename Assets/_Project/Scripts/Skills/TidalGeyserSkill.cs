@@ -87,7 +87,7 @@ namespace Swiping.Skills
             // Bước 1: Cộng Khiên theo % Máu tối đa vào bể Khiên dùng chung của nhân vật
             if (Context.PlayerHealth != null && shieldRatio > 0f)
             {
-                Context.PlayerHealth.AddShield(Context.PlayerHealth.MaxHP * shieldRatio);
+                Context.PlayerHealth.AddShield(Context.PlayerHealth.MaxHP * shieldRatio * Context.ScaleBonus);
             }
 
             // Bước 2: Gây sát thương và đẩy lùi các mục tiêu trong phạm vi ra xa tâm kỹ năng

@@ -37,6 +37,10 @@ namespace Swiping.Enemies
         [SerializeField] private int _levelIncreasePerInterval = 10;
         [SerializeField] private float _levelScaleIntervalSeconds = 60f;
         [SerializeField] private int _playerLevelLeadThreshold = 5;
+        [SerializeField] private int _minEnemyIncreasePerTier = 1;
+        [SerializeField] private int _maxEnemyIncreasePerTier = 3;
+        [SerializeField] private float _spawnIntervalDecreasePerTier = 0.1f;
+        [SerializeField] private float _minSpawnInterval = 0.2f;
         [SerializeField] private int _levelMinOffsetExclusive = -5;
         [SerializeField] private int _levelMaxOffsetInclusive = 5;
         [SerializeField] [Range(0f, 1f)] private float _eliteChance = 0.10f;
@@ -74,7 +78,8 @@ namespace Swiping.Enemies
             _maxRadius = Mathf.Max(_minRadius, _maxRadius);
             _minEnemy = Mathf.Max(0, _minEnemy);
             _maxEnemy = Mathf.Max(_minEnemy, _maxEnemy);
-            _baseSpawnInterval = Mathf.Max(0.1f, _baseSpawnInterval);
+            _minSpawnInterval = Mathf.Max(0.1f, _minSpawnInterval);
+            _baseSpawnInterval = Mathf.Max(_minSpawnInterval, _baseSpawnInterval);
             _maxSpawnAttempts = Mathf.Max(1, _maxSpawnAttempts);
             _navMeshSampleRadius = Mathf.Max(0.1f, _navMeshSampleRadius);
             _despawnRadiusBuffer = Mathf.Max(0f, _despawnRadiusBuffer);
@@ -82,6 +87,9 @@ namespace Swiping.Enemies
             _levelIncreasePerInterval = Mathf.Max(0, _levelIncreasePerInterval);
             _levelScaleIntervalSeconds = Mathf.Max(1f, _levelScaleIntervalSeconds);
             _playerLevelLeadThreshold = Mathf.Max(1, _playerLevelLeadThreshold);
+            _minEnemyIncreasePerTier = Mathf.Max(0, _minEnemyIncreasePerTier);
+            _maxEnemyIncreasePerTier = Mathf.Max(0, _maxEnemyIncreasePerTier);
+            _spawnIntervalDecreasePerTier = Mathf.Max(0f, _spawnIntervalDecreasePerTier);
             if (_levelMaxOffsetInclusive < _levelMinOffsetExclusive + 1)
             {
                 _levelMaxOffsetInclusive = _levelMinOffsetExclusive + 1;
@@ -215,15 +223,15 @@ namespace Swiping.Enemies
 
         private void UpdateBaseLevelScaling(float deltaTime)
         {
-            // Bước 1: Cộng dồn thời gian và tăng baseLevel mỗi khi đủ chu kỳ (mặc định 60 giây)
+            // Bước 1: Cộng dồn thời gian và tăng bậc baseLevel mỗi khi đủ chu kỳ (mặc định 60 giây)
             _levelScaleTimer += deltaTime;
             while (_levelScaleTimer >= _levelScaleIntervalSeconds)
             {
                 _levelScaleTimer -= _levelScaleIntervalSeconds;
-                _currentBaseLevel += _levelIncreasePerInterval;
+                AdvanceBaseLevelTier();
             }
 
-            // Bước 2: Kiểm tra nếu Player vượt ngưỡng baseLevel + 5 thì tăng baseLevel và đặt lại bộ đếm thời gian
+            // Bước 2: Kiểm tra nếu Player vượt ngưỡng baseLevel + 5 thì tăng bậc baseLevel và đặt lại bộ đếm thời gian
             TryCatchUpBaseLevelToPlayer();
         }
 
@@ -235,7 +243,7 @@ namespace Swiping.Enemies
 
         private void TryCatchUpBaseLevelToPlayer()
         {
-            // Bước 1: Nếu Level của Player >= baseLevel + 5 thì cộng thêm 10 cho baseLevel và đặt lại giãn cách tự động tăng
+            // Bước 1: Nếu Level của Player >= baseLevel + 5 thì tăng bậc baseLevel và đặt lại giãn cách tự động tăng
             if (_playerExperience == null || _levelIncreasePerInterval <= 0)
             {
                 return;
@@ -243,9 +251,20 @@ namespace Swiping.Enemies
 
             while (_playerExperience.Level >= _currentBaseLevel + _playerLevelLeadThreshold)
             {
-                _currentBaseLevel += _levelIncreasePerInterval;
+                AdvanceBaseLevelTier();
                 _levelScaleTimer = 0f;
             }
+        }
+
+        private void AdvanceBaseLevelTier()
+        {
+            // Bước 1: Tăng baseLevel thêm 10
+            _currentBaseLevel += _levelIncreasePerInterval;
+
+            // Bước 2: Tăng số lượng quái tối thiểu (+1), tối đa (+3) và giảm giãn cách spawn (-0.1s)
+            _minEnemy += _minEnemyIncreasePerTier;
+            _maxEnemy = Mathf.Max(_minEnemy, _maxEnemy + _maxEnemyIncreasePerTier);
+            _baseSpawnInterval = Mathf.Max(_minSpawnInterval, _baseSpawnInterval - _spawnIntervalDecreasePerTier);
         }
 
         private int RollEnemyLevel()

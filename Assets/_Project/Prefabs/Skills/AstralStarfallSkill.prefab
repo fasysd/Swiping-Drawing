@@ -48,14 +48,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.AstralStarfallSkill
   _triggerCollider: {fileID: -2375917667665946812}
-  _duration: 2
+  _duration: 4
   _initialDelay: 0.5
   _tickInterval: 0.4
-  _maxHits: 5
-  _baseDamageCoeff: 0.5
-  _damageCoeffPerLevel: 0.2
-  _finalBaseDamageCoeff: 2
-  _finalDamageCoeffPerLevel: 0.35
+  _maxHits: 8
+  _baseDamageCoeff: 1.5
+  _damageCoeffPerLevel: 0.4
+  _finalBaseDamageCoeff: 2.5
+  _finalDamageCoeffPerLevel: 0.6
   _stunDuration: 0.15
 --- !u!135 &-2375917667665946812
 SphereCollider:
@@ -76,7 +76,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1
+  m_Radius: 1.25
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5340745395179319247
 PrefabInstance:

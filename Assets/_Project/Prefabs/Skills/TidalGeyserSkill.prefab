@@ -52,11 +52,11 @@ MonoBehaviour:
   _eruptionDelay: 1.2
   _pullInterval: 0.25
   _pullSpeed: 4
-  _baseDamageCoeff: 1
-  _damageCoeffPerLevel: 0.2
+  _baseDamageCoeff: 3
+  _damageCoeffPerLevel: 0.5
   _knockbackForce: 7
-  _baseShieldMaxHpRatio: 0.1
-  _shieldMaxHpRatioPerLevel: 0.02
+  _baseShieldMaxHpRatio: 0.15
+  _shieldMaxHpRatioPerLevel: 0.05
 --- !u!135 &6313800458090609118
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -76,7 +76,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.75
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &31058281970489730
 PrefabInstance:
@@ -96,11 +96,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: ebb93006a5c6e3c4fa3de8bd4e586f0f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.25
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebb93006a5c6e3c4fa3de8bd4e586f0f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.25
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebb93006a5c6e3c4fa3de8bd4e586f0f, type: 3}
       propertyPath: m_LocalPosition.x

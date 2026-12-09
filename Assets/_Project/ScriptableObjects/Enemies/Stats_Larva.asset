@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stats_Larva
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Larva
-  _baseHP: 60
-  _baseATK: 8
+  _baseHP: 100
+  _baseATK: 9
   _baseArmor: 3
-  _moveSpeed: 2.6
+  _moveSpeed: 300

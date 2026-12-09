@@ -7,6 +7,7 @@ namespace Swiping.Core
         public float MaxHP;
         public float ATK;
         public float Armor;
+        public float MoveSpeed;
     }
 
     public static class CombatFormula
@@ -70,8 +71,8 @@ namespace Swiping.Core
 
             float t = Mathf.Clamp01((drawnSize - minSize) / (maxSize - minSize));
 
-            // Bước 2: Cộng tối đa +30% sát thương theo kích cỡ vẽ
-            return 1f + 0.30f * t;
+            // Bước 2: Cộng tối đa +45% sát thương theo kích cỡ vẽ
+            return 1f + 0.45f * t;
         }
 
         public static int CalculateExpNext(int currentLevel)
@@ -82,15 +83,16 @@ namespace Swiping.Core
             return Mathf.FloorToInt(rawExp);
         }
 
-        public static EnemyComputedStats CalculateEnemyStats(float baseHp, float baseAtk, float baseArmor, int enemyLevel)
+        public static EnemyComputedStats CalculateEnemyStats(float baseHp, float baseAtk, float baseArmor, float baseSpeed, int enemyLevel)
         {
             // Bước 1: Tính chỉ số quái vật theo cấp độ dựa trên công thức GDD
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
             return new EnemyComputedStats
             {
-                MaxHP = baseHp * (1f + 0.065f * lvMinusOne),
-                ATK = baseAtk * (1f + 0.045f * lvMinusOne),
-                Armor = baseArmor + Mathf.FloorToInt(0.45f * lvMinusOne)
+                MaxHP = baseHp * (1f + 0.12f * lvMinusOne),
+                ATK = baseAtk * (1f + 0.075f * lvMinusOne),
+                Armor = baseArmor + Mathf.FloorToInt(1.15f * lvMinusOne),
+                MoveSpeed = baseSpeed + 2f * lvMinusOne
             };
         }
 
