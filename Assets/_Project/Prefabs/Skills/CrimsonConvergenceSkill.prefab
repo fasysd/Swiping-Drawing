@@ -52,9 +52,9 @@ MonoBehaviour:
   _initialDelay: 0.6
   _tickInterval: 0.1
   _maxHits: 10
-  _baseDamageCoeff: 0.35
-  _damageCoeffPerLevel: 0.15
-  _killHealWindowSeconds: 1
+  _baseDamageCoeff: 0.25
+  _damageCoeffPerLevel: 0.1
+  _killHealWindowSeconds: 2
   _killHealMaxHpRatio: 0.01
 --- !u!135 &-4580295891187032353
 SphereCollider:

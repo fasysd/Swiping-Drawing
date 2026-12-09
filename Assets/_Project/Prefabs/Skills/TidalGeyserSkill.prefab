@@ -50,7 +50,9 @@ MonoBehaviour:
   _triggerCollider: {fileID: 6313800458090609118}
   _duration: 2.4
   _eruptionDelay: 1.2
-  _baseDamageCoeff: 1.5
+  _pullInterval: 0.25
+  _pullSpeed: 4
+  _baseDamageCoeff: 1
   _damageCoeffPerLevel: 0.2
   _knockbackForce: 7
   _baseShieldMaxHpRatio: 0.1

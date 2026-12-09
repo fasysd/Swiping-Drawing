@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
   _cardId: skill_astral_starfall
   _title: "Tinh Tr\u1EADn H\u1EE7y Di\u1EC7t"
-  _description: "V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y 5 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 50% T\u1EA5n c\xF4ng (+25%/level), \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 200% T\u1EA5n c\xF4ng (+25%/level). K\u1EBB \u0111\u1ECBch nh\u1EADn b\u1EA5t k\u1EF3 \u0111\xF2n n\xE0o \u0111\u1EC1u b\u1ECB cho\xE1ng 0.15s. Khi k\u1EBFt th\xFAc s\u1EBD h\u1ED3i 20% M\xE1u t\u1ED1i \u0111a  (CD 16s)"
+  _description: "V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y 5 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 50% T\u1EA5n c\xF4ng (+25%/level) trong pham vi l\u1EDBn, \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 200% T\u1EA5n c\xF4ng (+25%/level). K\u1EBB \u0111\u1ECBch nh\u1EADn b\u1EA5t k\u1EF3 \u0111\xF2n n\xE0o \u0111\u1EC1u b\u1ECB cho\xE1ng 0.15s. Khi k\u1EBFt th\xFAc s\u1EBD h\u1ED3i 20% M\xE1u t\u1ED1i \u0111a  (CD 16s)"
   _icon: {fileID: 0}
   _targetSkill: {fileID: 11400000, guid: e65e582f255ebff4ba425c6ab83c1a2a, type: 2}
   _maxStacks: 5
