@@ -35,7 +35,7 @@ Transform:
   m_Children:
   - {fileID: 7410015312884048242}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!54 &6741789238254247627
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -110,7 +110,7 @@ TrailRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b96dfbc3c13af0b499d1f9bf294510ac, type: 2}
+  - {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -277,7 +277,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 53357eca1d847de469fc4fdd6698b75b, type: 2}
+  - {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -1,10 +1,27 @@
-Shader "Swiping/CurvedSprite25DLit"
+Shader "Swiping/CurvedUniversal25D"
 {
     Properties
     {
-        [PerRendererData] _MainTex("Sprite Texture", 2D) = "white" {}
-        _Color("Tint", Color) = (1, 1, 1, 1)
+        [PerRendererData] _MainTex("Main Texture", 2D) = "white" {}
+        _Color("Tint Color", Color) = (1, 1, 1, 1)
         _Cutoff("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
+
+        // Chế độ hiển thị được quản lý tự động bởi CurvedUniversal25DShaderGUI
+        _SurfaceMode("Surface Mode", Float) = 1
+        _LightingMode("Lighting Mode", Float) = 0
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull Mode", Float) = 0
+        _MinLightWrap("Sprite Light Wrap", Range(0.0, 1.0)) = 0.35
+
+        // Lưới kẻ mờ tùy chọn (hữu ích khi test mặt đất chưa có texture)
+        [Toggle(_GRID_ON)] _GridEnabled("Enable Subtle Grid", Float) = 0
+        _GridColor("Grid Color", Color) = (0.16, 0.20, 0.17, 1)
+        _GridScale("Grid Scale", Float) = 0.5
+        _GridLineWidth("Grid Line Width", Range(0.01, 0.25)) = 0.04
+
+        // Trạng thái Render nội bộ (do ShaderGUI đồng bộ theo _SurfaceMode)
+        [HideInInspector] _SrcBlend("Src Blend", Float) = 1
+        [HideInInspector] _DstBlend("Dst Blend", Float) = 0
+        [HideInInspector] _ZWrite("ZWrite", Float) = 1
     }
 
     SubShader
@@ -17,16 +34,22 @@ Shader "Swiping/CurvedSprite25DLit"
             "IgnoreProjector" = "True"
         }
 
-        Cull Off
+        Cull [_Cull]
 
         Pass
         {
             Name "UniversalForward"
             Tags { "LightMode" = "UniversalForward" }
 
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite [_ZWrite]
+
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local _ALPHATEST_ON
+            #pragma shader_feature_local _UNLIT_ON
+            #pragma shader_feature_local _GRID_ON
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _SHADOWS_SOFT
             #pragma multi_compile_fog
@@ -50,15 +73,21 @@ Shader "Swiping/CurvedSprite25DLit"
                 half4 color : COLOR;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
-                float fogFactor : TEXCOORD3;
+                float2 flatXZ : TEXCOORD3;
+                float fogFactor : TEXCOORD4;
             };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
             CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                half _MinLightWrap;
+                half4 _GridColor;
+                float _GridScale;
+                float _GridLineWidth;
             CBUFFER_END
 
             Varyings Vert(Attributes IN)
@@ -67,16 +96,16 @@ Shader "Swiping/CurvedSprite25DLit"
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
                 float3 rawNormalWS = TransformObjectToWorldNormal(IN.normalOS);
 
-                float forwardAngleRad;
-                float lateralAngleRad;
+                float forwardAngleRad, lateralAngleRad;
                 float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 float3 curvedNormalWS = RotateWorldNormalWS(rawNormalWS, forwardAngleRad, lateralAngleRad);
 
                 OUT.positionWS = curvedWS;
                 OUT.normalWS = curvedNormalWS;
                 OUT.positionHCS = TransformWorldToHClip(curvedWS);
-                OUT.uv = IN.uv;
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = IN.color * _Color;
+                OUT.flatXZ = rawWS.xz;
                 OUT.fogFactor = ComputeFogFactor(OUT.positionHCS.z);
                 return OUT;
             }
@@ -84,20 +113,37 @@ Shader "Swiping/CurvedSprite25DLit"
             half4 Frag(Varyings IN, half facing : VFACE) : SV_Target
             {
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
-                clip(tex.a - _Cutoff);
 
-                float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
-                Light mainLight = GetMainLight(shadowCoord);
-                half3 normalWS = normalize(IN.normalWS) * (facing > 0 ? 1.0h : -1.0h);
+                #ifdef _ALPHATEST_ON
+                    clip(tex.a - _Cutoff);
+                #endif
 
-                // Giảm gắt góc tối trên sprite 2.5D để vẫn sáng rõ theo hướng nhìn Camera
-                half ndotl = saturate(abs(dot(normalWS, mainLight.direction)) * 0.65h + 0.35h);
-                half3 directLight = mainLight.color * (ndotl * mainLight.distanceAttenuation * mainLight.shadowAttenuation);
-                half3 ambientLight = SampleSH(normalWS);
+                half3 albedo = tex.rgb;
 
-                half3 finalRGB = tex.rgb * (directLight + ambientLight);
-                finalRGB = MixFog(finalRGB, IN.fogFactor);
-                return half4(finalRGB, tex.a);
+                #ifdef _GRID_ON
+                    float2 gridUV = abs(frac(IN.flatXZ * _GridScale - 0.5) - 0.5) / max(fwidth(IN.flatXZ * _GridScale), 0.0001);
+                    float lineDist = min(gridUV.x, gridUV.y);
+                    float gridMask = 1.0 - saturate(lineDist - _GridLineWidth * 10.0);
+                    albedo = lerp(albedo, _GridColor.rgb, gridMask * 0.55);
+                #endif
+
+                #ifdef _UNLIT_ON
+                    half3 finalRGB = MixFog(albedo, IN.fogFactor);
+                    return half4(finalRGB, tex.a);
+                #else
+                    float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
+                    Light mainLight = GetMainLight(shadowCoord);
+                    half3 normalWS = normalize(IN.normalWS) * (facing > 0 ? 1.0h : -1.0h);
+
+                    half wrap = saturate(_MinLightWrap);
+                    half ndotl = saturate(abs(dot(normalWS, mainLight.direction)) * (1.0h - wrap) + wrap);
+                    half3 directLight = mainLight.color * (ndotl * mainLight.distanceAttenuation * mainLight.shadowAttenuation);
+                    half3 ambientLight = SampleSH(normalWS);
+
+                    half3 finalRGB = albedo * (directLight + ambientLight);
+                    finalRGB = MixFog(finalRGB, IN.fogFactor);
+                    return half4(finalRGB, tex.a);
+                #endif
             }
             ENDHLSL
         }
@@ -110,11 +156,12 @@ Shader "Swiping/CurvedSprite25DLit"
             ZWrite On
             ZTest LEqual
             ColorMask 0
-            Cull Off
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex VertShadow
             #pragma fragment FragShadow
+            #pragma shader_feature_local _ALPHATEST_ON
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
@@ -139,8 +186,13 @@ Shader "Swiping/CurvedSprite25DLit"
             SAMPLER(sampler_MainTex);
 
             CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                half _MinLightWrap;
+                half4 _GridColor;
+                float _GridScale;
+                float _GridLineWidth;
             CBUFFER_END
 
             float3 _LightDirection;
@@ -152,8 +204,7 @@ Shader "Swiping/CurvedSprite25DLit"
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
                 float3 rawNormalWS = TransformObjectToWorldNormal(IN.normalOS);
 
-                float forwardAngleRad;
-                float lateralAngleRad;
+                float forwardAngleRad, lateralAngleRad;
                 float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 float3 curvedNormalWS = RotateWorldNormalWS(rawNormalWS, forwardAngleRad, lateralAngleRad);
 
@@ -165,15 +216,17 @@ Shader "Swiping/CurvedSprite25DLit"
                 #endif
 
                 OUT.positionHCS = positionCS;
-                OUT.uv = IN.uv;
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = IN.color * _Color;
                 return OUT;
             }
 
             half4 FragShadow(Varyings IN) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
-                clip(tex.a - _Cutoff);
+                #ifdef _ALPHATEST_ON
+                    half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                    clip(tex.a - _Cutoff);
+                #endif
                 return 0;
             }
             ENDHLSL
@@ -184,13 +237,14 @@ Shader "Swiping/CurvedSprite25DLit"
             Name "DepthOnly"
             Tags { "LightMode" = "DepthOnly" }
 
-            ZWrite On
+            ZWrite [_ZWrite]
             ColorMask R
-            Cull Off
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex VertDepth
             #pragma fragment FragDepth
+            #pragma shader_feature_local _ALPHATEST_ON
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/_Project/Shaders/WorldCurve.hlsl"
@@ -213,30 +267,38 @@ Shader "Swiping/CurvedSprite25DLit"
             SAMPLER(sampler_MainTex);
 
             CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                half _MinLightWrap;
+                half4 _GridColor;
+                float _GridScale;
+                float _GridLineWidth;
             CBUFFER_END
 
             Varyings VertDepth(Attributes IN)
             {
                 Varyings OUT;
                 float3 rawWS = TransformObjectToWorld(IN.positionOS.xyz);
-                float forwardAngleRad;
-                float lateralAngleRad;
+                float forwardAngleRad, lateralAngleRad;
                 float3 curvedWS = ApplyWorldCurveWS(rawWS, forwardAngleRad, lateralAngleRad);
                 OUT.positionHCS = TransformWorldToHClip(curvedWS);
-                OUT.uv = IN.uv;
+                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = IN.color * _Color;
                 return OUT;
             }
 
             half4 FragDepth(Varyings IN) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
-                clip(tex.a - _Cutoff);
+                #ifdef _ALPHATEST_ON
+                    half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                    clip(tex.a - _Cutoff);
+                #endif
                 return 0;
             }
             ENDHLSL
         }
     }
+
+    CustomEditor "Swiping.Editor.CurvedUniversal25DShaderGUI"
 }

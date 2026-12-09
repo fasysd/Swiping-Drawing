@@ -50,9 +50,8 @@ flowchart TB
     Cam["Main Camera"] --> Ctrl["WorldCurveController<br/>(Profile/Inline + hệ trục camera + tâm cong)"]
     Prof["WorldCurveProfileSO<br/>(ForwardAxis, LateralAxis)"] --> Ctrl
     Ctrl -- "Shader.SetGlobal*<br/>(_WorldCurveEnabled, Basis0/1, ForwardParams, LateralParams)" --> HLSL["WorldCurve.hlsl"]
-    HLSL --> ShGround["CurvedGroundLit"]
-    HLSL --> ShSprite["CurvedSprite25DLit"]
-    HLSL --> ShUnlit["CurvedUnlitTransparent"]
+    HLSL --> ShUniversal["CurvedUniversal25D.shader<br/>(Opaque / Cutout / Transparent · Lit / Unlit)"]
+    GUI["CurvedUniversal25DShaderGUI<br/>(Custom Material Inspector)"] -.-> ShUniversal
     Ctrl -- "CurrentState (WorldCurveState)" --> Math["WorldCurveMath<br/>(ApplyCurve, RotateNormal, TryRaycastSurface)"]
     Math --> Follower["WorldCurveVisualFollower"]
     Math --> Pointer["XZPlanePointerUtility"]
@@ -127,13 +126,107 @@ Gắn trên `Main Camera` (`[ExecuteAlways]`).
 - `TryGetWorldPointOnXZ(cam, screenPos, out point)` (`planeHeightY = 0`) và overload có `planeHeightY`.
 - Tạo `Ray` rồi gọi `WorldCurveMath.TryRaycastSurface(ray, WorldCurveController.CurrentState, planeHeightY, ...)`. Luôn kiểm tra giá trị trả về `bool`.
 
-### 3.6. Shader URP (`Assets/_Project/Shaders/`)
-| File | Vật liệu | Chức năng |
-| :--- | :--- | :--- |
-| [WorldCurve.hlsl](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/WorldCurve.hlsl) | Include chung | `ApplyWorldCurveWS(positionWS, out forwardAngle, out lateralAngle)`, `RotateWorldNormalWS(...)`. |
-| [CurvedGroundLit.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/CurvedGroundLit.shader) | `M_Ground25D` | `UniversalForward` + `DepthOnly`, nhận bóng, kẻ lưới theo tọa độ phẳng. |
-| [CurvedSprite25DLit.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/CurvedSprite25DLit.shader) | `M_Sprite25D_Lit` | `UniversalForward` + `ShadowCaster` + `DepthOnly`, Alpha Clip, `Cull Off`. |
-| [CurvedUnlitTransparent.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/CurvedUnlitTransparent.shader) | `M_SkillAoeSprite`, `M_DrawInkTrail`, `M_SlashTrail` | Trong suốt, uốn AoE / `LineRenderer` / `TrailRenderer`. |
+### 3.6. Đặc tả Hệ thống Shader URP (`Assets/_Project/Shaders/` & `Editor/`)
+
+Hệ thống hiển thị cong chỉ dùng **1 file thư viện HLSL**, **1 Shader URP hợp nhất** và **1 Custom Material Inspector** để phục vụ đồng thời `SpriteRenderer`, `TilemapRenderer`, `LineRenderer`, `TrailRenderer` và `MeshRenderer` 3D.
+
+#### A. Thư viện [WorldCurve.hlsl](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/WorldCurve.hlsl)
+
+**1. Giao diện biến toàn cục (Global Shader Properties do `WorldCurveController` đẩy mỗi frame):**
+
+| Biến HLSL | Kiểu | Ý nghĩa từng kênh `(x, y, z, w)` |
+| :--- | :---: | :--- |
+| `_WorldCurveEnabled` | `float` | `1.0` = bật uốn cong, `0.0` = giữ phẳng (ví dụ Scene View khi `_applyInSceneView = false`). |
+| `_WorldCurveBasis0` | `float4` | `xy` = `OriginXZ` (tâm cong), `zw` = `ForwardXZ` (vector đơn vị hướng tiến của hệ trục). |
+| `_WorldCurveBasis1` | `float4` | `xy` = `RightXZ` (vector đơn vị hướng phải vuông góc `ForwardXZ`), `zw` = dự phòng (`0`). |
+| `_WorldCurveForwardParams` | `float4` | `x` = `Mode` (`0`: Disabled, `1`: Symmetric, `2`: PositiveOnly, `3`: NegativeOnly), `y` = `Radius`, `z` = `StartOffset`, `w` = `MaxAngleRad`. |
+| `_WorldCurveLateralParams` | `float4` | Cấu trúc giống `_WorldCurveForwardParams` nhưng áp dụng cho trục trái/phải (`RightXZ`). |
+
+**2. Nguyên lý & Workflow của 3 hàm chính:**
+1. **`EvaluateAxisBend(coord, height, axisParams, out outCoord, out outHeight, out angleRad)`:**
+   - Tính khoảng cách tương đối từ điểm bắt đầu uốn: `shifted = coord - startOffset`.
+   - Kiểm tra `mode`: chỉ uốn khi `mode == 1` (2 phía), `mode == 2 && shifted > 0` (chỉ phía dương), hoặc `mode == 3 && shifted < 0` (chỉ phía âm). Nếu ngoài vùng uốn → giữ nguyên `(coord, height)` và trả `angleRad = 0`.
+   - Trong vùng uốn: kẹp góc $\theta = \text{clamp}(\text{shifted} / R,\; -\theta_{\max},\; +\theta_{\max})$, tính bán kính hiệu dụng $r_{\text{eff}} = \max(0.01,\; R + \text{height})$, sau đó ánh xạ lên cung tròn:
+     - `outCoord = startOffset + r_eff * sin(theta)`
+     - `outHeight = r_eff * cos(theta) - R`
+2. **`ApplyWorldCurveWS(positionWS, out forwardAngleRad, out lateralAngleRad)`:**
+   - *Bước 1:* Thoát sớm trả về `positionWS` nếu `_WorldCurveEnabled < 0.5`.
+   - *Bước 2:* Chiếu `positionWS.xz - originXZ` lên hệ trục cục bộ `(ForwardXZ, RightXZ)` để thu tọa độ phẳng `(u, v)`.
+   - *Bước 3:* Gọi `EvaluateAxisBend` cho trục `u` (Forward) ra `(u1, y1, forwardAngleRad)`, sau đó gọi tiếp cho trục `v` (Lateral) với độ cao `y1` ra `(v2, y2, lateralAngleRad)`.
+   - *Bước 4:* Dựng lại tọa độ World Space đã uốn: `curvedXZ = originXZ + forwardXZ * u1 + rightXZ * v2`, trả về `(curvedXZ.x, y2, curvedXZ.y)`.
+3. **`RotateWorldNormalWS(normalWS, forwardAngleRad, lateralAngleRad)`:**
+   - Chiếu `normalWS.xz` lên `(ForwardXZ, RightXZ)` thành `(nu, nv, ny)`.
+   - Xoay `(nu, ny)` theo `forwardAngleRad` rồi xoay tiếp `(nv, ny)` theo `lateralAngleRad` (khớp ma trận Jacobian của phép uốn trụ) → chuẩn hóa và trả về pháp tuyến World Space mới. Nhờ vậy ánh sáng và bóng đổ trên vật dựng đứng lẫn mặt đất cong luôn đồng nhất.
+
+---
+
+#### B. Shader Hợp nhất [CurvedUniversal25D.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/CurvedUniversal25D.shader) (`Swiping/CurvedUniversal25D`)
+
+**1. Kiến trúc 3 Pass URP & Luồng xử lý GPU:**
+
+```mermaid
+flowchart TD
+    In["Vertex Input<br/>(positionOS, normalOS, uv, color)"] --> ToWS["TransformObjectToWorld<br/>& TransformObjectToWorldNormal"]
+    ToWS --> Curve["WorldCurve.hlsl:<br/>ApplyWorldCurveWS & RotateWorldNormalWS"]
+
+    Curve --> P1["Pass 1: UniversalForward<br/>(Blend [_SrcBlend] [_DstBlend], ZWrite [_ZWrite])"]
+    Curve --> P2["Pass 2: ShadowCaster<br/>(ApplyShadowBias + kẹp UNITY_REVERSED_Z)"]
+    Curve --> P3["Pass 3: DepthOnly<br/>(Ghi Z-Buffer theo hình dạng đã cong)"]
+
+    P1 --> Tex["Sample [PerRendererData] _MainTex (TRANSFORM_TEX)<br/>× IN.color × _Color"]
+    Tex --> Clip{"_ALPHATEST_ON?"}
+    Clip -- "Bật" --> DoClip["clip(tex.a - _Cutoff)"]
+    Clip -- "Tắt" --> Grid{"_GRID_ON?"}
+    DoClip --> Grid
+    Grid -- "Bật" --> DrawGrid["Kẻ lưới mờ chống răng cưa fwidth<br/>theo tọa độ phẳng flatXZ"]
+    Grid -- "Tắt" --> Light{"_UNLIT_ON?"}
+    DrawGrid --> Light
+    Light -- "Bật (Unlit)" --> OutUnlit["MixFog -> xuất (albedo, tex.a)"]
+    Light -- "Tắt (Lit)" --> OutLit["GetMainLight(shadowCoord) + SampleSH<br/>+ VFACE (2 mặt) + _MinLightWrap + MixFog"]
+```
+
+**2. Giải thích chức năng của từng Pass & Kỹ thuật:**
+- **Hỗ trợ đa loại Renderer (`[PerRendererData] _MainTex` + `TRANSFORM_TEX`):**
+  - `SpriteRenderer` và `TilemapRenderer` tự truyền texture atlas vào `_MainTex` theo từng đối tượng và truyền màu tint vào `IN.color`.
+  - `LineRenderer` / `TrailRenderer` truyền gradient màu vào `IN.color`.
+  - `MeshRenderer` 3D dùng texture gán trực tiếp trên Material kèm `Tiling/Offset` (`_MainTex_ST`).
+- **Pass `UniversalForward`:**
+  - *Ánh sáng 2.5D (`Lit`):* Dùng `VFACE` đảo pháp tuyến mặt sau khi bật `Cull Off` (vẽ 2 mặt không bị tối mặt sau), kết hợp `_MinLightWrap` (`ndotl = saturate(abs(dot(N, L)) * (1 - wrap) + wrap)`) giúp sprite 2D dựng đứng không bị tối đen khi quay ngang hướng mặt trời nhưng vẫn nhận đầy đủ bóng đổ URP (`_MAIN_LIGHT_SHADOWS`, `_SHADOWS_SOFT`) và ánh sáng môi trường (`SampleSH`).
+  - *Lưới mờ (`_GRID_ON`):* Tính trên `flatXZ` (tọa độ phẳng trước khi uốn) với `fwidth` chống răng cưa, giúp lưới bám cố định vào đất và cuộn theo hình trụ khi Camera di chuyển.
+- **Pass `ShadowCaster`:**
+  - Áp dụng cùng hàm `ApplyWorldCurveWS` và `RotateWorldNormalWS` trước khi gọi `ApplyShadowBias(..., _LightDirection)` nên bóng đổ khớp chính xác với vị trí cong của nhân vật/cây/quái trên mặt đất cong.
+  - Khi bật `_ALPHATEST_ON`, fragment cắt alpha `clip(tex.a - _Cutoff)` để bóng đổ giữ đúng hình dáng sprite PNG thay vì bóng hình chữ nhật.
+- **Pass `DepthOnly`:**
+  - Ghi độ sâu vào Depth Buffer theo vị trí đã uốn cong giúp Z-Buffer xếp lớp trước/sau chính xác. Tự động tắt khi Material ở chế độ `Transparent`.
+
+**3. Bảng Properties & Local Keywords:**
+
+| Property / Keyword | Kiểu | Tác dụng |
+| :--- | :---: | :--- |
+| `_MainTex` / `_Color` | `2D` / `Color` | Texture chính (hỗ trợ `[PerRendererData]` & `Tiling/Offset`) và màu tint tổng. |
+| `_SurfaceMode` | `Float (0/1/2)` | `0`: Opaque, `1`: Alpha Cutout, `2`: Transparent (điều khiển qua ShaderGUI). |
+| `_LightingMode` | `Float (0/1)` | `0`: Lit (nhận sáng + bóng), `1`: Unlit (giữ màu sáng rõ). |
+| `_Cull` | `CullMode` | `Off` (2 mặt — mặc định cho Sprite 2.5D), `Back`, `Front`. |
+| `_Cutoff` | `Range(0..1)` | Ngưỡng cắt alpha khi ở chế độ `Alpha Cutout` (mặc định `0.5`). |
+| `_MinLightWrap` | `Range(0..1)` | Độ sáng nền tối thiểu của mặt sprite trước khi nhân bóng (mặc định `0.35`). |
+| `_GridEnabled` (`_GRID_ON`) | `Toggle` | Bật/tắt lưới kẻ mờ (`_GridColor`, `_GridScale`, `_GridLineWidth`). |
+| `_ALPHATEST_ON` / `_UNLIT_ON` | Local Keyword | Bật/tắt nhánh `clip()` và nhánh Unlit tại thời điểm biên dịch biến thể shader (không tốn nhánh động trên GPU). |
+
+---
+
+#### C. Custom Material Inspector [CurvedUniversal25DShaderGUI.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Editor/CurvedUniversal25DShaderGUI.cs)
+
+- **Workflow:** `OnGUI` vẽ giao diện phân nhóm (ẩn/hiện có điều kiện `_Cutoff`, `_MinLightWrap`, nhóm Grid theo chế độ đang chọn). Khi người dùng đổi bất kỳ chế độ nào (`EditorGUI.EndChangeCheck()`), `ApplyModeSettings(Material)` tự động đồng bộ toàn bộ Render State:
+
+| Surface Type | `_SrcBlend` / `_DstBlend` | `_ZWrite` | `_ALPHATEST_ON` | `RenderType` / `RenderQueue` | `ShadowCaster` & `DepthOnly` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **0 — Opaque** | `One` / `Zero` | `1` (On) | Tắt | `Opaque` / `2000` | Bật |
+| **1 — Alpha Cutout** | `One` / `Zero` | `1` (On) | Bật | `TransparentCutout` / `2450` | Bật |
+| **2 — Transparent** | `SrcAlpha` / `OneMinusSrcAlpha` | `0` (Off) | Tắt | `Transparent` / `3000` | Tắt |
+
+**2 Material mẫu tạo sẵn trong `Assets/_Project/Materials/`:**
+- [M_Sprite25D_Lit.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/Materials/M_Sprite25D_Lit.mat): `Alpha Cutout` + `Lit` + `Cull Off` (`Cutoff = 0.5`, `Queue = 2450`, `ShadowCaster = On`) — dùng cho `SpriteRenderer` (Player, Quái, Cây, Hoa, Đạn) và `TilemapRenderer` (Ground, Water).
+- [M_Effect25D_Transparent.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/Materials/M_Effect25D_Transparent.mat): `Transparent` + `Unlit` + `Cull Off` (`ZWrite = Off`, `Queue = 3000`, `ShadowCaster = Off`) — dùng cho AoE kỹ năng, `LineRenderer`, `TrailRenderer` hoặc vật thể cần mờ bán trong suốt (có thể chuyển sang `Lit` nếu muốn vật thể mờ vẫn nhận sáng).
 
 ---
 
@@ -153,15 +246,14 @@ Trong `Assets/_Project/ScriptableObjects/WorldCurve/`:
 - `_manualCameraOffset` chỉ dùng khi chọn `CameraOffset` hoặc camera không nhìn xuống.
 
 ### 4.3. Mặt đất
-- Dùng mesh chia lưới mịn như `Mesh_CurvedGround60x60.asset` (`80×80` ô); không dùng `Plane` mặc định.
-- Mở rộng `Mesh.bounds` theo `Y` (hiện `(60, 30, 60)`) để tránh bị cull; nếu bật cong trục trái/phải mạnh, kiểm tra thêm bounds theo `X`.
-- Material `M_Ground25D`; `BoxCollider` phẳng tại `y = 0`.
+- Với `Tilemap` (Ground / Water): dùng `M_Sprite25D_Lit` (`Alpha Cutout + Lit`), đặt `Cast Shadows = Off` và `Receive Shadows = On` trên `TilemapRenderer`.
+- Với 3D Mesh nền (nếu có): dùng mesh chia lưới mịn như `Mesh_CurvedGround60x60.asset` (`80×80` ô, mở rộng `Mesh.bounds` theo `Y`), gán Material dùng shader `Swiping/CurvedUniversal25D` chế độ `Opaque + Lit` (có thể bật `Enable Subtle Grid`), giữ `BoxCollider` phẳng tại `y = 0`.
 
 ### 4.4. Sprite, Quái, Cây, Đạn
-Transform/`Rigidbody`/`Collider` giữ như game 2.5D phẳng; Material dùng `M_Sprite25D_Lit`. Mô hình 3D dài cần đủ đốt (edge loops) để uốn mượt.
+Transform/`Rigidbody`/`Collider` giữ như game 2.5D phẳng; Material dùng `M_Sprite25D_Lit` (`Swiping/CurvedUniversal25D` chế độ `Alpha Cutout + Lit`). Mô hình 3D dài cần đủ đốt (edge loops) để uốn mượt.
 
 ### 4.5. AoE, vệt chém, vệt vẽ
-Dùng Material shader `Swiping/CurvedUnlitTransparent`; lấy mẫu `LineRenderer`/`TrailRenderer` đủ mịn (`_minAnchorDistance = 0.25`).
+Dùng `M_Effect25D_Transparent` (`Swiping/CurvedUniversal25D` chế độ `Transparent + Unlit`); lấy mẫu `LineRenderer`/`TrailRenderer` đủ mịn (`_minAnchorDistance = 0.25`).
 
 ### 4.6. Thanh máu World-Space
 `WorldCanvas` con của quái gắn `WorldCurveVisualFollower` (không gắn lên root hay `VisualSprite25D`).

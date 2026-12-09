@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 53357eca1d847de469fc4fdd6698b75b, type: 2}
+  - {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -195,7 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce732f74aa539a84c9a30de2055773f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Player.PlayerExperience
-  _startingLevel: 100
+  _startingLevel: 1
 --- !u!114 &8567733454477243995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,6 +225,7 @@ MonoBehaviour:
   _stats: {fileID: 8567733454477243995}
   _experience: {fileID: 5863739158835296653}
   _matchStateController: {fileID: 0}
+  _textSpawnHeightOffset: 1.2
 --- !u!114 &4163335899061723388
 MonoBehaviour:
   m_ObjectHideFlags: 0
