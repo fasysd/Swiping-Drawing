@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Swiping.Combat;
 using UnityEngine;
@@ -6,20 +7,74 @@ namespace Swiping.Skills
 {
     public abstract class DrawSkillInstanceBase : MonoBehaviour
     {
+        [Header("Base References")]
+        [SerializeField] private SphereCollider _triggerCollider;
+
         protected SkillCastContext Context { get; private set; }
         protected bool IsInitialized { get; private set; }
 
-        // Theo dõi số lượng collider con đang chạm vào mỗi mục tiêu để hỗ trợ cả collider đơn lẫn compound collider (như chữ Z)
+        // Theo dõi số lượng collider con đang chạm vào mỗi mục tiêu để hỗ trợ cả collider đơn lẫn compound collider
         private readonly Dictionary<IDamageable, int> _insideTargetCounts = new Dictionary<IDamageable, int>();
         private readonly List<IDamageable> _targetSnapshot = new List<IDamageable>();
 
+        public event Action<DrawSkillInstanceBase> OnSkillFinished;
+
+        protected virtual void Awake()
+        {
+            // Bước 1: Kiểm tra SphereCollider bắt buộc từ Inspector
+            if (_triggerCollider == null)
+            {
+                Debug.LogError($"[{nameof(DrawSkillInstanceBase)}] Thiếu tham chiếu _triggerCollider trên {gameObject.name}. Hãy gán SphereCollider trong Inspector.", this);
+                enabled = false;
+                return;
+            }
+
+            if (!_triggerCollider.isTrigger)
+            {
+                Debug.LogWarning($"[{nameof(DrawSkillInstanceBase)}] SphereCollider trên {gameObject.name} phải bật Is Trigger.", this);
+            }
+        }
+
         public virtual void Initialize(SkillCastContext context)
         {
-            // Bước 1: Lưu ngữ cảnh thi triển và đặt kích thước tổng thể theo ClampedWorldSize trên mặt phẳng XZ
+            // Bước 1: Đặt lại bộ đệm mục tiêu, lưu ngữ cảnh thi triển và đặt kích thước tổng thể theo ClampedWorldSize
+            _insideTargetCounts.Clear();
+            _targetSnapshot.Clear();
             Context = context;
             IsInitialized = true;
             transform.position = new Vector3(context.CenterXZ.x, 0f, context.CenterXZ.z);
             transform.localScale = new Vector3(context.ClampedWorldSize, context.ClampedWorldSize, context.ClampedWorldSize);
+        }
+
+        protected virtual void OnTriggerEnter(Collider other)
+        {
+            // Bước 1: Ghi nhận mục tiêu bước vào vùng ảnh hưởng
+            TrackTriggerEnter(other);
+        }
+
+        protected virtual void OnTriggerExit(Collider other)
+        {
+            // Bước 1: Loại bỏ mục tiêu rời khỏi vùng ảnh hưởng
+            TrackTriggerExit(other);
+        }
+
+        protected void FinishAndReturnToPool()
+        {
+            // Bước 1: Cho phép lớp con giải phóng tài nguyên/sự kiện riêng trước khi trả về Pool
+            OnPrepareForPoolReturn();
+
+            // Bước 2: Dừng coroutine, xóa danh sách mục tiêu và đặt lại trạng thái
+            StopAllCoroutines();
+            _insideTargetCounts.Clear();
+            _targetSnapshot.Clear();
+            IsInitialized = false;
+
+            // Bước 3: Báo cho DrawSkillExecutor thu hồi instance về Pool
+            OnSkillFinished?.Invoke(this);
+        }
+
+        protected virtual void OnPrepareForPoolReturn()
+        {
         }
 
         protected void TrackTriggerEnter(Collider other)
@@ -81,7 +136,7 @@ namespace Swiping.Skills
         {
             // Bước 1: Tung xác suất chí mạng (cộng thêm tỉ lệ chí mạng riêng của kỹ năng nếu có)
             float totalCritChance = Mathf.Clamp01(Context.PlayerStats.CritChance + extraCritChance);
-            bool isCrit = Random.value < totalCritChance;
+            bool isCrit = UnityEngine.Random.value < totalCritChance;
             float critMultiplier = isCrit ? Context.PlayerStats.CritDamage : 1f;
 
             // Bước 2: Tính RawDamage = ATK * Skill_Power * Skill_Coeff * Scale_Bonus * Crit_Multiplier

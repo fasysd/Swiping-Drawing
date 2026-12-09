@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Swiping.Combat;
 using Swiping.Core;
@@ -49,6 +50,9 @@ namespace Swiping.Enemies
         public int CurrentLevel => _level;
         public bool IsDead { get; private set; }
         public bool IsElite => _isElite;
+        public bool IsStunned => _stunTimer > 0f;
+
+        public event Action<IDamageable> OnDeath;
 
         private void Awake()
         {
@@ -191,16 +195,16 @@ namespace Swiping.Enemies
             TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
         }
 
-        public void ApplyStun(float duration)
+        public void ApplyStun(float duration, bool resetTimer = false)
         {
-            // Bước 1: Ghi nhận thời gian bị làm choáng
+            // Bước 1: Ghi nhận hoặc đặt lại thời gian bị làm choáng
             if (IsDead || duration <= 0f)
             {
                 return;
             }
 
             bool isNewStun = _stunTimer <= 0f;
-            _stunTimer = Mathf.Max(_stunTimer, duration);
+            _stunTimer = resetTimer ? duration : Mathf.Max(_stunTimer, duration);
             if (isNewStun)
             {
                 TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
@@ -272,6 +276,7 @@ namespace Swiping.Enemies
             float expReward = CombatFormula.CalculateEnemyExpReward(_level, _isElite);
             _playerExperience.AddExp(expReward);
             _matchStateController.RegisterEnemyKill();
+            OnDeath?.Invoke(this);
 
             Debug.Log($"[DummyEnemy] Died (Lv.{_level}, Elite={_isElite}). Granted {expReward:F1} EXP.", this);
 

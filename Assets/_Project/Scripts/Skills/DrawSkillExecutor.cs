@@ -31,6 +31,8 @@ namespace Swiping.Skills
         private readonly Dictionary<DrawSkillDataSO, float> _cooldownRemaining = new Dictionary<DrawSkillDataSO, float>();
         private readonly Dictionary<DrawSkillDataSO, float> _cooldownTotals = new Dictionary<DrawSkillDataSO, float>();
         private readonly List<UnlockedSkillSnapshot> _snapshotCache = new List<UnlockedSkillSnapshot>();
+        private readonly Dictionary<DrawSkillInstanceBase, Stack<DrawSkillInstanceBase>> _skillPools = new Dictionary<DrawSkillInstanceBase, Stack<DrawSkillInstanceBase>>();
+        private readonly Dictionary<DrawSkillInstanceBase, DrawSkillInstanceBase> _instanceToPrefab = new Dictionary<DrawSkillInstanceBase, DrawSkillInstanceBase>();
 
         public event Action<IReadOnlyList<UnlockedSkillSnapshot>> OnSkillsUpdated;
         public event Action<DrawSkillDataSO, int> OnSkillCast;
@@ -156,11 +158,9 @@ namespace Swiping.Skills
                 float scaleBonus = CombatFormula.CalculateScaleBonus(clampedSize, matchedSkill.MinWorldSize, matchedSkill.MaxWorldSize);
                 int cardCount = _skillCardCounts[matchedSkill];
 
-                // Bước 4: Sinh GameObject kỹ năng tại tâm hình vẽ trên mặt phẳng XZ và truyền SkillCastContext
-                DrawSkillInstanceBase instance = Instantiate(
-                    matchedSkill.SkillPrefab,
-                    new Vector3(worldCenterXZ.x, 0f, worldCenterXZ.z),
-                    Quaternion.identity);
+                // Bước 4: Lấy instance kỹ năng từ Pool (hoặc Instantiate mới) tại tâm hình vẽ trên mặt phẳng XZ và truyền SkillCastContext
+                Vector3 spawnPosXZ = new Vector3(worldCenterXZ.x, 0f, worldCenterXZ.z);
+                DrawSkillInstanceBase instance = AcquireSkillInstance(matchedSkill.SkillPrefab, spawnPosXZ);
 
                 SkillCastContext context = new SkillCastContext
                 {
@@ -174,6 +174,7 @@ namespace Swiping.Skills
                     AttackerLevel = _playerExperience.Level
                 };
 
+                instance.OnSkillFinished += HandleSkillFinished;
                 instance.Initialize(context);
 
                 // Bước 5: Đặt hồi chiêu mới theo chỉ số CDR hiện tại và kết thúc duyệt
@@ -188,6 +189,52 @@ namespace Swiping.Skills
             }
 
             return false;
+        }
+
+        private DrawSkillInstanceBase AcquireSkillInstance(DrawSkillInstanceBase prefab, Vector3 spawnPosXZ)
+        {
+            // Bước 1: Kiểm tra Pool theo đúng Prefab gốc xem có instance đang rảnh để tái sử dụng không
+            if (_skillPools.TryGetValue(prefab, out Stack<DrawSkillInstanceBase> pool))
+            {
+                while (pool.Count > 0)
+                {
+                    DrawSkillInstanceBase pooledInstance = pool.Pop();
+                    if (pooledInstance != null)
+                    {
+                        pooledInstance.transform.SetPositionAndRotation(spawnPosXZ, Quaternion.identity);
+                        pooledInstance.gameObject.SetActive(true);
+                        return pooledInstance;
+                    }
+                }
+            }
+
+            // Bước 2: Tạo mới nếu Pool trống và ghi nhận ánh xạ về Prefab gốc
+            DrawSkillInstanceBase newInstance = Instantiate(prefab, spawnPosXZ, Quaternion.identity);
+            _instanceToPrefab[newInstance] = prefab;
+            return newInstance;
+        }
+
+        private void HandleSkillFinished(DrawSkillInstanceBase finishedSkill)
+        {
+            // Bước 1: Hủy đăng ký sự kiện, tắt GameObject và trả instance về đúng Pool của Prefab gốc
+            if (finishedSkill == null)
+            {
+                return;
+            }
+
+            finishedSkill.OnSkillFinished -= HandleSkillFinished;
+            finishedSkill.gameObject.SetActive(false);
+
+            if (_instanceToPrefab.TryGetValue(finishedSkill, out DrawSkillInstanceBase prefab) && prefab != null)
+            {
+                if (!_skillPools.TryGetValue(prefab, out Stack<DrawSkillInstanceBase> pool))
+                {
+                    pool = new Stack<DrawSkillInstanceBase>();
+                    _skillPools[prefab] = pool;
+                }
+
+                pool.Push(finishedSkill);
+            }
         }
 
         private DrawSkillDataSO FindReadySkillForTemplate(GestureTemplateSO template)

@@ -47,6 +47,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a1b788e3aa2f6e499a51631065a1fe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.AstralStarfallSkill
+  _triggerCollider: {fileID: -2375917667665946812}
+  _duration: 2
+  _initialDelay: 0.5
+  _tickInterval: 0.4
+  _maxHits: 5
+  _baseDamageCoeff: 0.5
+  _damageCoeffPerLevel: 0.2
+  _finalBaseDamageCoeff: 2
+  _finalDamageCoeffPerLevel: 0.35
+  _stunDuration: 0.15
 --- !u!135 &-2375917667665946812
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60,13 +70,13 @@ SphereCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1911
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.75
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5340745395179319247
 PrefabInstance:
@@ -86,11 +96,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.375
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.375
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalPosition.x

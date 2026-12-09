@@ -52,6 +52,7 @@ namespace Swiping.Enemies
         public MatchStateController MatchStateController => _matchStateController;
 
         public event Action<EnemyController> OnEnemyDied;
+        public event Action<IDamageable> OnDeath;
 
         private void Awake()
         {
@@ -236,16 +237,16 @@ namespace Swiping.Enemies
             TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
         }
 
-        public void ApplyStun(float duration)
+        public void ApplyStun(float duration, bool resetTimer = false)
         {
-            // Bước 1: Ghi nhận thời gian làm choáng
+            // Bước 1: Ghi nhận hoặc đặt lại thời gian làm choáng
             if (IsDead || duration <= 0f)
             {
                 return;
             }
 
             bool isNewStun = _stunTimer <= 0f;
-            _stunTimer = Mathf.Max(_stunTimer, duration);
+            _stunTimer = resetTimer ? duration : Mathf.Max(_stunTimer, duration);
             if (isNewStun)
             {
                 TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
@@ -309,6 +310,7 @@ namespace Swiping.Enemies
             _playerExperience.AddExp(expReward);
             _matchStateController.RegisterEnemyKill();
             OnEnemyDied?.Invoke(this);
+            OnDeath?.Invoke(this);
 
             // Bước 2: Hủy GameObject sau độ trễ ngắn
             Destroy(gameObject, _destroyDelayOnDeath);

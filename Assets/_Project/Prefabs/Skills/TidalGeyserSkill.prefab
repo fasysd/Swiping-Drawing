@@ -47,6 +47,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d813a32b37d39bb44b1850a45ebaf3b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.TidalGeyserSkill
+  _triggerCollider: {fileID: 6313800458090609118}
+  _duration: 2.4
+  _eruptionDelay: 1.2
+  _baseDamageCoeff: 1.5
+  _damageCoeffPerLevel: 0.2
+  _knockbackForce: 7
+  _baseShieldMaxHpRatio: 0.1
+  _shieldMaxHpRatioPerLevel: 0.02
 --- !u!135 &6313800458090609118
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60,7 +68,7 @@ SphereCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1911
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0

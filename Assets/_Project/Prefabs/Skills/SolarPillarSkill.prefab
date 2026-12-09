@@ -47,6 +47,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24a5549d0e96c8548bb0f291b06f6a5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.SolarPillarSkill
+  _triggerCollider: {fileID: -120981851734801742}
+  _duration: 2.1
+  _initialDelay: 0.5
+  _tickInterval: 0.1
+  _maxHits: 10
+  _baseDamageCoeff: 0.15
+  _damageCoeffPerLevel: 0.1
+  _baseStunDuration: 2
+  _stunDurationPerLevel: 0.2
 --- !u!135 &-120981851734801742
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60,7 +69,7 @@ SphereCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1911
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0

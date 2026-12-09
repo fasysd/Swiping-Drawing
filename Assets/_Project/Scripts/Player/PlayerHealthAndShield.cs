@@ -24,6 +24,7 @@ namespace Swiping.Player
         public event Action<float, float> OnHealthChanged;
         public event Action<float> OnShieldChanged;
         public event Action OnPlayerDied;
+        public event Action<IDamageable> OnDeath;
 
         private void Awake()
         {
@@ -121,6 +122,7 @@ namespace Swiping.Player
             {
                 IsDead = true;
                 OnPlayerDied?.Invoke();
+                OnDeath?.Invoke(this);
                 _matchStateController.SetGameOver();
             }
 

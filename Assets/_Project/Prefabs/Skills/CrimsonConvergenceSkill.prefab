@@ -47,6 +47,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13f745a07f38be84394398129c161d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.CrimsonConvergenceSkill
+  _triggerCollider: {fileID: -4580295891187032353}
+  _duration: 1.8
+  _initialDelay: 0.6
+  _tickInterval: 0.1
+  _maxHits: 10
+  _baseDamageCoeff: 0.35
+  _damageCoeffPerLevel: 0.15
+  _killHealWindowSeconds: 1
+  _killHealMaxHpRatio: 0.01
 --- !u!135 &-4580295891187032353
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60,7 +69,7 @@ SphereCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1911
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0

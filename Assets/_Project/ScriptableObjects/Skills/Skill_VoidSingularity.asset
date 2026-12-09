@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Skill_VoidSingularity
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
   _skillId: void_singularity
-  _displayName: "H\u1ed1 \u0110en H\u01b0 Kh\u00f4ng"
+  _displayName: "H\u1ED1 \u0110en H\u01B0 Kh\xF4ng"
   _shapeLabel: '&'
   _accentColor: {r: 0.65, g: 0.35, b: 1, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: 040693cb373cae0448c5a86d47bd6b6d, type: 2}
   _skillPrefab: {fileID: 3609461789403368228, guid: 92ff796b8fdedf54c8b6103ac3532ed1, type: 3}
-  _baseCooldown: 16
+  _baseCooldown: 12
   _minWorldSize: 1.5
   _maxWorldSize: 9

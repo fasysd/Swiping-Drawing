@@ -47,6 +47,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38f086005c3d4f64bbd019f2e4cbe2d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.VoidSingularitySkill
+  _triggerCollider: {fileID: -7806205039844982950}
+  _duration: 2.5
+  _initialDelay: 0.3
+  _tickInterval: 0.25
+  _maxTicks: 7
+  _baseDamageCoeff: 0.25
+  _damageCoeffPerLevel: 0.15
+  _pullSpeed: 4
+  _slowRatio: 0.3
+  _slowDuration: 0.5
 --- !u!135 &-7806205039844982950
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -60,13 +70,13 @@ SphereCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1911
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.75
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1072192628501109886
 PrefabInstance:
@@ -160,11 +170,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: cb393b53f45024542860ba66c64f35a2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.375
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: cb393b53f45024542860ba66c64f35a2, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.375
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: cb393b53f45024542860ba66c64f35a2, type: 3}
       propertyPath: m_LocalPosition.x
