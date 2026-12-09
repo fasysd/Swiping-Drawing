@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: KappaGreen
   _baseHP: 80
-  _baseATK: 6.5
+  _baseATK: 8
   _baseArmor: 5
   _moveSpeed: 300

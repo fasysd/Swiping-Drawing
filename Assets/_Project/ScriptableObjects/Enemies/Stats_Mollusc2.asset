@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Mollusc2
   _baseHP: 115
-  _baseATK: 7.5
+  _baseATK: 6
   _baseArmor: 11
   _moveSpeed: 300
