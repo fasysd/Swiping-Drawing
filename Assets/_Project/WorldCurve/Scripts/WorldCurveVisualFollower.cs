@@ -1,8 +1,7 @@
-using Swiping.WorldCurve;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Swiping.Core
+namespace Swiping.WorldCurve
 {
     public class WorldCurveVisualFollower : MonoBehaviour
     {

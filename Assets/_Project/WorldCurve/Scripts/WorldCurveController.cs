@@ -1,9 +1,8 @@
 using System;
-using Swiping.WorldCurve;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Swiping.Core
+namespace Swiping.WorldCurve
 {
     [ExecuteAlways]
     public class WorldCurveController : MonoBehaviour

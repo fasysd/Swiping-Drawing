@@ -1,7 +1,6 @@
-using Swiping.WorldCurve;
 using UnityEngine;
 
-namespace Swiping.Core
+namespace Swiping.WorldCurve
 {
     public static class XZPlanePointerUtility
     {

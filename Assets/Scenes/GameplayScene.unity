@@ -1196,7 +1196,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 6.29, y: 1.35}
+  m_Size: {x: 8.53, y: 1.35}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1560,7 +1560,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 6.29, y: 1.35}
+  m_Size: {x: 8.53, y: 1.35}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -9702,8 +9702,8 @@ Transform:
   m_GameObject: {fileID: 446944371}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.75, y: 23.1, z: 60.5}
-  m_LocalScale: {x: 20, y: 20, z: 7.8788767}
+  m_LocalPosition: {x: -0.75, y: 25.9, z: 60.5}
+  m_LocalScale: {x: 15, y: 15, z: 7.8788767}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 50692150}
@@ -199397,13 +199397,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 886483243}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2588191, y: 0, z: 0, w: 0.9659258}
+  m_LocalRotation: {x: 0.31067637, y: 0, z: 0, w: 0.95051575}
   m_LocalPosition: {x: 0, y: 5, z: -11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 30, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 36.2, y: 0, z: 0}
 --- !u!1001 &891694789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361171,7 +361171,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1547590566}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2588191, y: 0, z: 0, w: 0.9659258}
+  m_LocalRotation: {x: 0.31067637, y: 0, z: 0, w: 0.95051575}
   m_LocalPosition: {x: 0, y: 5, z: -11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -361240,12 +361240,12 @@ MonoBehaviour:
   _profile: {fileID: 11400000, guid: 264e8e836ac47224faf4b4672630a117, type: 2}
   _inlineForwardAxis:
     _mode: 2
-    _radius: 60
-    _startOffset: 11
+    _radius: 180
+    _startOffset: -10
     _maxAngleDegrees: 88.8
   _inlineLateralAxis:
     _mode: 1
-    _radius: 90
+    _radius: 150
     _startOffset: 0
     _maxAngleDegrees: 88.8
   _curveEnabled: 1
@@ -376852,7 +376852,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 6.29, y: 1.35}
+  m_Size: {x: 8.53, y: 1.35}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

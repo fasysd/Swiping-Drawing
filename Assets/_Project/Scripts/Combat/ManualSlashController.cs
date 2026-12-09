@@ -1,6 +1,7 @@
 using Swiping.Core;
 using Swiping.Drawing;
 using Swiping.Player;
+using Swiping.WorldCurve;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;

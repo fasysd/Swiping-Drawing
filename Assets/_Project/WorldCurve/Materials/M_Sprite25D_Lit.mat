@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Sprite25D_Lit_Ground
+  m_Name: M_Sprite25D_Lit
   m_Shader: {fileID: 4800000, guid: cefe2e561059211498fb9340f83374f5, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -20,8 +20,7 @@ Material:
   m_CustomRenderQueue: 2450
   stringTagMap:
     RenderType: TransparentCutout
-  disabledShaderPasses:
-  - SHADOWCASTER
+  disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -32,8 +31,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CastShadows: 0
-    - _Cull: 0
+    - _CastShadows: 1
+    - _Cull: 2
     - _Cutoff: 0.01
     - _DstBlend: 0
     - _GridEnabled: 0

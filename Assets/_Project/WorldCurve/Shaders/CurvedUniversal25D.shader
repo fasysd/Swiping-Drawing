@@ -59,7 +59,7 @@ Shader "Swiping/CurvedUniversal25D"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-            #include "Assets/_Project/Shaders/WorldCurve.hlsl"
+            #include "WorldCurve.hlsl"
 
             struct Attributes
             {
@@ -181,7 +181,7 @@ Shader "Swiping/CurvedUniversal25D"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
-            #include "Assets/_Project/Shaders/WorldCurve.hlsl"
+            #include "WorldCurve.hlsl"
 
             struct Attributes
             {
@@ -270,7 +270,7 @@ Shader "Swiping/CurvedUniversal25D"
             #pragma shader_feature_local _ALPHATEST_ON
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Assets/_Project/Shaders/WorldCurve.hlsl"
+            #include "WorldCurve.hlsl"
 
             struct Attributes
             {
@@ -324,5 +324,5 @@ Shader "Swiping/CurvedUniversal25D"
         }
     }
 
-    CustomEditor "Swiping.Editor.CurvedUniversal25DShaderGUI"
+    CustomEditor "Swiping.WorldCurve.Editor.CurvedUniversal25DShaderGUI"
 }

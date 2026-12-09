@@ -58,14 +58,16 @@ flowchart TB
     Pointer --> Gameplay["ManualSlashController & DrawingController"]
 ```
 
+> **Package Folder:** `Assets/_Project/WorldCurve/` · **Namespace:** `Swiping.WorldCurve` (Runtime) & `Swiping.WorldCurve.Editor` (Shader GUI)
+
 | File | Vai trò |
 | :--- | :--- |
-| [WorldCurveTypes.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/WorldCurve/WorldCurveTypes.cs) | Enum `WorldCurveAxisMode`, `WorldCurveFocusMode`, `WorldCurveAxisAlignment`; struct `WorldCurveAxisSettings`. |
-| [WorldCurveProfileSO.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/WorldCurve/WorldCurveProfileSO.cs) | `ScriptableObject` preset 2 trục (`Create > Swiping > World Curve > Curve Profile`). |
-| [WorldCurveMath.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/WorldCurve/WorldCurveMath.cs) | `WorldCurveState` + toán CPU khớp 1-1 với HLSL. |
-| [WorldCurveController.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/Core/WorldCurveController.cs) | Component trên Camera, đẩy dữ liệu GPU, giữ `CurrentState`. |
-| [WorldCurveVisualFollower.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/Core/WorldCurveVisualFollower.cs) | Đồng bộ vị trí `WorldCanvas` (thanh máu). |
-| [XZPlanePointerUtility.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Scripts/Core/XZPlanePointerUtility.cs) | Chuột → điểm mặt đất `XZ`. |
+| [WorldCurveTypes.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/WorldCurveTypes.cs) | Enum `WorldCurveAxisMode`, `WorldCurveFocusMode`, `WorldCurveAxisAlignment`; struct `WorldCurveAxisSettings`. |
+| [WorldCurveProfileSO.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/WorldCurveProfileSO.cs) | `ScriptableObject` preset 2 trục (`Create > Swiping > World Curve > Curve Profile`). |
+| [WorldCurveMath.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/WorldCurveMath.cs) | `WorldCurveState` + toán CPU khớp 1-1 với HLSL. |
+| [WorldCurveController.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/WorldCurveController.cs) | Component trên Camera, đẩy dữ liệu GPU, giữ `CurrentState`. |
+| [WorldCurveVisualFollower.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/WorldCurveVisualFollower.cs) | Đồng bộ vị trí `WorldCanvas` (thanh máu). |
+| [XZPlanePointerUtility.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Scripts/XZPlanePointerUtility.cs) | Chuột → điểm mặt đất `XZ`. |
 
 ---
 
@@ -126,11 +128,11 @@ Gắn trên `Main Camera` (`[ExecuteAlways]`).
 - `TryGetWorldPointOnXZ(cam, screenPos, out point)` (`planeHeightY = 0`) và overload có `planeHeightY`.
 - Tạo `Ray` rồi gọi `WorldCurveMath.TryRaycastSurface(ray, WorldCurveController.CurrentState, planeHeightY, ...)`. Luôn kiểm tra giá trị trả về `bool`.
 
-### 3.6. Đặc tả Hệ thống Shader URP (`Assets/_Project/Shaders/` & `Editor/`)
+### 3.6. Đặc tả Hệ thống Shader URP (`Assets/_Project/WorldCurve/Shaders/` & `Editor/`)
 
 Hệ thống hiển thị cong chỉ dùng **1 file thư viện HLSL**, **1 Shader URP hợp nhất** và **1 Custom Material Inspector** để phục vụ đồng thời `SpriteRenderer`, `TilemapRenderer`, `LineRenderer`, `TrailRenderer` và `MeshRenderer` 3D.
 
-#### A. Thư viện [WorldCurve.hlsl](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/WorldCurve.hlsl)
+#### A. Thư viện [WorldCurve.hlsl](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Shaders/WorldCurve.hlsl)
 
 **1. Giao diện biến toàn cục (Global Shader Properties do `WorldCurveController` đẩy mỗi frame):**
 
@@ -160,7 +162,7 @@ Hệ thống hiển thị cong chỉ dùng **1 file thư viện HLSL**, **1 Shad
 
 ---
 
-#### B. Shader Hợp nhất [CurvedUniversal25D.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/Shaders/CurvedUniversal25D.shader) (`Swiping/CurvedUniversal25D`)
+#### B. Shader Hợp nhất [CurvedUniversal25D.shader](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Shaders/CurvedUniversal25D.shader) (`Swiping/CurvedUniversal25D`)
 
 **1. Kiến trúc 3 Pass URP & Luồng xử lý GPU:**
 
@@ -216,7 +218,7 @@ flowchart TD
 
 ---
 
-#### C. Custom Material Inspector [CurvedUniversal25DShaderGUI.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/Editor/CurvedUniversal25DShaderGUI.cs)
+#### C. Custom Material Inspector [CurvedUniversal25DShaderGUI.cs](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Editor/CurvedUniversal25DShaderGUI.cs) (`Swiping.WorldCurve.Editor.CurvedUniversal25DShaderGUI`)
 
 - **Workflow:** `OnGUI` vẽ giao diện phân nhóm (ẩn/hiện có điều kiện `_Cutoff`, `_MinLightWrap`, nhóm Grid theo chế độ đang chọn). Khi người dùng đổi bất kỳ chế độ nào (`EditorGUI.EndChangeCheck()`), `ApplyModeSettings(Material)` tự động đồng bộ toàn bộ Render State:
 
@@ -228,16 +230,17 @@ flowchart TD
 
 > **Lưu ý khi bật `ZWrite On` ở chế độ `Transparent`:** Dùng cho vật thể 3D bán trong suốt (như mặt nước nhìn xuyên đáy hồ, khối pha lê) để không bị vẽ mặt sau đè lên mặt trước. Nên bật kèm **`Alpha Clip Vùng Rỗng`** (`Cutoff = 0.01`) nếu texture có nền trong suốt `alpha = 0` để tránh pixel rỗng ghi vào Z-Buffer.
 
-**2 Material mẫu tạo sẵn trong `Assets/_Project/Materials/`:**
-- [M_Sprite25D_Lit.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/Materials/M_Sprite25D_Lit.mat): `Alpha Cutout` + `Lit` + `Cull Off` (`Cutoff = 0.5`, `Queue = 2450`, `ShadowCaster = On`) — dùng cho `SpriteRenderer` (Player, Quái, Cây, Hoa, Đạn) và `TilemapRenderer` (Ground, Water).
-- [M_Effect25D_Transparent.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/Materials/M_Effect25D_Transparent.mat): `Transparent` + `Unlit` + `Cull Off` (`ZWrite = Off`, `Queue = 3000`, `ShadowCaster = Off`) — dùng cho AoE kỹ năng, `LineRenderer`, `TrailRenderer` hoặc vật thể cần mờ bán trong suốt (có thể chuyển sang `Lit` nếu muốn vật thể mờ vẫn nhận sáng).
+**3 Material mẫu tạo sẵn trong `Assets/_Project/WorldCurve/Materials/`:**
+- [M_Sprite25D_Lit.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Materials/M_Sprite25D_Lit.mat): `Alpha Cutout` + `Lit` + `Cull Off` (`Cutoff = 0.5`, `Queue = 2450`, `Cast Shadows = On`) — dùng cho `SpriteRenderer` (Player, Quái, Cây, Hoa, Đạn).
+- [M_Sprite25D_Lit_Ground.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Materials/M_Sprite25D_Lit_Ground.mat): Material riêng cho mặt đất / `TilemapRenderer` (Ground, Water), tách biệt thiết lập ánh sáng/bóng đổ mặt đất với các sprite dựng đứng.
+- [M_Effect25D_Transparent.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/WorldCurve/Materials/M_Effect25D_Transparent.mat): `Transparent` + `Unlit` + `Cull Off` (`ZWrite = Off`, `Queue = 3000`, `Cast Shadows = Off`) — dùng cho AoE kỹ năng, `LineRenderer`, `TrailRenderer` hoặc vật thể cần mờ bán trong suốt (có thể chuyển sang `Lit` nếu muốn vật thể mờ vẫn nhận sáng).
 
 ---
 
 ## 4. Hướng dẫn Cấu hình & Checklist
 
 ### 4.1. Preset có sẵn
-Trong `Assets/_Project/ScriptableObjects/WorldCurve/`:
+Trong `Assets/_Project/WorldCurve/ScriptableObjects/`:
 - `WorldCurve_OneSidedHorizon.asset`: Forward `PositiveOnly` (`R=60`, `StartOffset=5`), Lateral tắt — **đang gán cho Main Camera trong `GameplayScene`**.
 - `WorldCurve_SymmetricCylinder.asset`: Forward `Symmetric` (`R=45`).
 - `WorldCurve_DualAxisDome.asset`: Forward `PositiveOnly` (`R=60`, `StartOffset=5`) + Lateral `Symmetric` (`R=75`).

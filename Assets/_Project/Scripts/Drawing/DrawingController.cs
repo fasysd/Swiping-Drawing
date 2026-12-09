@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Swiping.Core;
 using Swiping.Player;
 using Swiping.Skills;
+using Swiping.WorldCurve;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;

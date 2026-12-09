@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Swiping.Editor
+namespace Swiping.WorldCurve.Editor
 {
     public class CurvedUniversal25DShaderGUI : ShaderGUI
     {
