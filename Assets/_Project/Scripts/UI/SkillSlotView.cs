@@ -1,4 +1,5 @@
 using Swiping.Skills;
+using Swiping.Skills.Slash;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,6 +48,27 @@ namespace Swiping.UI
                 : 0f;
 
             _cooldownText.text = onCooldown ? $"{snapshot.CooldownRemaining:F1}s" : "READY";
+        }
+
+        public void Bind(UnlockedSlashSkillSnapshot snapshot)
+        {
+            // Bước 1: Hiển thị ký hiệu, cấp thẻ (1..5) và màu nhận diện của kỹ năng chém
+            if (snapshot.SkillData == null)
+            {
+                return;
+            }
+
+            _shapeLabelText.text = snapshot.SkillData.ShapeLabel;
+            _skillLevelText.text = $"Lv.{snapshot.CardCount}";
+
+            Color accent = snapshot.SkillData.AccentColor;
+            accent.a = 0.28f;
+            _backgroundImage.color = accent;
+
+            // Bước 2: Kỹ năng chém tồn tại vĩnh viễn dạng bị động nên không có lớp phủ hồi chiêu
+            _cooldownFillImage.enabled = false;
+            _cooldownFillImage.fillAmount = 0f;
+            _cooldownText.text = "PASSIVE";
         }
     }
 }

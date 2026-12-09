@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Swiping.Combat
@@ -15,6 +16,13 @@ namespace Swiping.Combat
         private float _critDamage;
         private int _attackerLevel;
         private bool _isStrokeActive;
+
+        public bool IsStrokeActive => _isStrokeActive;
+
+        public event Action<Vector3> OnStrokeStarted;
+        public event Action<Vector3> OnStrokeMoved;
+        public event Action OnStrokeEnded;
+        public event Action<IDamageable, Vector3, DamageResult> OnTargetHit;
 
         private void Awake()
         {
@@ -74,6 +82,9 @@ namespace Swiping.Combat
                 _trailRenderer.Clear();
                 _trailRenderer.emitting = true;
             }
+
+            // Bước 3: Phát sự kiện bắt đầu nhát chém cho các kỹ năng chém lắng nghe
+            OnStrokeStarted?.Invoke(startPositionXZ);
         }
 
         public void MoveStroke(Vector3 positionXZ)
@@ -82,12 +93,14 @@ namespace Swiping.Combat
             if (_isStrokeActive)
             {
                 transform.position = positionXZ;
+                OnStrokeMoved?.Invoke(positionXZ);
             }
         }
 
         public void EndStroke()
         {
             // Bước 1: Tắt Trigger và ngừng phát vệt chém khi kết thúc nhát vuốt
+            bool wasActive = _isStrokeActive;
             _isStrokeActive = false;
 
             if (_triggerCollider != null)
@@ -103,6 +116,12 @@ namespace Swiping.Combat
             if (_trailRenderer != null)
             {
                 _trailRenderer.emitting = false;
+            }
+
+            // Bước 2: Phát sự kiện kết thúc nhát chém nếu trước đó đang hoạt động
+            if (wasActive)
+            {
+                OnStrokeEnded?.Invoke();
             }
         }
 
@@ -121,7 +140,7 @@ namespace Swiping.Combat
             }
 
             // Bước 3: Tung xác suất chí mạng và tính sát thương Vuốt theo công thức CombatFormula
-            bool isCrit = Random.value < _critChance;
+            bool isCrit = UnityEngine.Random.value < _critChance;
             float critMultiplier = isCrit ? _critDamage : 1f;
             float rawSlashDamage = _atk * critMultiplier;
 
@@ -133,7 +152,10 @@ namespace Swiping.Combat
                 ArmorPenetrationRatio = 0f
             };
 
-            target.TakeDamage(payload);
+            DamageResult result = target.TakeDamage(payload);
+
+            // Bước 4: Thông báo mục tiêu vừa trúng đòn kèm kết quả sát thương cho các kỹ năng chém
+            OnTargetHit?.Invoke(target, other.transform.position, result);
         }
     }
 }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0535504a6a0921845b9e963068bf0256, type: 3}
+  m_Name: Buff_Skill_Slash_VoidVortex
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SlashSkillBuffCardSO
+  _cardId: buff_slash_void_vortex
+  _title: "H\u1ED1 \u0110en Ch\xE9m"
+  _description: "Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt v\xE0 g\xE2y s\xE1t th\u01B0\u01A1ng sau 0.5s."
+  _icon: {fileID: 0}
+  _targetSkill: {fileID: 11400000, guid: 02240a4376047e241a80391e27d3478c, type: 2}
+  _maxStacks: 5

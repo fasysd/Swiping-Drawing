@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0535504a6a0921845b9e963068bf0256, type: 3}
+  m_Name: Buff_Skill_Slash_SoulHarvestZone
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SlashSkillBuffCardSO
+  _cardId: buff_slash_soul_harvest
+  _title: "V\xF9ng H\u1ED3i Ph\u1EE5c"
+  _description: "Ti\xEAu di\u1EC7t k\u1EBB \u0111\u1ECBch sau khi ch\xE9m c\xF3 45% t\u1EA1o v\xF9ng h\u1ED3i m\xE1u & khi\xEAn."
+  _icon: {fileID: 0}
+  _targetSkill: {fileID: 11400000, guid: 164020513cd91ec4291ea85f9899f9ff, type: 2}
+  _maxStacks: 5

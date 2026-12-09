@@ -1188,7 +1188,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2118697445
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 005d61280f8b42a409f0a6a3546a9a9a, type: 3}
@@ -1552,7 +1552,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2118697445
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2b6d21890603e8441b3dadff70792455, type: 3}
@@ -192602,8 +192602,8 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1688462657
+  m_SortingLayer: -1
   m_SortingOrder: -10
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -212998,8 +212998,8 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1688462657
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -361788,6 +361788,7 @@ GameObject:
   - component: {fileID: 1577198814}
   - component: {fileID: 1577198819}
   - component: {fileID: 1577198817}
+  - component: {fileID: 1577198821}
   - component: {fileID: 1577198816}
   - component: {fileID: 1577198815}
   - component: {fileID: 1577198820}
@@ -361828,6 +361829,7 @@ MonoBehaviour:
   _playerStats: {fileID: 1308801919}
   _playerHealth: {fileID: 1308801918}
   _skillExecutor: {fileID: 1577198816}
+  _slashSkillExecutor: {fileID: 1577198821}
   _openBuffUIAction: {fileID: -5946268816838795135, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _cardPool:
   - {fileID: 11400000, guid: 21f07af84ab187944aa09f74f0a0d600, type: 2}
@@ -361847,6 +361849,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6a407a8c69c73c84dbdfacc4b46c3ef3, type: 2}
   - {fileID: 11400000, guid: 86c2c4885517abb4a81144200408533d, type: 2}
   - {fileID: 11400000, guid: a5f8e39407c6d1b4eba777f3c60d9370, type: 2}
+  - {fileID: 11400000, guid: e4403733e6717b84da630196b89c5cd0, type: 2}
+  - {fileID: 11400000, guid: 84f45f2061e1c8e47b706f32b6ed1147, type: 2}
+  - {fileID: 11400000, guid: 02aa1ec8a362c5d43b39e6a2839abbd5, type: 2}
+  - {fileID: 11400000, guid: e8dfcd030edde9046b547c96713dc6d4, type: 2}
+  - {fileID: 11400000, guid: b898f253e0306794092f59733870dbaa, type: 2}
   _startingRerolls: 5
   _alertPendingThreshold: 5
   _forceOpenPendingThreshold: 8
@@ -361988,6 +361995,26 @@ MonoBehaviour:
   _levelMinOffsetExclusive: -5
   _levelMaxOffsetInclusive: 5
   _eliteChance: 0.1
+--- !u!114 &1577198821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577198813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c73401ce39e53048a703fac1cdc0ae2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.Slash.SlashSkillExecutor
+  _matchStateController: {fileID: 1577198814}
+  _playerStats: {fileID: 1308801919}
+  _playerHealth: {fileID: 1308801918}
+  _playerExperience: {fileID: 1308801917}
+  _slashHitbox: {fileID: 522796223}
+  _worldEffectContainer: {fileID: 1896539074}
+  _initialUnlockedSkills:
+  - {fileID: 11400000, guid: 4b16c2cc3725ca44bb9be863d5c45923, type: 2}
 --- !u!1001 &1584613466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -364795,6 +364822,7 @@ MonoBehaviour:
   _playerInk: {fileID: 1308801920}
   _playerExperience: {fileID: 1308801917}
   _skillExecutor: {fileID: 1577198816}
+  _slashSkillExecutor: {fileID: 1577198821}
   _buffDeckController: {fileID: 1577198815}
   _drawingController: {fileID: 1577198817}
   _hpFillImage: {fileID: 1967923994}
@@ -370699,6 +370727,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 13}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1896539073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896539074}
+  m_Layer: 0
+  m_Name: SlashWorldEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896539074
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896539073}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1897493975
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -376862,7 +376921,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2118697445
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ee6100725e0a79542adba70d506e1b3f, type: 3}
@@ -377372,3 +377431,4 @@ SceneRoots:
   - {fileID: 1713637546}
   - {fileID: 1034325299}
   - {fileID: 1052793642}
+  - {fileID: 1896539074}

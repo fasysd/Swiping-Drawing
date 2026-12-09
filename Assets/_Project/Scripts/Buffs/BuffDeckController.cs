@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Swiping.Core;
 using Swiping.Player;
 using Swiping.Skills;
+using Swiping.Skills.Slash;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,7 @@ namespace Swiping.Buffs
         [SerializeField] private PlayerStats _playerStats;
         [SerializeField] private PlayerHealthAndShield _playerHealth;
         [SerializeField] private DrawSkillExecutor _skillExecutor;
+        [SerializeField] private SlashSkillExecutor _slashSkillExecutor;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _openBuffUIAction;
@@ -48,7 +50,7 @@ namespace Swiping.Buffs
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerExperience == null || _playerStats == null || _playerHealth == null || _skillExecutor == null)
+            if (_matchStateController == null || _playerExperience == null || _playerStats == null || _playerHealth == null || _skillExecutor == null || _slashSkillExecutor == null)
             {
                 Debug.LogError($"[{nameof(BuffDeckController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -112,6 +114,7 @@ namespace Swiping.Buffs
                 PlayerStats = _playerStats,
                 PlayerHealth = _playerHealth,
                 SkillExecutor = _skillExecutor,
+                SlashSkillExecutor = _slashSkillExecutor,
                 DeckController = this
             };
         }

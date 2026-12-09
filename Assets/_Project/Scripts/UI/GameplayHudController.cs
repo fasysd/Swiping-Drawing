@@ -5,6 +5,7 @@ using Swiping.Core;
 using Swiping.Drawing;
 using Swiping.Player;
 using Swiping.Skills;
+using Swiping.Skills.Slash;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,7 @@ namespace Swiping.UI
         [SerializeField] private PlayerInk _playerInk;
         [SerializeField] private PlayerExperience _playerExperience;
         [SerializeField] private DrawSkillExecutor _skillExecutor;
+        [SerializeField] private SlashSkillExecutor _slashSkillExecutor;
         [SerializeField] private BuffDeckController _buffDeckController;
         [SerializeField] private DrawingController _drawingController;
 
@@ -61,6 +63,8 @@ namespace Swiping.UI
         [SerializeField] private Color _alertPendingColorB = new Color(1f, 0.25f, 0.2f, 1f);
 
         private readonly List<SkillSlotView> _spawnedSlots = new List<SkillSlotView>();
+        private IReadOnlyList<UnlockedSkillSnapshot> _cachedDrawSnapshots;
+        private IReadOnlyList<UnlockedSlashSkillSnapshot> _cachedSlashSnapshots;
         private Coroutine _alertBlinkCoroutine;
 
         private float _cachedHp;
@@ -71,7 +75,7 @@ namespace Swiping.UI
         {
             // Bước 1: Kiểm tra các tham chiếu hệ thống và UI bắt buộc từ Inspector
             if (_matchStateController == null || _playerStats == null || _playerHealth == null || _playerInk == null
-                || _playerExperience == null || _skillExecutor == null || _buffDeckController == null)
+                || _playerExperience == null || _skillExecutor == null || _slashSkillExecutor == null || _buffDeckController == null)
             {
                 Debug.LogError($"[{nameof(GameplayHudController)}] Thiếu tham chiếu domain trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -104,6 +108,7 @@ namespace Swiping.UI
             _playerExperience.OnExpChanged += HandleExpChanged;
             _playerStats.OnStatsChanged += HandleStatsChanged;
             _skillExecutor.OnSkillsUpdated += HandleSkillsUpdated;
+            _slashSkillExecutor.OnSlashSkillsUpdated += HandleSlashSkillsUpdated;
             _buffDeckController.OnPendingPicksChanged += HandlePendingPicksChanged;
             _buffDeckController.OnPendingPicksAlertStateChanged += HandlePendingAlertChanged;
             _matchStateController.OnStateChanged += HandleMatchStateChanged;
@@ -164,6 +169,11 @@ namespace Swiping.UI
             if (_skillExecutor != null)
             {
                 _skillExecutor.OnSkillsUpdated -= HandleSkillsUpdated;
+            }
+
+            if (_slashSkillExecutor != null)
+            {
+                _slashSkillExecutor.OnSlashSkillsUpdated -= HandleSlashSkillsUpdated;
             }
 
             if (_buffDeckController != null)
@@ -278,21 +288,48 @@ namespace Swiping.UI
 
         private void HandleSkillsUpdated(IReadOnlyList<UnlockedSkillSnapshot> snapshots)
         {
-            // Bước 1: Mở rộng số lượng slot hiển thị nếu có kỹ năng mới được mở khóa
-            while (_spawnedSlots.Count < snapshots.Count)
+            // Bước 1: Lưu danh sách kỹ năng vẽ và cập nhật thanh kỹ năng chung
+            _cachedDrawSnapshots = snapshots;
+            RefreshCombinedSkillSlots();
+        }
+
+        private void HandleSlashSkillsUpdated(IReadOnlyList<UnlockedSlashSkillSnapshot> snapshots)
+        {
+            // Bước 1: Lưu danh sách kỹ năng chém và cập nhật thanh kỹ năng chung
+            _cachedSlashSnapshots = snapshots;
+            RefreshCombinedSkillSlots();
+        }
+
+        private void RefreshCombinedSkillSlots()
+        {
+            // Bước 1: Tính tổng số kỹ năng (Vẽ + Chém) và mở rộng số lượng slot hiển thị nếu cần
+            int drawCount = _cachedDrawSnapshots != null ? _cachedDrawSnapshots.Count : 0;
+            int slashCount = _cachedSlashSnapshots != null ? _cachedSlashSnapshots.Count : 0;
+            int totalCount = drawCount + slashCount;
+
+            while (_spawnedSlots.Count < totalCount)
             {
                 SkillSlotView slot = Instantiate(_skillSlotPrefab, _skillsContainer);
                 _spawnedSlots.Add(slot);
             }
 
-            // Bước 2: Cập nhật dữ liệu từng slot và ẩn slot thừa
+            // Bước 2: Hiển thị lần lượt kỹ năng vẽ rồi tới kỹ năng chém, ẩn các slot dư
             for (int i = 0; i < _spawnedSlots.Count; i++)
             {
-                bool active = i < snapshots.Count;
+                bool active = i < totalCount;
                 _spawnedSlots[i].gameObject.SetActive(active);
-                if (active)
+                if (!active)
                 {
-                    _spawnedSlots[i].Bind(snapshots[i]);
+                    continue;
+                }
+
+                if (i < drawCount)
+                {
+                    _spawnedSlots[i].Bind(_cachedDrawSnapshots[i]);
+                }
+                else
+                {
+                    _spawnedSlots[i].Bind(_cachedSlashSnapshots[i - drawCount]);
                 }
             }
         }

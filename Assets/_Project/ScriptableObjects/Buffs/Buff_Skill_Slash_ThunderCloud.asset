@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0535504a6a0921845b9e963068bf0256, type: 3}
+  m_Name: Buff_Skill_Slash_ThunderCloud
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SlashSkillBuffCardSO
+  _cardId: buff_slash_thunder_cloud
+  _title: "M\xE2y S\u1EA5m Truy \u0110u\u1ED5i"
+  _description: "Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o \u0111\xE1m m\xE2y \u0111i\u1EC7n \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch v\xE0 gi\u1EADt s\xE9t."
+  _icon: {fileID: 0}
+  _targetSkill: {fileID: 11400000, guid: 9e1ea4ca7190f67429e781622b5c21c2, type: 2}
+  _maxStacks: 5
