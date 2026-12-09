@@ -77,22 +77,22 @@ namespace Swiping.Core
 
         public static int CalculateExpNext(int currentLevel)
         {
-            // Bước 1: Tính lượng EXP cần để tăng từ currentLevel lên currentLevel + 1
+            // Bước 1: Tính lượng EXP cần để tăng từ currentLevel lên currentLevel + 1 (mục tiêu ~5 phút đạt Lv.30)
             int lvMinusOne = Mathf.Max(0, currentLevel - 1);
-            float rawExp = 40f + 14f * lvMinusOne + 0.12f * lvMinusOne * lvMinusOne;
+            float rawExp = 65f + 32f * lvMinusOne + 1.15f * lvMinusOne * lvMinusOne;
             return Mathf.FloorToInt(rawExp);
         }
 
         public static EnemyComputedStats CalculateEnemyStats(float baseHp, float baseAtk, float baseArmor, float baseSpeed, int enemyLevel)
         {
-            // Bước 1: Tính chỉ số quái vật theo cấp độ dựa trên công thức GDD
+            // Bước 1: Tính chỉ số quái vật theo cấp độ (sát thương cao, máu/giáp vừa phải, tốc độ có trần thấp hơn Player)
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
             return new EnemyComputedStats
             {
-                MaxHP = baseHp * (1f + 0.12f * lvMinusOne),
-                ATK = baseAtk * (1f + 0.075f * lvMinusOne),
-                Armor = baseArmor + Mathf.FloorToInt(1.15f * lvMinusOne),
-                MoveSpeed = baseSpeed + 2f * lvMinusOne
+                MaxHP = baseHp * (1f + 0.155f * lvMinusOne),
+                ATK = baseAtk * (1f + 0.095f * lvMinusOne),
+                Armor = baseArmor + Mathf.FloorToInt(0.65f * lvMinusOne),
+                MoveSpeed = Mathf.Min(345f, 1.8f * lvMinusOne)
             };
         }
 
@@ -100,7 +100,7 @@ namespace Swiping.Core
         {
             // Bước 1: Tính thưởng EXP cơ bản và nhân 5 nếu là quái Tinh nhuệ
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
-            float normalExp = 15f + 3.2f * lvMinusOne;
+            float normalExp = 15f + 2.5f * lvMinusOne;
             return normalExp * (isElite ? 5f : 1f);
         }
     }

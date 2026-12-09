@@ -18,6 +18,6 @@ MonoBehaviour:
   _accentColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: 8c5e455773660cd438e48a9719ccdb8b, type: 2}
   _skillPrefab: {fileID: -8453002364373662381, guid: 16d6d9ab53861aa458d2b6175d6b6e3b, type: 3}
-  _baseCooldown: 8
+  _baseCooldown: 10
   _minWorldSize: 0.25
   _maxWorldSize: 9

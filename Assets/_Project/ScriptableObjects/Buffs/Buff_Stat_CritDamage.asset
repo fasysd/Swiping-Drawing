@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: crit_damage
   _title: "\u0110\xF2n Ch\xED M\u1EA1ng N\u1EB7ng"
-  _description: "+15% S\xE1t th\u01B0\u01A1ng ch\xED m\u1EA1ng"
+  _description: "+30% S\u00e1t th\u01b0\u01a1ng ch\u00ed m\u1ea1ng"
   _icon: {fileID: 0}
   _statType: 6
-  _fixedBonus: 0.15
+  _fixedBonus: 0.3
   _bonusCurrentHpIfMaxHp: 0

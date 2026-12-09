@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stats_LanternGreen
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: LanternGreen
-  _baseHP: 120
-  _baseATK: 13
+  _baseHP: 95
+  _baseATK: 7
   _baseArmor: 4
   _moveSpeed: 300

@@ -361981,7 +361981,7 @@ MonoBehaviour:
   _levelIncreasePerInterval: 10
   _levelScaleIntervalSeconds: 60
   _playerLevelLeadThreshold: 5
-  _minEnemyIncreasePerTier: 1
+  _minEnemyIncreasePerTier: 2
   _maxEnemyIncreasePerTier: 3
   _spawnIntervalDecreasePerTier: 0.1
   _minSpawnInterval: 0.2

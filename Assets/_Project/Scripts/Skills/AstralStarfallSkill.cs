@@ -10,7 +10,7 @@ namespace Swiping.Skills
         [Header("Duration & Timing")]
         [SerializeField] private float _duration = 2.0f;
         [SerializeField] private float _initialDelay = 0.5f;
-        [SerializeField] private float _tickInterval = 0.4f;
+        [SerializeField] private float _tickInterval = 0.35f;
         [SerializeField] private int _maxHits = 5;
 
         [Header("Damage & Status Scaling")]
@@ -19,6 +19,7 @@ namespace Swiping.Skills
         [SerializeField] private float _finalBaseDamageCoeff = 2.00f;
         [SerializeField] private float _finalDamageCoeffPerLevel = 0.35f;
         [SerializeField] private float _stunDuration = 0.15f;
+        [SerializeField] private float _healValuePerWave = 0.2f;
 
         public override void Initialize(SkillCastContext context)
         {
@@ -54,7 +55,6 @@ namespace Swiping.Skills
                 elapsed += Time.deltaTime;
                 yield return null;
             }
-            Context.PlayerHealth.Heal(Context.PlayerStats.MaxHP * 0.2f * Context.ScaleBonus);
 
             // Bước 3: Hết thời gian tồn tại, kết thúc kỹ năng và trả về Pool
             FinishAndReturnToPool();
@@ -64,6 +64,8 @@ namespace Swiping.Skills
         {
             // Bước 1: Gây sát thương và làm choáng 0.15s bất kỳ kẻ địch nào nhận sát thương từ kỹ năng
             IReadOnlyList<IDamageable> targets = GetAliveTargetsInsideSnapshot();
+            if(targets.Count > 0)
+                Context.PlayerHealth.Heal(Context.PlayerStats.MaxHP * _healValuePerWave * Context.ScaleBonus);
             for (int i = 0; i < targets.Count; i++)
             {
                 IDamageable target = targets[i];

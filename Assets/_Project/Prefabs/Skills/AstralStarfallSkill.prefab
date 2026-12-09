@@ -52,11 +52,12 @@ MonoBehaviour:
   _initialDelay: 0.5
   _tickInterval: 0.4
   _maxHits: 8
-  _baseDamageCoeff: 1.5
-  _damageCoeffPerLevel: 0.4
-  _finalBaseDamageCoeff: 2.5
+  _baseDamageCoeff: 0.5
+  _damageCoeffPerLevel: 0.2
+  _finalBaseDamageCoeff: 3.5
   _finalDamageCoeffPerLevel: 0.6
   _stunDuration: 0.15
+  _healValuePerWave: 0.1
 --- !u!135 &-2375917667665946812
 SphereCollider:
   m_ObjectHideFlags: 0

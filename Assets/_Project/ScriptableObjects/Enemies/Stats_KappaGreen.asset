@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stats_KappaGreen
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: KappaGreen
-  _baseHP: 85
-  _baseATK: 12
-  _baseArmor: 6
+  _baseHP: 80
+  _baseATK: 6.5
+  _baseArmor: 5
   _moveSpeed: 300

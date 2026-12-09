@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
   _cardId: skill_solar_pillar
   _title: "Th\xE1nh Quang Tr\u1EE5"
-  _description: "V\u1EBD Tam Gi\xE1c (\u0394): G\xE2y t\u1ED1i \u0111a 10 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 150% T\u1EA5n c\xF4ng (+50%/level). K\u1EBB \u0111\u1ECBch ch\u01B0a b\u1ECB cho\xE1ng khi tr\xFAng \u0111\xF2n s\u1EBD b\u1ECB cho\xE1ng 2s (+0.2s/level), \u0111\xF2n cu\u1ED1i l\xE0m cho\xE1ng v\xE0 \u0111\u1EB7t l\u1EA1i th\u1EDDi gian cho\xE1ng v\u1EDBi m\u1ECDi k\u1EBB \u0111\u1ECBch. (CD 6s)"
+  _description: "V\u1EBD Tam Gi\xE1c (\u0394): G\xE2y t\u1ED1i \u0111a 10 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 150% T\u1EA5n c\xF4ng (+50%/level). K\u1EBB \u0111\u1ECBch ch\u01B0a b\u1ECB cho\xE1ng khi tr\xFAng \u0111\xF2n s\u1EBD b\u1ECB cho\xE1ng 2s (+0.2s/level), \u0111\xF2n cu\u1ED1i l\xE0m cho\xE1ng v\xE0 \u0111\u1EB7t l\u1EA1i th\u1EDDi gian cho\xE1ng v\u1EDBi m\u1ECDi k\u1EBB \u0111\u1ECBch. (CD 8s)"
   _icon: {fileID: 0}
   _targetSkill: {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
   _maxStacks: 5

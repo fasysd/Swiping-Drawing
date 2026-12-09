@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: max_hp
   _title: "Sinh L\u1EF1c d\u1ED3i d\xE0o"
-  _description: "+50 M\xE1u t\u1ED1i \u0111a (\u0111\u1ED3ng th\u1EDDi h\u1ED3i +50 HP)"
+  _description: "+80 M\u00e1u t\u1ed1i \u0111a (\u0111\u1ed3ng th\u1eddi h\u1ed3i +80 HP)"
   _icon: {fileID: 0}
   _statType: 0
-  _fixedBonus: 50
-  _bonusCurrentHpIfMaxHp: 50
+  _fixedBonus: 80
+  _bonusCurrentHpIfMaxHp: 80

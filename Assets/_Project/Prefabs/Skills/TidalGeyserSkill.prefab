@@ -55,8 +55,8 @@ MonoBehaviour:
   _baseDamageCoeff: 3
   _damageCoeffPerLevel: 0.5
   _knockbackForce: 7
-  _baseShieldMaxHpRatio: 0.15
-  _shieldMaxHpRatioPerLevel: 0.05
+  _baseShieldMaxHpRatio: 0.075
+  _shieldMaxHpRatioPerLevel: 0.03
 --- !u!135 &6313800458090609118
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: skill_power
   _title: "B\xFAt Ph\xE1p Th\u1EA7n S\u1EA7u"
-  _description: "+10% S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng"
+  _description: "+20% S\u00e1t th\u01b0\u01a1ng k\u1ef9 n\u0103ng"
   _icon: {fileID: 0}
   _statType: 9
-  _fixedBonus: 0.1
+  _fixedBonus: 0.2
   _bonusCurrentHpIfMaxHp: 0

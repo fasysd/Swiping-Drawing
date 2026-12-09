@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: max_ink
   _title: "B\xECnh M\u1EF1c R\u1ED9ng"
-  _description: "+20 M\u1EF1c t\u1ED1i \u0111a"
+  _description: "+35 M\u1ef1c t\u1ed1i \u0111a"
   _icon: {fileID: 0}
   _statType: 7
-  _fixedBonus: 20
+  _fixedBonus: 35
   _bonusCurrentHpIfMaxHp: 0

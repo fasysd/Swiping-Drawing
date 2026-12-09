@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: move_speed
   _title: "B\u01B0\u1EDBc Ch\xE2n Nh\u1EB9 Nh\xE0ng"
-  _description: "+15 px/s T\u1ED1c \u0111\u1ED9 di chuy\u1EC3n"
+  _description: "+30 px/s T\u1ed1c \u0111\u1ed9 di chuy\u1ec3n"
   _icon: {fileID: 0}
   _statType: 3
-  _fixedBonus: 15
+  _fixedBonus: 30
   _bonusCurrentHpIfMaxHp: 0
