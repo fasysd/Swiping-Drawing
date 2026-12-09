@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
-  m_Name: Buff_Skill_Skill_InkSingularity
+  m_Name: Buff_Skill_Skill_VoidSingularity
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
-  _cardId: skill_ink_singularity
-  _title: "Xo\xE1y M\u1EF1c H\u1ED7n Nguy\xEAn"
-  _description: "V\u1EBD K\xFD t\u1EF1 & (&): H\u1ED1 \u0111en h\xFAt li\xEAn t\u1EE5c + n\u1ED5 k\u1EBFt li\u1EC5u (CD 16s)"
+  _cardId: skill_void_singularity
+  _title: "H\u1ed1 \u0110en H\u01b0 Kh\u00f4ng"
+  _description: "V\u1ebd K\u00fd t\u1ef1 & (&): H\u1ed1 \u0111en h\u00fat li\u00ean t\u1ee5c + n\u1ed5 k\u1ebft li\u1ec5u (CD 16s)"
   _icon: {fileID: 0}
   _targetSkill: {fileID: 11400000, guid: f43e5b2006402f544aec2fedacd6e997, type: 2}
   _maxStacks: 5

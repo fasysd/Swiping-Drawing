@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
-  m_Name: Buff_Skill_Skill_ThunderstrikeZ
+  m_Name: Buff_Skill_Skill_SolarPillar
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
-  _cardId: skill_thunderstrike_z
-  _title: "L\xF4i \u1EA4n Z"
-  _description: "V\u1EBD Ch\u1EEF Z (Z): S\xE9t n\u1ED5 b\xF9ng n\u1ED5 k\xE8m L\xE0m cho\xE1ng (CD 8s)"
+  _cardId: skill_solar_pillar
+  _title: "Th\u00e1nh Quang Tr\u1ee5"
+  _description: "V\u1ebd Tam Gi\u00e1c (\u0394): Th\u00e1nh quang g\u00e2y s\u00e1t th\u01b0\u01a1ng \u0111a nh\u1ecbp (CD 6s)"
   _icon: {fileID: 0}
-  _targetSkill: {fileID: 11400000, guid: 6d0b1574545f2434abd3fe27705969a6, type: 2}
+  _targetSkill: {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
   _maxStacks: 5

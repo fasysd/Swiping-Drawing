@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
-  m_Name: Buff_Skill_Skill_InkWard
+  m_Name: Buff_Skill_Skill_CrimsonConvergence
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
-  _cardId: skill_ink_ward
-  _title: "V\xF2ng H\u1ED9 Th\xE2n"
-  _description: "V\u1EBD Tr\xF2n (O): Xung k\xEDch \u0111\u1EA9y l\xF9i + c\u1ED9ng Khi\xEAn v\xE0o b\u1EC3 chung (CD 4s)"
+  _cardId: skill_crimson_convergence
+  _title: "X\u00edch Quang H\u1ed9i T\u1ee5"
+  _description: "V\u1ebd Ch\u1eef Z (Z): X\u00edch quang b\u00f9ng n\u1ed5 k\u00e8m L\u00e0m cho\u00e1ng (CD 8s)"
   _icon: {fileID: 0}
-  _targetSkill: {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
+  _targetSkill: {fileID: 11400000, guid: 6d0b1574545f2434abd3fe27705969a6, type: 2}
   _maxStacks: 5

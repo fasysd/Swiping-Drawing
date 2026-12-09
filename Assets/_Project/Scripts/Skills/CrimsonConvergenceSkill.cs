@@ -1,6 +1,6 @@
 namespace Swiping.Skills
 {
-    public class InkSingularitySkill : DrawSkillInstanceBase
+    public class CrimsonConvergenceSkill : DrawSkillInstanceBase
     {
         // Nội dung trắng - hoàn thiện logic kỹ năng sau
     }

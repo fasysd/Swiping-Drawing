@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3609461789403368228}
   - component: {fileID: -7806205039844982950}
   m_Layer: 0
-  m_Name: InkSingularitySkill
+  m_Name: VoidSingularitySkill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 38f086005c3d4f64bbd019f2e4cbe2d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.InkSingularitySkill
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.VoidSingularitySkill
 --- !u!135 &-7806205039844982950
 SphereCollider:
   m_ObjectHideFlags: 0

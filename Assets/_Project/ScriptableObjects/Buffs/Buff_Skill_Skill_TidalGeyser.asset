@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 419ba2006ede1f048be81f90c21bbe61, type: 3}
-  m_Name: Buff_Skill_Skill_TriBladeSeal
+  m_Name: Buff_Skill_Skill_TidalGeyser
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.SkillBuffCardSO
-  _cardId: skill_tri_blade_seal
-  _title: "Tam Gi\xE1c Tr\u1EA3m"
-  _description: "V\u1EBD Tam Gi\xE1c (\u0394): \u1EA4n xoay g\xE2y s\xE1t th\u01B0\u01A1ng \u0111a nh\u1ECBp (CD 6s)"
+  _cardId: skill_tidal_geyser
+  _title: "Th\u1ee7y Tri\u1ec1u Phun Tr\u00e0o"
+  _description: "V\u1ebd Tr\u00f2n (O): Xung k\u00edch \u0111\u1ea9y l\u00f9i + c\u1ed9ng Khi\u00ean v\u00e0o b\u1ec3 chung (CD 4s)"
   _icon: {fileID: 0}
-  _targetSkill: {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
+  _targetSkill: {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
   _maxStacks: 5

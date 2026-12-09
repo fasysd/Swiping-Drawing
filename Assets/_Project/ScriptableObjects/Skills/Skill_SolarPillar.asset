@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 401200cdad4839a4ea98a67696305428, type: 3}
-  m_Name: Skill_ThunderstrikeZ
+  m_Name: Skill_SolarPillar
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
-  _skillId: thunderstrike_z
-  _displayName: "L\xF4i \u1EA4n Z"
-  _shapeLabel: Z
-  _accentColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  _gestureTemplate: {fileID: 11400000, guid: 8c5e455773660cd438e48a9719ccdb8b, type: 2}
-  _skillPrefab: {fileID: -8453002364373662381, guid: 16d6d9ab53861aa458d2b6175d6b6e3b, type: 3}
-  _baseCooldown: 8
+  _skillId: solar_pillar
+  _displayName: "Th\u00e1nh Quang Tr\u1ee5"
+  _shapeLabel: "\u0394"
+  _accentColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
+  _gestureTemplate: {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
+  _skillPrefab: {fileID: 8575815950372558793, guid: 53a8b053107badd4da4cee8a1e3f4fc4, type: 3}
+  _baseCooldown: 6
   _minWorldSize: 1.5
   _maxWorldSize: 9

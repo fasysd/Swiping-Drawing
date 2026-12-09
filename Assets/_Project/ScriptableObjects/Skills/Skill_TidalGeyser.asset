@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 401200cdad4839a4ea98a67696305428, type: 3}
-  m_Name: Skill_InkWard
+  m_Name: Skill_TidalGeyser
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Skills.DrawSkillDataSO
-  _skillId: ink_ward
-  _displayName: "V\xF2ng H\u1ED9 Th\xE2n"
+  _skillId: tidal_geyser
+  _displayName: "Th\u1ee7y Tri\u1ec1u Phun Tr\u00e0o"
   _shapeLabel: O
   _accentColor: {r: 0.25, g: 0.78, b: 1, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: 36548b8490f203f408fec13ab3b950a5, type: 2}

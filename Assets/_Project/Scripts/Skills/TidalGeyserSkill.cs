@@ -1,6 +1,6 @@
 namespace Swiping.Skills
 {
-    public class InkWardSkill : DrawSkillInstanceBase
+    public class TidalGeyserSkill : DrawSkillInstanceBase
     {
         // Nội dung trắng - hoàn thiện logic kỹ năng sau
     }
