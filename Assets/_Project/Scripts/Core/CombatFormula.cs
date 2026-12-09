@@ -85,12 +85,13 @@ namespace Swiping.Core
 
         public static EnemyComputedStats CalculateEnemyStats(float baseHp, float baseAtk, float baseArmor, float baseSpeed, int enemyLevel)
         {
-            // Bước 1: Tính chỉ số quái vật theo cấp độ (sát thương cao, máu/giáp vừa phải, tốc độ có trần thấp hơn Player)
+            // Bước 1: Tính chỉ số quái vật theo hàm đa thức bậc 2 (độ dốc tăng mạnh ở level cao)
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
+            float lvSq = lvMinusOne * lvMinusOne;
             return new EnemyComputedStats
             {
-                MaxHP = baseHp * (1f + 0.155f * lvMinusOne),
-                ATK = baseAtk * (1f + 0.095f * lvMinusOne),
+                MaxHP = baseHp * (1f + 0.12f * lvMinusOne + 0.025f * lvSq),
+                ATK = baseAtk * (1f + 0.075f * lvMinusOne + 0.022f * lvSq),
                 Armor = baseArmor + Mathf.FloorToInt(0.65f * lvMinusOne),
                 MoveSpeed = Mathf.Min(345f, 1.8f * lvMinusOne)
             };
