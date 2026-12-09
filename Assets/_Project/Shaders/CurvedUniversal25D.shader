@@ -8,7 +8,9 @@ Shader "Swiping/CurvedUniversal25D"
 
         // Chế độ hiển thị được quản lý tự động bởi CurvedUniversal25DShaderGUI
         _SurfaceMode("Surface Mode", Float) = 1
-        _LightingMode("Lighting Mode", Float) = 0
+        _ReceiveLighting("Receive Lighting", Float) = 1.0
+        _ReceiveShadows("Receive Shadows", Float) = 1.0
+        _CastShadows("Cast Shadows", Float) = 1.0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull Mode", Float) = 0
         _MinLightWrap("Sprite Light Wrap", Range(0.0, 1.0)) = 0.35
 
@@ -50,6 +52,7 @@ Shader "Swiping/CurvedUniversal25D"
             #pragma shader_feature_local _ALPHATEST_ON
             #pragma shader_feature_local _UNLIT_ON
             #pragma shader_feature_local _GRID_ON
+            #pragma shader_feature_local_fragment _RECEIVE_SHADOWS_OFF
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _SHADOWS_SOFT
             #pragma multi_compile_fog
@@ -84,6 +87,7 @@ Shader "Swiping/CurvedUniversal25D"
                 float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                float _SurfaceMode;
                 half _MinLightWrap;
                 half4 _GridColor;
                 float _GridScale;
@@ -128,16 +132,28 @@ Shader "Swiping/CurvedUniversal25D"
                 #endif
 
                 #ifdef _UNLIT_ON
-                    half3 finalRGB = MixFog(albedo, IN.fogFactor);
+                    #ifdef _RECEIVE_SHADOWS_OFF
+                        half3 finalRGB = MixFog(albedo, IN.fogFactor);
+                    #else
+                        float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
+                        Light mainLight = GetMainLight(shadowCoord);
+                        half shadowFactor = lerp(0.55h, 1.0h, mainLight.shadowAttenuation);
+                        half3 finalRGB = MixFog(albedo * shadowFactor, IN.fogFactor);
+                    #endif
                     return half4(finalRGB, tex.a);
                 #else
                     float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
                     Light mainLight = GetMainLight(shadowCoord);
                     half3 normalWS = normalize(IN.normalWS) * (facing > 0 ? 1.0h : -1.0h);
 
+                    half shadowAtten = 1.0h;
+                    #ifndef _RECEIVE_SHADOWS_OFF
+                        shadowAtten = mainLight.shadowAttenuation;
+                    #endif
+
                     half wrap = saturate(_MinLightWrap);
                     half ndotl = saturate(abs(dot(normalWS, mainLight.direction)) * (1.0h - wrap) + wrap);
-                    half3 directLight = mainLight.color * (ndotl * mainLight.distanceAttenuation * mainLight.shadowAttenuation);
+                    half3 directLight = mainLight.color * (ndotl * mainLight.distanceAttenuation * shadowAtten);
                     half3 ambientLight = SampleSH(normalWS);
 
                     half3 finalRGB = albedo * (directLight + ambientLight);
@@ -189,6 +205,7 @@ Shader "Swiping/CurvedUniversal25D"
                 float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                float _SurfaceMode;
                 half _MinLightWrap;
                 half4 _GridColor;
                 float _GridScale;
@@ -226,6 +243,12 @@ Shader "Swiping/CurvedUniversal25D"
                 #ifdef _ALPHATEST_ON
                     half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
                     clip(tex.a - _Cutoff);
+                #else
+                    if (_SurfaceMode > 1.5)
+                    {
+                        half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                        clip(tex.a - 0.01h);
+                    }
                 #endif
                 return 0;
             }
@@ -270,6 +293,7 @@ Shader "Swiping/CurvedUniversal25D"
                 float4 _MainTex_ST;
                 half4 _Color;
                 half _Cutoff;
+                float _SurfaceMode;
                 half _MinLightWrap;
                 half4 _GridColor;
                 float _GridScale;

@@ -205,7 +205,9 @@ flowchart TD
 | :--- | :---: | :--- |
 | `_MainTex` / `_Color` | `2D` / `Color` | Texture chính (hỗ trợ `[PerRendererData]` & `Tiling/Offset`) và màu tint tổng. |
 | `_SurfaceMode` | `Float (0/1/2)` | `0`: Opaque, `1`: Alpha Cutout, `2`: Transparent (điều khiển qua ShaderGUI). |
-| `_LightingMode` | `Float (0/1)` | `0`: Lit (nhận sáng + bóng), `1`: Unlit (giữ màu sáng rõ). |
+| `_ReceiveLighting` | `Toggle (0/1)` | Bật/tắt nhận ánh sáng từ `Directional Light` & `SampleSH` (điều khiển `_UNLIT_ON`). |
+| `_ReceiveShadows` | `Toggle (0/1)` | Bật/tắt nhận bóng đổ từ đối tượng khác (điều khiển `_RECEIVE_SHADOWS_OFF`, hoạt động cả khi tắt `Receive Lighting`). |
+| `_CastShadows` | `Toggle (0/1)` | Bật/tắt pass `ShadowCaster` tạo bóng đổ cho đối tượng (hỗ trợ cắt alpha vùng rỗng ở cả `Cutout` và `Transparent`). |
 | `_Cull` | `CullMode` | `Off` (2 mặt — mặc định cho Sprite 2.5D), `Back`, `Front`. |
 | `_Cutoff` | `Range(0..1)` | Ngưỡng cắt alpha khi ở chế độ `Alpha Cutout` (mặc định `0.5`). |
 | `_MinLightWrap` | `Range(0..1)` | Độ sáng nền tối thiểu của mặt sprite trước khi nhân bóng (mặc định `0.35`). |
@@ -220,9 +222,11 @@ flowchart TD
 
 | Surface Type | `_SrcBlend` / `_DstBlend` | `_ZWrite` | `_ALPHATEST_ON` | `RenderType` / `RenderQueue` | `ShadowCaster` & `DepthOnly` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **0 — Opaque** | `One` / `Zero` | `1` (On) | Tắt | `Opaque` / `2000` | Bật |
-| **1 — Alpha Cutout** | `One` / `Zero` | `1` (On) | Bật | `TransparentCutout` / `2450` | Bật |
-| **2 — Transparent** | `SrcAlpha` / `OneMinusSrcAlpha` | `0` (Off) | Tắt | `Transparent` / `3000` | Tắt |
+| **0 — Opaque** | `One` / `Zero` | `1` (On) | Tắt | `Opaque` / `2000` | `DepthOnly`: Bật (`ShadowCaster` theo `_CastShadows`) |
+| **1 — Alpha Cutout** | `One` / `Zero` | `1` (On) | Bật | `TransparentCutout` / `2450` | `DepthOnly`: Bật (`ShadowCaster` theo `_CastShadows`) |
+| **2 — Transparent** | `SrcAlpha` / `OneMinusSrcAlpha` | Tùy chọn (`0` mặc định, có thể bật `1`) | Tùy chọn (`Alpha Clip Vùng Rỗng`, mặc định `Cutoff = 0.01`) | `Transparent` / `3000` | `DepthOnly`: theo `ZWrite` (`ShadowCaster` theo `_CastShadows`, tự cắt `alpha <= 0.01`) |
+
+> **Lưu ý khi bật `ZWrite On` ở chế độ `Transparent`:** Dùng cho vật thể 3D bán trong suốt (như mặt nước nhìn xuyên đáy hồ, khối pha lê) để không bị vẽ mặt sau đè lên mặt trước. Nên bật kèm **`Alpha Clip Vùng Rỗng`** (`Cutoff = 0.01`) nếu texture có nền trong suốt `alpha = 0` để tránh pixel rỗng ghi vào Z-Buffer.
 
 **2 Material mẫu tạo sẵn trong `Assets/_Project/Materials/`:**
 - [M_Sprite25D_Lit.mat](file:///f:/Leaning/Project/Swiping/Assets/_Project/Materials/M_Sprite25D_Lit.mat): `Alpha Cutout` + `Lit` + `Cull Off` (`Cutoff = 0.5`, `Queue = 2450`, `ShadowCaster = On`) — dùng cho `SpriteRenderer` (Player, Quái, Cây, Hoa, Đạn) và `TilemapRenderer` (Ground, Water).

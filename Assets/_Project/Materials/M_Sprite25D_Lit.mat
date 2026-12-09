@@ -31,14 +31,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _CastShadows: 1
     - _Cull: 0
-    - _Cutoff: 0.5
+    - _Cutoff: 0.01
     - _DstBlend: 0
     - _GridEnabled: 0
     - _GridLineWidth: 0.04
     - _GridScale: 0.5
     - _LightingMode: 0
     - _MinLightWrap: 0.35
+    - _ReceiveLighting: 1
+    - _ReceiveShadows: 1
     - _SrcBlend: 1
     - _SurfaceMode: 1
     - _ZWrite: 1
