@@ -19,7 +19,7 @@ namespace Swiping.Skills
             Context = context;
             IsInitialized = true;
             transform.position = new Vector3(context.CenterXZ.x, 0f, context.CenterXZ.z);
-            transform.localScale = new Vector3(context.ClampedWorldSize, 1f, context.ClampedWorldSize);
+            transform.localScale = new Vector3(context.ClampedWorldSize, context.ClampedWorldSize, context.ClampedWorldSize);
         }
 
         protected void TrackTriggerEnter(Collider other)

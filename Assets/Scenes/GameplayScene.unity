@@ -361865,7 +361865,12 @@ MonoBehaviour:
   _playerStats: {fileID: 1308801919}
   _playerHealth: {fileID: 1308801918}
   _playerExperience: {fileID: 1308801917}
-  _initialUnlockedSkills: []
+  _initialUnlockedSkills:
+  - {fileID: 11400000, guid: e65e582f255ebff4ba425c6ab83c1a2a, type: 2}
+  - {fileID: 11400000, guid: f43e5b2006402f544aec2fedacd6e997, type: 2}
+  - {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
+  - {fileID: 11400000, guid: 6d0b1574545f2434abd3fe27705969a6, type: 2}
+  - {fileID: 11400000, guid: 1bcf78dc6a67466418a434a4c86963fd, type: 2}
 --- !u!114 &1577198817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361892,10 +361897,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
   - {fileID: 11400000, guid: 8c5e455773660cd438e48a9719ccdb8b, type: 2}
   _minAnchorDistance: 0.125
-  _inkCostPerUnit: 3
+  _inkCostPerUnit: 4.5
   _failedDrawInkRefundRatio: 0.5
   _minAnchorCount: 6
-  _minRecognitionScore: 0.5
+  _minRecognitionScore: 0.6
   _trailHeightOffset: 0.08
 --- !u!4 &1577198818
 Transform:
@@ -361942,7 +361947,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1577198813}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e77e8952a5df23b46b8c0a9536ed6391, type: 3}
   m_Name: 
@@ -361968,7 +361973,12 @@ MonoBehaviour:
   _maxSpawnAttempts: 12
   _navMeshSampleRadius: 0.5
   _despawnRadiusBuffer: 0
-  _startingEnemyLevel: 1
+  _initialBaseLevel: 5
+  _levelIncreasePerInterval: 10
+  _levelScaleIntervalSeconds: 60
+  _playerLevelLeadThreshold: 5
+  _levelMinOffsetExclusive: -5
+  _levelMaxOffsetInclusive: 5
   _eliteChance: 0.1
 --- !u!1001 &1584613466
 PrefabInstance:

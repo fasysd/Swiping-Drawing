@@ -17,7 +17,7 @@ MonoBehaviour:
   _shapeLabel: O
   _accentColor: {r: 0.25, g: 0.78, b: 1, a: 1}
   _gestureTemplate: {fileID: 11400000, guid: 36548b8490f203f408fec13ab3b950a5, type: 2}
-  _skillPrefab: {fileID: 4686229988541695457, guid: 28794df225b017a4795d451706f7a2a6, type: 3}
+  _skillPrefab: {fileID: 4071570290322694912, guid: 01f529aa4773ac347b262977f803f02c, type: 3}
   _baseCooldown: 4
   _minWorldSize: 2
-  _maxWorldSize: 15
+  _maxWorldSize: 9
