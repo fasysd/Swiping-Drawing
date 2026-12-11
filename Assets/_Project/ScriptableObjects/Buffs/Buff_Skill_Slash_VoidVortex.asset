@@ -18,3 +18,9 @@ MonoBehaviour:
   _icon: {fileID: 4298625895302027665, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
   _targetSkill: {fileID: 11400000, guid: 02240a4376047e241a80391e27d3478c, type: 2}
   _maxStacks: 5
+  _levelDescriptions:
+  - "[C\u1EA5p 1] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m v\xE0 ph\xE1t n\u1ED5 sau 0.5s, g\xE2y s\xE1t th\u01B0\u01A1ng h\u1EC7 s\u1ED1 150x T\u1EA5n c\xF4ng. (H\u1ED3i chi\xEAu: 2.5s)"
+  - "[C\u1EA5p 2] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m v\xE0 ph\xE1t n\u1ED5 sau 0.5s, g\xE2y s\xE1t th\u01B0\u01A1ng h\u1EC7 s\u1ED1 150.25x T\u1EA5n c\xF4ng. (H\u1ED3i chi\xEAu: 2.5s)"
+  - "[C\u1EA5p 3] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m v\xE0 ph\xE1t n\u1ED5 sau 0.5s, g\xE2y s\xE1t th\u01B0\u01A1ng h\u1EC7 s\u1ED1 150.5x T\u1EA5n c\xF4ng. (H\u1ED3i chi\xEAu: 2.5s)"
+  - "[C\u1EA5p 4] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m v\xE0 ph\xE1t n\u1ED5 sau 0.5s, g\xE2y s\xE1t th\u01B0\u01A1ng h\u1EC7 s\u1ED1 150.75x T\u1EA5n c\xF4ng. (H\u1ED3i chi\xEAu: 2.5s)"
+  - "[C\u1EA5p 5] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m v\xE0 ph\xE1t n\u1ED5 sau 0.5s, g\xE2y s\xE1t th\u01B0\u01A1ng h\u1EC7 s\u1ED1 151x T\u1EA5n c\xF4ng. (H\u1ED3i chi\xEAu: 2.5s)"

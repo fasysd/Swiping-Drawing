@@ -80,13 +80,14 @@ namespace Swiping.UI
                 _artworkImage.preserveAspect = false;
             }
 
-            // Bước 4: Gán tên thẻ và nội dung mô tả (kèm thông tin cấp độ động nếu có)
+            // Bước 4: Gán tên thẻ và nội dung mô tả theo cấp độ sau khi chọn (kèm thông tin cấp độ động nếu có)
             _titleText.text = card.Title;
 
+            string cardDescription = card.GetDescription(context);
             string runtimeDetail = card.GetRuntimeDetailText(context);
             _descriptionText.text = string.IsNullOrEmpty(runtimeDetail)
-                ? card.Description
-                : $"{card.Description}\n\n<color=#FFE07D>{runtimeDetail}</color>";
+                ? cardDescription
+                : $"{cardDescription}\n\n<color=#FFE07D>{runtimeDetail}</color>";
 
             // Bước 5: Cập nhật kích thước nội dung và cuộn khung mô tả về đầu
             if (_descriptionScrollRect.content != null)

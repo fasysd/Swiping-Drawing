@@ -20,6 +20,12 @@ namespace Swiping.Buffs
         public abstract bool IsEligible(BuffContext context);
         public abstract void Apply(BuffContext context);
 
+        public virtual string GetDescription(BuffContext context)
+        {
+            // Bước 1: Trả về mô tả mặc định; lớp con có thể ghi đè để trả về mô tả theo cấp độ mục tiêu
+            return _description;
+        }
+
         public virtual string GetRuntimeDetailText(BuffContext context)
         {
             // Bước 1: Cho phép lớp con bổ sung thông tin động như cấp thẻ hiện tại
