@@ -14,6 +14,7 @@ namespace Swiping.Buffs
         public StatType StatType => _statType;
         public float FixedBonus => _fixedBonus;
         public override BuffCardCategory Category => BuffCardCategory.Stat;
+        public override BuffCardVisualType VisualType => BuffCardVisualType.Stat;
 
         public override bool IsEligible(BuffContext context)
         {

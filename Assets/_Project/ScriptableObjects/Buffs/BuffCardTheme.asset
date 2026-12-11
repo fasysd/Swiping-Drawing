@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34f0a785a687eb2469ebb2d02af2b7b3, type: 3}
+  m_Name: BuffCardTheme
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.BuffCardThemeSO
+  _cardBackSprite: {fileID: -4457850898058260020, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}
+  _statFrontSprite: {fileID: 3609959554996883812, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}
+  _slashSkillFrontSprite: {fileID: 693384124834221472, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}
+  _drawSkillFrontSprite: {fileID: 7254593484104784328, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}
+  _utilityFrontSprite: {fileID: 3515724163430638945, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}

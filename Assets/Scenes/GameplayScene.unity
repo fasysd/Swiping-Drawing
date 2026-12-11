@@ -1222,6 +1222,41 @@ MonoBehaviour:
   _targetAxisWeights: {x: 1, y: 0, z: 0}
   _timeScrollSpeed: 0.06
   _textureStPropertyName: _MainTex_ST
+--- !u!1 &44202552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 44202553}
+  m_Layer: 0
+  m_Name: Slot_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &44202553
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44202552}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442314054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 264, y: 392}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &47451764
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5729,7 +5764,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 107.6, y: -101.2}
+  m_AnchoredPosition: {x: 107.6001, y: -101.19995}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &264289660
@@ -9685,13 +9720,16 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 44202553}
+  - {fileID: 2008372618}
+  - {fileID: 618776259}
   m_Father: {fileID: 792890144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 10}
-  m_SizeDelta: {x: 860, y: 340}
+  m_SizeDelta: {x: 880, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &442314055
 MonoBehaviour:
@@ -14317,6 +14355,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6079434944635669392, guid: 88cf747549b3db146a13b194457a0d70, type: 3}
   m_PrefabInstance: {fileID: 617950475}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &618776258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 618776259}
+  m_Layer: 0
+  m_Name: Slot_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &618776259
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618776258}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442314054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 264, y: 392}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &619462675
 GameObject:
   m_ObjectHideFlags: 0
@@ -364967,13 +365040,20 @@ MonoBehaviour:
   _matchStateController: {fileID: 1577198814}
   _buffDeckController: {fileID: 1577198815}
   _panelRoot: {fileID: 792890143}
-  _cardsContainer: {fileID: 442314054}
+  _cardSlots:
+  - {fileID: 44202553}
+  - {fileID: 2008372618}
+  - {fileID: 618776259}
   _cardPrefab: {fileID: 5206502104676507316, guid: 780b4ff80b1866f418005e94fdc6bfba, type: 3}
   _pendingCountText: {fileID: 1047803096}
   _rerollButton: {fileID: 575864610}
   _rerollButtonText: {fileID: 1796268103}
   _closeButton: {fileID: 1177667015}
   _closeHintText: {fileID: 2038825394}
+  _appearStaggerDelay: 0.12
+  _slideOutDuration: 0.45
+  _slideUpDistance: 900
+  _slideDownDistance: -900
 --- !u!114 &1713637542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374336,6 +374416,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3605483752751498128, guid: faa9a6dda63532c4c866f3b466876ec6, type: 3}
   m_PrefabInstance: {fileID: 2006861403}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2008372617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2008372618}
+  m_Layer: 0
+  m_Name: Slot_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2008372618
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008372617}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442314054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 264, y: 392}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &2009383282
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ namespace Swiping.Buffs
         public SlashSkillDataSO TargetSkill => _targetSkill;
         public int MaxStacks => _maxStacks;
         public override BuffCardCategory Category => BuffCardCategory.Skill;
+        public override BuffCardVisualType VisualType => BuffCardVisualType.SlashSkill;
 
         public override bool IsEligible(BuffContext context)
         {

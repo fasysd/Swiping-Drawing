@@ -16,6 +16,7 @@ namespace Swiping.Buffs
         public Sprite Icon => _icon;
 
         public abstract BuffCardCategory Category { get; }
+        public abstract BuffCardVisualType VisualType { get; }
         public abstract bool IsEligible(BuffContext context);
         public abstract void Apply(BuffContext context);
 

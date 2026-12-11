@@ -148,7 +148,7 @@ namespace Swiping.Buffs
             return true;
         }
 
-        public void SelectCard(int slotIndex)
+        public void SelectCard(int slotIndex, bool autoCloseIfEmpty = true)
         {
             // Bước 1: Kiểm tra trạng thái hợp lệ và chỉ số thẻ được chọn
             if (_matchStateController.CurrentState != MatchState.BuffSelection)
@@ -174,15 +174,19 @@ namespace Swiping.Buffs
             _currentOfferedCards.Clear();
             NotifyPendingState();
 
-            // Bước 3: Nếu còn lượt chọn thì roll tiếp 3 thẻ mới; nếu hết lượt thì đóng về Playing
+            // Bước 3: Nếu còn lượt chọn thì roll tiếp 3 thẻ mới; nếu hết lượt thì đóng ngay hoặc nhường UI đóng sau animation
             if (PendingPicks > 0)
             {
                 RollThreeDistinctCards();
                 NotifyOfferUpdated();
             }
-            else
+            else if (autoCloseIfEmpty)
             {
                 _matchStateController.TrySetState(MatchState.Playing);
+            }
+            else
+            {
+                NotifyOfferUpdated();
             }
         }
 

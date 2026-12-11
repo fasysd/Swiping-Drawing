@@ -10,6 +10,7 @@ namespace Swiping.Buffs
 
         public int BonusRerolls => _bonusRerolls;
         public override BuffCardCategory Category => BuffCardCategory.Utility;
+        public override BuffCardVisualType VisualType => BuffCardVisualType.Utility;
 
         public override bool IsEligible(BuffContext context)
         {
