@@ -90,7 +90,7 @@ namespace Swiping.Core
             float lvSq = lvMinusOne * lvMinusOne;
             return new EnemyComputedStats
             {
-                MaxHP = baseHp * (1f + 0.12f * lvMinusOne + 0.025f * lvSq),
+                MaxHP = baseHp * (1f + 0.1f * lvMinusOne + 0.025f * lvSq),
                 ATK = baseAtk * (1f + 0.075f * lvMinusOne + 0.022f * lvSq),
                 Armor = baseArmor + Mathf.FloorToInt(0.65f * lvMinusOne),
                 MoveSpeed = Mathf.Min(345f, 1.8f * lvMinusOne)
@@ -101,7 +101,7 @@ namespace Swiping.Core
         {
             // Bước 1: Tính thưởng EXP cơ bản và nhân 5 nếu là quái Tinh nhuệ
             int lvMinusOne = Mathf.Max(0, enemyLevel - 1);
-            float normalExp = 15f + 2.5f * lvMinusOne;
+            float normalExp = 15f + 2.2f * lvMinusOne;
             return normalExp * (isElite ? 5f : 1f);
         }
     }

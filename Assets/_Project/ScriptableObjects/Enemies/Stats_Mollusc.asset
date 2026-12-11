@@ -16,4 +16,4 @@ MonoBehaviour:
   _baseHP: 100
   _baseATK: 5
   _baseArmor: 9
-  _moveSpeed: 300
+  _moveSpeed: 350
