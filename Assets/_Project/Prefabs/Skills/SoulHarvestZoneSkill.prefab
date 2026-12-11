@@ -55,8 +55,8 @@ MonoBehaviour:
   _despawnDelayAfterTrigger: 0.25
   _baseHealPercent: 0.1
   _healPercentPerLevel: 0.05
-  _baseShieldPercent: 0.1
-  _shieldPercentPerLevel: 0.5
+  _baseShieldPercent: 0.3
+  _shieldPercentPerLevel: 0.05
 --- !u!1 &5318180744361390025
 GameObject:
   m_ObjectHideFlags: 0

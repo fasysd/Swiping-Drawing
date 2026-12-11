@@ -149,11 +149,11 @@ MonoBehaviour:
   _tickInterval: 0.2
   _baseDuration: 2.1
   _baseMaxTicks: 7
-  _baseDamageCoeff: 1
-  _damageCoeffPerLevel: 0.2
+  _baseDamageCoeff: 2
+  _damageCoeffPerLevel: 0.5
   _level5Duration: 4.2
   _level5MaxTicks: 17
-  _level5DamageCoeff: 0.5
+  _level5DamageCoeff: 3
 --- !u!1 &5841514027641859794
 GameObject:
   m_ObjectHideFlags: 0

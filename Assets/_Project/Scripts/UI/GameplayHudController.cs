@@ -256,7 +256,7 @@ namespace Swiping.UI
 
             int mins = Mathf.FloorToInt(elapsedSeconds / 60f);
             int secs = Mathf.FloorToInt(elapsedSeconds % 60f);
-            _matchInfoText.text = $"Thời gian: {mins:00}:{secs:00}   |   Tiêu diệt: {kills}";
+            _matchInfoText.text = $"Thời gian: {mins:00}:{secs:00}   |   Cấp độ: {_playerExperience.Level}   |   Tiêu diệt: {kills}";
         }
 
         private void HandleSkillsUpdated(IReadOnlyList<UnlockedSkillSnapshot> snapshots)

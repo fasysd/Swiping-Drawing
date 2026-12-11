@@ -15,5 +15,5 @@ MonoBehaviour:
   _cardId: utility_reroll_3
   _title: "Kho D\u1EF1 Tr\u1EEF M\u1EF1c (+3 L\xE0m m\u1EDBi)"
   _description: "Nh\u1EADn th\xEAm +3 l\u01B0\u1EE3t L\xE0m m\u1EDBi th\u1EBB trong tr\u1EADn \u0111\u1EA5u hi\u1EC7n t\u1EA1i."
-  _icon: {fileID: 0}
+  _icon: {fileID: -8940025687234507915, guid: a8d927bf6de207e4592186e78847f0a2, type: 3}
   _bonusRerolls: 3
