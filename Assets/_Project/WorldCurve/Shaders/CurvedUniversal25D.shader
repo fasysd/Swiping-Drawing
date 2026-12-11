@@ -20,6 +20,11 @@ Shader "Swiping/CurvedUniversal25D"
         _GridScale("Grid Scale", Float) = 0.5
         _GridLineWidth("Grid Line Width", Range(0.01, 0.25)) = 0.04
 
+        // Phát sáng HDR / Bloom (dùng cho Effect ở cả ngày lẫn đêm)
+        [Toggle(_EMISSION_ON)] _EmissionEnabled("Enable HDR Bloom Emission", Float) = 0
+        [HDR] _EmissionColor("Emission Color", Color) = (1, 1, 1, 1)
+        _EmissionStrength("Emission Strength", Range(0.0, 5.0)) = 1.6
+
         // Trạng thái Render nội bộ (do ShaderGUI đồng bộ theo _SurfaceMode)
         [HideInInspector] _SrcBlend("Src Blend", Float) = 1
         [HideInInspector] _DstBlend("Dst Blend", Float) = 0
@@ -52,8 +57,11 @@ Shader "Swiping/CurvedUniversal25D"
             #pragma shader_feature_local _ALPHATEST_ON
             #pragma shader_feature_local _UNLIT_ON
             #pragma shader_feature_local _GRID_ON
+            #pragma shader_feature_local_fragment _EMISSION_ON
             #pragma shader_feature_local_fragment _RECEIVE_SHADOWS_OFF
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile _ _SHADOWS_SOFT
             #pragma multi_compile_fog
 
@@ -92,6 +100,9 @@ Shader "Swiping/CurvedUniversal25D"
                 half4 _GridColor;
                 float _GridScale;
                 float _GridLineWidth;
+                float _EmissionEnabled;
+                half4 _EmissionColor;
+                half _EmissionStrength;
             CBUFFER_END
 
             Varyings Vert(Attributes IN)
@@ -131,14 +142,19 @@ Shader "Swiping/CurvedUniversal25D"
                     albedo = lerp(albedo, _GridColor.rgb, gridMask * 0.55);
                 #endif
 
+                half3 emissionRGB = half3(0.0h, 0.0h, 0.0h);
+                #ifdef _EMISSION_ON
+                    emissionRGB = albedo * _EmissionColor.rgb * _EmissionStrength;
+                #endif
+
                 #ifdef _UNLIT_ON
                     #ifdef _RECEIVE_SHADOWS_OFF
-                        half3 finalRGB = MixFog(albedo, IN.fogFactor);
+                        half3 finalRGB = MixFog(albedo + emissionRGB, IN.fogFactor);
                     #else
                         float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
                         Light mainLight = GetMainLight(shadowCoord);
                         half shadowFactor = lerp(0.55h, 1.0h, mainLight.shadowAttenuation);
-                        half3 finalRGB = MixFog(albedo * shadowFactor, IN.fogFactor);
+                        half3 finalRGB = MixFog(albedo * shadowFactor + emissionRGB, IN.fogFactor);
                     #endif
                     return half4(finalRGB, tex.a);
                 #else
@@ -154,9 +170,21 @@ Shader "Swiping/CurvedUniversal25D"
                     half wrap = saturate(_MinLightWrap);
                     half ndotl = saturate(abs(dot(normalWS, mainLight.direction)) * (1.0h - wrap) + wrap);
                     half3 directLight = mainLight.color * (ndotl * mainLight.distanceAttenuation * shadowAtten);
+
+                    // Cộng dồn ánh sáng từ các Point Light / Spot Light (ví dụ đèn phát sáng từ Effect vào ban đêm)
+                    #if defined(_ADDITIONAL_LIGHTS)
+                        uint additionalLightsCount = GetAdditionalLightsCount();
+                        for (uint lightIndex = 0u; lightIndex < additionalLightsCount; ++lightIndex)
+                        {
+                            Light additionalLight = GetAdditionalLight(lightIndex, IN.positionWS);
+                            half addNdotl = saturate(abs(dot(normalWS, additionalLight.direction)) * (1.0h - wrap) + wrap);
+                            directLight += additionalLight.color * (addNdotl * additionalLight.distanceAttenuation * additionalLight.shadowAttenuation);
+                        }
+                    #endif
+
                     half3 ambientLight = SampleSH(normalWS);
 
-                    half3 finalRGB = albedo * (directLight + ambientLight);
+                    half3 finalRGB = albedo * (directLight + ambientLight) + emissionRGB;
                     finalRGB = MixFog(finalRGB, IN.fogFactor);
                     return half4(finalRGB, tex.a);
                 #endif
@@ -210,6 +238,9 @@ Shader "Swiping/CurvedUniversal25D"
                 half4 _GridColor;
                 float _GridScale;
                 float _GridLineWidth;
+                float _EmissionEnabled;
+                half4 _EmissionColor;
+                half _EmissionStrength;
             CBUFFER_END
 
             float3 _LightDirection;
@@ -298,6 +329,9 @@ Shader "Swiping/CurvedUniversal25D"
                 half4 _GridColor;
                 float _GridScale;
                 float _GridLineWidth;
+                float _EmissionEnabled;
+                half4 _EmissionColor;
+                half _EmissionStrength;
             CBUFFER_END
 
             Varyings VertDepth(Attributes IN)

@@ -30,6 +30,9 @@ namespace Swiping.WorldCurve.Editor
             MaterialProperty gridColorProp = FindProperty("_GridColor", properties, false);
             MaterialProperty gridScaleProp = FindProperty("_GridScale", properties, false);
             MaterialProperty gridWidthProp = FindProperty("_GridLineWidth", properties, false);
+            MaterialProperty emissionEnabledProp = FindProperty("_EmissionEnabled", properties, false);
+            MaterialProperty emissionColorProp = FindProperty("_EmissionColor", properties, false);
+            MaterialProperty emissionStrengthProp = FindProperty("_EmissionStrength", properties, false);
 
             int previousSurface = surfaceModeProp != null ? Mathf.Clamp(Mathf.RoundToInt(surfaceModeProp.floatValue), 0, 2) : 1;
             bool surfaceChanged = false;
@@ -110,6 +113,18 @@ namespace Swiping.WorldCurve.Editor
             if (receiveLightingProp != null && receiveLightingProp.floatValue > 0.5f && minLightWrapProp != null)
             {
                 materialEditor.ShaderProperty(minLightWrapProp, "Sprite Light Wrap");
+            }
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Phát Sáng HDR / Bloom (Emission)", EditorStyles.boldLabel);
+            if (emissionEnabledProp != null)
+            {
+                DrawFloatToggle(emissionEnabledProp, "Enable HDR Bloom Emission");
+                if (emissionEnabledProp.floatValue > 0.5f)
+                {
+                    if (emissionColorProp != null) materialEditor.ShaderProperty(emissionColorProp, "Emission Color");
+                    if (emissionStrengthProp != null) materialEditor.ShaderProperty(emissionStrengthProp, "Emission Strength");
+                }
             }
 
             EditorGUILayout.Space(6);
@@ -248,6 +263,16 @@ namespace Swiping.WorldCurve.Editor
             else
             {
                 mat.DisableKeyword("_GRID_ON");
+            }
+
+            // Bước 4: Đồng bộ từ khóa phát sáng HDR / Bloom
+            if (mat.HasProperty("_EmissionEnabled") && mat.GetFloat("_EmissionEnabled") > 0.5f)
+            {
+                mat.EnableKeyword("_EMISSION_ON");
+            }
+            else
+            {
+                mat.DisableKeyword("_EMISSION_ON");
             }
 
             EditorUtility.SetDirty(mat);
