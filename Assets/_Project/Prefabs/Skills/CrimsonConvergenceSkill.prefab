@@ -52,7 +52,7 @@ MonoBehaviour:
   _initialDelay: 0.6
   _tickInterval: 0.1
   _maxHits: 10
-  _baseDamageCoeff: 0.7
+  _baseDamageCoeff: 1.5
   _damageCoeffPerLevel: 0.5
   _killHealWindowSeconds: 2
   _killHealMaxHpRatio: 0.05

@@ -211,13 +211,13 @@ MonoBehaviour:
   _rangeSensor: {fileID: 5981031131988770946}
   _lungeMotion: {fileID: 614984548267652395}
   _characterAnimator: {fileID: 1325384311214388302}
-  _attackCooldown: 1.6
+  _attackCooldown: 3.2
   _projectilePrefab: {fileID: 2570676901275077520, guid: 4baf2766b772aa4408061069fc80c167, type: 3}
   _obstacleLayerMask:
     serializedVersion: 2
     m_Bits: 1024
   _lungeDistance: 0.45
-  _projectileSpeed: 7.5
+  _projectileSpeed: 5
   _castCheckHeight: 0.55
 --- !u!195 &7893209166898356287
 NavMeshAgent:

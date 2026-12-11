@@ -15,5 +15,5 @@ MonoBehaviour:
   _enemyName: Mollusc2
   _baseHP: 115
   _baseATK: 6
-  _baseArmor: 11
+  _baseArmor: 7
   _moveSpeed: 350

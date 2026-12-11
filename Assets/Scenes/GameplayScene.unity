@@ -3470,7 +3470,6 @@ RectTransform:
   - {fileID: 1307239838}
   - {fileID: 1035175184}
   - {fileID: 1717291531}
-  - {fileID: 1531336792}
   - {fileID: 1494493688}
   - {fileID: 1297415514}
   m_Father: {fileID: 1713637546}
@@ -203277,7 +203276,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 24, y: -124}
+  m_AnchoredPosition: {x: 24, y: -299}
   m_SizeDelta: {x: 540, y: 44}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1035175185
@@ -207521,6 +207520,164 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2867633620263910499, guid: bb0a083f7fbd7194eb0ad85826c9840f, type: 3}
   m_PrefabInstance: {fileID: 1218963612}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1225200546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1225200548}
+  - component: {fileID: 1225200547}
+  m_Layer: 0
+  m_Name: TextValueManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1225200547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225200546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d879afffe7a525e48995f2e2874b50dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.TextValueManager
+  prewarmCount: 20
+  maxActiveCount: 64
+  spawnRadius: 0.5
+  moveSpeed: 1
+  lifetime: 0.5
+  font: {fileID: 0}
+  sortingOrder: 500
+  normalFontSize: 8
+  normalOutlineThickness: 0.2
+  critFontSize: 12
+  critOutlineThickness: 0.35
+  charDamageConfig:
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  enemyDamageConfig:
+    textColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  charHealConfig:
+    textColor: {r: 0, g: 1, b: 0, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  enemyHealConfig:
+    textColor: {r: 0, g: 1, b: 0, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  shieldBlockConfig:
+    textColor: {r: 0.2, g: 0.6, b: 1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  knockbackConfig:
+    textColor: {r: 1, g: 0.55, b: 0.1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  stunConfig:
+    textColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  slowConfig:
+    textColor: {r: 0.35, g: 0.85, b: 1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  pullConfig:
+    textColor: {r: 0.75, g: 0.4, b: 1, a: 1}
+    normalOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    critOutlineColor: {r: 1, g: 0, b: 0, a: 1}
+  alphaOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.7
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  scaleOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.7
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1225200548
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225200546}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2108551129}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1230291504
 GameObject:
   m_ObjectHideFlags: 0
@@ -361008,85 +361165,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5846986229560995035, guid: bf2aa9ff75203ee4094be8944619b9b7, type: 3}
   m_PrefabInstance: {fileID: 1528578909}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1531336791
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1531336792}
-  - component: {fileID: 1531336793}
-  - component: {fileID: 1531336794}
-  m_Layer: 0
-  m_Name: DrawingFeedbackText
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1531336792
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531336791}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 160894285}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -56}
-  m_SizeDelta: {x: 680, y: 28}
-  m_Pivot: {x: 0.5, y: 1}
---- !u!222 &1531336793
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531336791}
-  m_CullTransparentMesh: 1
---- !u!114 &1531336794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531336791}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.6, g: 0.92, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 16
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 1
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: "WASD: Di chuy\u1EC3n | Chu\u1ED9t tr\xE1i: Vu\u1ED1t | Chu\u1ED9t ph\u1EA3i: V\u1EBD (O, \u0394, Z, \u2605, &)"
 --- !u!1001 &1542074494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -362142,9 +362220,9 @@ MonoBehaviour:
   - {fileID: 6855185985188651446, guid: 7a22257cb27db2a419bbddd4d7f1e23f, type: 3}
   _minRadius: 6
   _maxRadius: 11
-  _minEnemy: 4
-  _maxEnemy: 14
-  _baseSpawnInterval: 2.5
+  _minEnemy: 5
+  _maxEnemy: 18
+  _baseSpawnInterval: 2.3
   _maxSpawnAttempts: 12
   _navMeshSampleRadius: 0.5
   _despawnRadiusBuffer: 0
@@ -362152,9 +362230,9 @@ MonoBehaviour:
   _levelIncreasePerInterval: 10
   _levelScaleIntervalSeconds: 60
   _playerLevelLeadThreshold: 5
-  _minEnemyIncreasePerTier: 2
+  _minEnemyIncreasePerTier: 1
   _maxEnemyIncreasePerTier: 3
-  _spawnIntervalDecreasePerTier: 0.1
+  _spawnIntervalDecreasePerTier: 0.08
   _minSpawnInterval: 0.2
   _levelMinOffsetExclusive: -5
   _levelMaxOffsetInclusive: 5
@@ -365086,7 +365164,6 @@ MonoBehaviour:
   _levelExpText: {fileID: 1424168444}
   _matchInfoText: {fileID: 1717291533}
   _playerStatsSummaryText: {fileID: 1035175186}
-  _drawingFeedbackText: {fileID: 1531336794}
   _skillsContainer: {fileID: 1297415514}
   _skillSlotPrefab: {fileID: 4499956075265229484, guid: 7b95ef4a19c53a0419f5af93469b1c25, type: 3}
   _openBuffButton: {fileID: 1494493691}
@@ -376669,6 +376746,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2016791138685035401, guid: 92cd39eaa06b74745b168df22c5c575c, type: 3}
   m_PrefabInstance: {fileID: 2106371559}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2108551128
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2108551129}
+  m_Layer: 0
+  m_Name: TextValuePool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2108551129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108551128}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1225200548}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2108960024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -377642,3 +377750,4 @@ SceneRoots:
   - {fileID: 1034325299}
   - {fileID: 1052793642}
   - {fileID: 1896539074}
+  - {fileID: 1225200548}

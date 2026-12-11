@@ -702,7 +702,7 @@ MonoBehaviour:
   _rangeSensor: {fileID: 2421658629157146126}
   _lungeMotion: {fileID: 591098534730967990}
   _characterAnimator: {fileID: 7755840336247306211}
-  _attackCooldown: 1.6
+  _attackCooldown: 3.2
 --- !u!195 &8491003012649245300
 NavMeshAgent:
   m_ObjectHideFlags: 0

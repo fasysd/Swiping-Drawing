@@ -42,7 +42,6 @@ namespace Swiping.UI
         [Header("Match Stats & Feedback")]
         [SerializeField] private Text _matchInfoText;
         [SerializeField] private Text _playerStatsSummaryText;
-        [SerializeField] private Text _drawingFeedbackText;
 
         [Header("Unlocked Skills Bar")]
         [SerializeField] private Transform _skillsContainer;
@@ -115,11 +114,6 @@ namespace Swiping.UI
             _matchStateController.OnStateChanged += HandleMatchStateChanged;
             _matchStateController.OnMatchStatsChanged += HandleMatchStatsChanged;
 
-            if (_drawingController != null)
-            {
-                _drawingController.OnDrawingFeedback += HandleDrawingFeedback;
-            }
-
             _openBuffButton.onClick.AddListener(HandleOpenBuffButtonClicked);
 
             if (_resumeButton != null)
@@ -187,11 +181,6 @@ namespace Swiping.UI
             {
                 _matchStateController.OnStateChanged -= HandleMatchStateChanged;
                 _matchStateController.OnMatchStatsChanged -= HandleMatchStatsChanged;
-            }
-
-            if (_drawingController != null)
-            {
-                _drawingController.OnDrawingFeedback -= HandleDrawingFeedback;
             }
 
             if (_openBuffButton != null)
@@ -278,14 +267,6 @@ namespace Swiping.UI
             int mins = Mathf.FloorToInt(elapsedSeconds / 60f);
             int secs = Mathf.FloorToInt(elapsedSeconds % 60f);
             _matchInfoText.text = $"Thời gian: {mins:00}:{secs:00}   |   Tiêu diệt: {kills}";
-        }
-
-        private void HandleDrawingFeedback(string message)
-        {
-            if (_drawingFeedbackText != null)
-            {
-                _drawingFeedbackText.text = message;
-            }
         }
 
         private void HandleSkillsUpdated(IReadOnlyList<UnlockedSkillSnapshot> snapshots)
