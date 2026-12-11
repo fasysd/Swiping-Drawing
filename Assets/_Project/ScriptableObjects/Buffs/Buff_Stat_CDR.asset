@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Buffs.StatBuffCardSO
   _cardId: cdr
   _title: "V\u1EBD Nhanh Nh\u01B0 Ch\u1EDBp"
-  _description: "+8% Gi\u1ea3m h\u1ed3i chi\u00eau (tr\u1ea7n 50%)"
-  _icon: {fileID: 0}
+  _description: "+8% Gi\u1EA3m h\u1ED3i chi\xEAu (tr\u1EA7n 50%)"
+  _icon: {fileID: -6442278618833853225, guid: 8657f31de192e7c4ebcca6249c7dd109, type: 3}
   _statType: 10
   _fixedBonus: 0.08
   _bonusCurrentHpIfMaxHp: 0

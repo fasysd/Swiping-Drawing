@@ -15,6 +15,6 @@ MonoBehaviour:
   _cardId: buff_slash_soul_harvest
   _title: "V\xF9ng H\u1ED3i Ph\u1EE5c"
   _description: "Ti\xEAu di\u1EC7t k\u1EBB \u0111\u1ECBch sau khi ch\xE9m c\xF3 45% t\u1EA1o v\xF9ng h\u1ED3i m\xE1u & khi\xEAn."
-  _icon: {fileID: 0}
+  _icon: {fileID: -8273513413780075515, guid: a877faa720f994b469ffb6a0ca9ac4cf, type: 3}
   _targetSkill: {fileID: 11400000, guid: 164020513cd91ec4291ea85f9899f9ff, type: 2}
   _maxStacks: 5

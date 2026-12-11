@@ -15,6 +15,6 @@ MonoBehaviour:
   _cardId: buff_slash_void_vortex
   _title: "H\u1ED1 \u0110en Ch\xE9m"
   _description: "Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o h\u1ED1 \u0111en h\xFAt v\xE0 g\xE2y s\xE1t th\u01B0\u01A1ng sau 0.5s."
-  _icon: {fileID: 0}
+  _icon: {fileID: 4298625895302027665, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
   _targetSkill: {fileID: 11400000, guid: 02240a4376047e241a80391e27d3478c, type: 2}
   _maxStacks: 5

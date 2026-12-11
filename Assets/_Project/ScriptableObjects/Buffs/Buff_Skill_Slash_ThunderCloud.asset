@@ -15,6 +15,6 @@ MonoBehaviour:
   _cardId: buff_slash_thunder_cloud
   _title: "M\xE2y S\u1EA5m Truy \u0110u\u1ED5i"
   _description: "Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o \u0111\xE1m m\xE2y \u0111i\u1EC7n \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch v\xE0 gi\u1EADt s\xE9t."
-  _icon: {fileID: 0}
+  _icon: {fileID: -9114731017679798604, guid: 0ac18d34ccace9e448ca07d3937a7d83, type: 3}
   _targetSkill: {fileID: 11400000, guid: 9e1ea4ca7190f67429e781622b5c21c2, type: 2}
   _maxStacks: 5

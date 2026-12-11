@@ -15,6 +15,6 @@ MonoBehaviour:
   _cardId: buff_slash_blazing_trail
   _title: "V\u1EC7t L\u1EEDa Ch\xE9m"
   _description: "Khi ch\xE9m t\u1EA1o ra c\xE1c v\xF9ng l\u1EEDa thi\xEAu \u0111\u1ED1t k\u1EBB \u0111\u1ECBch m\u1ED7i 0.25s."
-  _icon: {fileID: 0}
+  _icon: {fileID: -1078673925296097656, guid: 6ec345dc5718ec8488466095040da3a9, type: 3}
   _targetSkill: {fileID: 11400000, guid: 8913e0faaf5c1df4eb9dce3dbdd88bdb, type: 2}
   _maxStacks: 5

@@ -15,6 +15,6 @@ MonoBehaviour:
   _cardId: buff_slash_chain_lightning
   _title: "L\xF4i K\xEDch Lan Truy\u1EC1n"
   _description: "Khi ch\xE9m tr\xFAng c\xF3 15% gi\xE1ng s\xE9t v\xE0 lan truy\u1EC1n sang c\xE1c m\u1EE5c ti\xEAu xung quanh."
-  _icon: {fileID: 0}
+  _icon: {fileID: 1180040895306208929, guid: 95fb87032914edb488f7d4c37efdbe01, type: 3}
   _targetSkill: {fileID: 11400000, guid: 4b16c2cc3725ca44bb9be863d5c45923, type: 2}
   _maxStacks: 5

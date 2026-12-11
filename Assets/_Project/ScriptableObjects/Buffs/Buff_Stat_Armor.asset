@@ -15,7 +15,7 @@ MonoBehaviour:
   _cardId: armor
   _title: "Gi\xE1p M\u1EF1c C\u1EE9ng"
   _description: "+20 Gi\xE1p"
-  _icon: {fileID: 0}
+  _icon: {fileID: 602765016763860515, guid: 6abde12112f9370488406abdc980c199, type: 3}
   _statType: 2
   _fixedBonus: 20
   _bonusCurrentHpIfMaxHp: 0

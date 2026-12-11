@@ -27,17 +27,14 @@ namespace Swiping.UI
         [Header("HP & Shield UI")]
         [SerializeField] private Image _hpFillImage;
         [SerializeField] private Image _shieldFillImage;
-        [SerializeField] private Text _hpShieldText;
 
         [Header("Ink UI")]
         [SerializeField] private Image _inkFillImage;
-        [SerializeField] private Text _inkText;
         [SerializeField] private Color _defaultColorInkFill;
         [SerializeField] private Color _changingColorInkFill;
 
         [Header("EXP & Level UI")]
         [SerializeField] private Image _expFillImage;
-        [SerializeField] private Text _levelExpText;
 
         [Header("Match Stats & Feedback")]
         [SerializeField] private Text _matchInfoText;
@@ -82,9 +79,9 @@ namespace Swiping.UI
                 return;
             }
 
-            if (_hpFillImage == null || _shieldFillImage == null || _hpShieldText == null
-                || _inkFillImage == null || _inkText == null
-                || _expFillImage == null || _levelExpText == null
+            if (_hpFillImage == null || _shieldFillImage == null
+                || _inkFillImage == null
+                || _expFillImage == null
                 || _openBuffButton == null || _pendingPicksText == null
                 || _skillsContainer == null || _skillSlotPrefab == null)
             {
@@ -218,18 +215,12 @@ namespace Swiping.UI
         {
             _hpFillImage.fillAmount = Mathf.Clamp01(_cachedHp / _cachedMaxHp);
             _shieldFillImage.fillAmount = Mathf.Clamp01(_cachedShield / _cachedMaxHp);
-            _hpShieldText.text = _cachedShield > 0.5f
-                ? $"HP: {_cachedHp:F0}/{_cachedMaxHp:F0}  (+{_cachedShield:F0} Khiên)"
-                : $"HP: {_cachedHp:F0}/{_cachedMaxHp:F0}";
         }
 
         private void HandleInkChanged(float currentInk, float maxInk, bool isPaused)
         {
             float safeMax = Mathf.Max(1f, maxInk);
             _inkFillImage.transform.localScale = new Vector3(Mathf.Clamp01(currentInk / safeMax), _inkFillImage.transform.localScale.y, _inkFillImage.transform.localScale.z);
-            _inkText.text = isPaused
-                ? $"Mực: {currentInk:F0}/{safeMax:F0} [TẠM DỪNG HỒI]"
-                : $"Mực: {currentInk:F0}/{safeMax:F0}";
 
             if (isPaused)
                 //_inkPausedBadge.SetActive(isPaused);
@@ -242,7 +233,6 @@ namespace Swiping.UI
         {
             float safeNext = Mathf.Max(1, expToNext);
             _expFillImage.fillAmount = Mathf.Clamp01(currentExp / safeNext);
-            _levelExpText.text = $"Lv.{level}  ({currentExp:F0}/{expToNext} EXP)";
         }
 
         private void HandleStatsChanged()

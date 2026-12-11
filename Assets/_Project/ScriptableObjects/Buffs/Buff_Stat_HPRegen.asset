@@ -15,7 +15,7 @@ MonoBehaviour:
   _cardId: hp_regen
   _title: "H\u1ED3i Ph\u1EE5c B\u1EC1n B\u1EC9"
   _description: "+8 H\u1ED3i m\xE1u / gi\xE2y"
-  _icon: {fileID: 0}
+  _icon: {fileID: 4623395342179177450, guid: 8d8b084d63f0e8e45a522aa73bf13b5f, type: 3}
   _statType: 1
   _fixedBonus: 8
   _bonusCurrentHpIfMaxHp: 0
