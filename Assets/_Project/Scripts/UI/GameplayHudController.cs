@@ -32,7 +32,8 @@ namespace Swiping.UI
         [Header("Ink UI")]
         [SerializeField] private Image _inkFillImage;
         [SerializeField] private Text _inkText;
-        [SerializeField] private GameObject _inkPausedBadge;
+        [SerializeField] private Color _defaultColorInkFill;
+        [SerializeField] private Color _changingColorInkFill;
 
         [Header("EXP & Level UI")]
         [SerializeField] private Image _expFillImage;
@@ -236,15 +237,16 @@ namespace Swiping.UI
         private void HandleInkChanged(float currentInk, float maxInk, bool isPaused)
         {
             float safeMax = Mathf.Max(1f, maxInk);
-            _inkFillImage.fillAmount = Mathf.Clamp01(currentInk / safeMax);
+            _inkFillImage.transform.localScale = new Vector3(Mathf.Clamp01(currentInk / safeMax), _inkFillImage.transform.localScale.y, _inkFillImage.transform.localScale.z);
             _inkText.text = isPaused
                 ? $"Mực: {currentInk:F0}/{safeMax:F0} [TẠM DỪNG HỒI]"
                 : $"Mực: {currentInk:F0}/{safeMax:F0}";
 
-            if (_inkPausedBadge != null)
-            {
-                _inkPausedBadge.SetActive(isPaused);
-            }
+            if (isPaused)
+                //_inkPausedBadge.SetActive(isPaused);
+                _inkFillImage.color = _changingColorInkFill;
+            else
+                _inkFillImage.color = _defaultColorInkFill;
         }
 
         private void HandleExpChanged(float currentExp, int expToNext, int level)
