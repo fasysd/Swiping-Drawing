@@ -2417,7 +2417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7336749489507541570, guid: 9725f68187dae70479a0c7dd3388237f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8438070518473095906, guid: 9725f68187dae70479a0c7dd3388237f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2702,7 +2702,7 @@ MonoBehaviour:
   - {fileID: 283273185}
   - {fileID: 627577186}
   - {fileID: 1213258357}
-  _phaseDurationSeconds: 120
+  _phaseDurationSeconds: 30
   _transitionDurationSeconds: 4
   _outgoingSkyOffsetZ: -0.05
   _dayLightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -377986,6 +377986,7 @@ SceneRoots:
   - {fileID: 1918260819}
   - {fileID: 1547590570}
   - {fileID: 886483246}
+  - {fileID: 108034576}
   - {fileID: 1577198818}
   - {fileID: 1308801916}
   - {fileID: 522796222}
@@ -377996,4 +377997,3 @@ SceneRoots:
   - {fileID: 1896539074}
   - {fileID: 1225200548}
   - {fileID: 763612906}
-  - {fileID: 108034576}
