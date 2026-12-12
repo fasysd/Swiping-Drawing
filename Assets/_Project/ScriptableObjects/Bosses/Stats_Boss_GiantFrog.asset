@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stats_Boss_GiantFrog
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Giant Frog
-  _baseHP: 2800
+  _baseHP: 6000
   _baseATK: 30
-  _baseArmor: 18
+  _baseArmor: 30
   _moveSpeed: 400

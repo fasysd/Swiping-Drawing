@@ -227,6 +227,24 @@ namespace Swiping.Buffs
             RemainingRerolls += amount;
         }
 
+        public void GrantBonusPick(int count = 1)
+        {
+            // Bước 1: Cộng lượt rút thẻ thưởng (ví dụ khi tiêu diệt Boss thành công) và cập nhật HUD
+            if (count <= 0)
+            {
+                return;
+            }
+
+            PendingPicks += count;
+            NotifyPendingState();
+
+            // Bước 2: Nếu chạm ngưỡng ép mở (>= 8), tự động tạm dừng trận và bật màn hình chọn thẻ
+            if (PendingPicks >= _forceOpenPendingThreshold && _matchStateController.CurrentState == MatchState.Playing)
+            {
+                OpenBuffSelection(forced: true);
+            }
+        }
+
         private void HandleLevelUp(int newLevel)
         {
             // Bước 1: Mỗi cấp tăng cộng +1 lượt chọn thẻ tích lũy

@@ -161,7 +161,7 @@ MonoBehaviour:
   _visualRoot: {fileID: 6808530701127188487}
   _slamDamageZone: {fileID: 574572620769891465}
   _repathInterval: 0.25
-  _jumpCooldown: 1.2
+  _jumpCooldown: 1.05
   _jumpDuration: 0.95
   _maxJumpDistance: 7
   _jumpArcHeight: 2.2

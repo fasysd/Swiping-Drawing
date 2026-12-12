@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Swiping.Buffs;
 using Swiping.Core;
 using Swiping.Player;
 using UnityEngine;
@@ -13,7 +14,13 @@ namespace Swiping.Enemies
         [SerializeField] private Transform _playerTransform;
         [SerializeField] private PlayerHealthAndShield _playerHealth;
         [SerializeField] private PlayerExperience _playerExperience;
+        [SerializeField] private BuffDeckController _buffDeckController;
         [SerializeField] private List<EnemyController> _enemyPrefabs = new List<EnemyController>();
+
+        [Header("Boss Spawning")]
+        [SerializeField] private List<EnemyController> _bossPrefabs = new List<EnemyController>();
+        [SerializeField] private int _killsPerBossSpawn = 30;
+        [SerializeField] private float _bossReducedSpawnDuration = 10f;
 
         [Header("Spawn Radius (XZ Plane)")]
         [SerializeField] private float _minRadius = 6f;
@@ -46,22 +53,28 @@ namespace Swiping.Enemies
         [SerializeField] [Range(0f, 1f)] private float _eliteChance = 0.10f;
 
         private readonly List<EnemyController> _activeEnemies = new List<EnemyController>();
+        private readonly List<EnemyController> _activeBosses = new List<EnemyController>();
         private readonly Dictionary<EnemyController, Stack<EnemyController>> _enemyPools = new Dictionary<EnemyController, Stack<EnemyController>>();
         private readonly Dictionary<EnemyController, EnemyController> _instanceToPrefab = new Dictionary<EnemyController, EnemyController>();
         private float _spawnTimer;
         private float _levelScaleTimer;
         private int _currentBaseLevel;
+        private int _monsterKillsSinceLastBoss;
+        private int _pendingBossSpawns;
+        private float _reducedSpawnTimer;
         private bool _hasLoggedSpawnValidationWarning;
 
         public int ActiveEnemyCount => _activeEnemies.Count;
+        public int ActiveBossCount => _activeBosses.Count;
         public int CurrentBaseLevel => _currentBaseLevel;
+        public bool IsReducedSpawnActive => _reducedSpawnTimer > 0f;
 
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerTransform == null || _playerHealth == null || _playerExperience == null)
+            if (_matchStateController == null || _playerTransform == null || _playerHealth == null || _playerExperience == null || _buffDeckController == null)
             {
-                Debug.LogError($"[{nameof(EnemySpawner)}] Thiếu tham chiếu (_matchStateController, _playerTransform, _playerHealth hoặc _playerExperience) trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(EnemySpawner)}] Thiếu tham chiếu (_matchStateController, _playerTransform, _playerHealth, _playerExperience hoặc _buffDeckController) trên {gameObject.name}. Hãy gán trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -71,6 +84,11 @@ namespace Swiping.Enemies
                 Debug.LogError($"[{nameof(EnemySpawner)}] Danh sách _enemyPrefabs đang trống trên {gameObject.name}. Hãy gán ít nhất 1 Prefab quái.", this);
                 enabled = false;
                 return;
+            }
+
+            if (_bossPrefabs == null || _bossPrefabs.Count == 0)
+            {
+                Debug.LogWarning($"[{nameof(EnemySpawner)}] Danh sách _bossPrefabs đang trống trên {gameObject.name}. Sẽ không thể triệu hồi Boss khi đạt mốc tiêu diệt.", this);
             }
 
             // Bước 2: Đảm bảo ngưỡng bán kính và số lượng hợp lệ
@@ -94,9 +112,14 @@ namespace Swiping.Enemies
             {
                 _levelMaxOffsetInclusive = _levelMinOffsetExclusive + 1;
             }
+            _killsPerBossSpawn = Mathf.Max(1, _killsPerBossSpawn);
+            _bossReducedSpawnDuration = Mathf.Max(0f, _bossReducedSpawnDuration);
             _currentBaseLevel = _initialBaseLevel;
             _levelScaleTimer = 0f;
             _spawnTimer = 0f;
+            _monsterKillsSinceLastBoss = 0;
+            _pendingBossSpawns = 0;
+            _reducedSpawnTimer = 0f;
         }
 
         private void OnEnable()
@@ -131,15 +154,35 @@ namespace Swiping.Enemies
                 return;
             }
 
-            // Bước 2: Cập nhật baseLevel theo chu kỳ thời gian và kiểm tra ngưỡng vượt cấp của Player
+            // Bước 2: Cập nhật baseLevel theo chu kỳ thời gian và đồng hồ giảm triệu hồi Monster sau khi gọi Boss
             UpdateBaseLevelScaling(Time.deltaTime);
+            if (_reducedSpawnTimer > 0f)
+            {
+                _reducedSpawnTimer = Mathf.Max(0f, _reducedSpawnTimer - Time.deltaTime);
+            }
 
-            // Bước 2: Dọn dẹp tham chiếu quái đã bị hủy và thu hồi quái đi ra khỏi phạm vi MaxRadius về Pool
+            // Bước 3: Dọn dẹp tham chiếu quái/Boss đã chết và thu hồi Monster đi ra khỏi phạm vi MaxRadius về Pool
             PruneDeadOrDestroyedEnemies();
+            PruneDeadOrDestroyedBosses();
             DespawnOutOfRangeEnemies();
 
-            // Bước 3: Nếu số lượng nhỏ hơn minEnemy thì lập tức spawn thêm cho đủ (dừng nếu không tìm thấy vị trí hợp lệ để tránh lặp vô hạn)
-            while (_activeEnemies.Count < _minEnemy)
+            // Bước 4: Triệu hồi Boss đang chờ nếu vừa đạt mốc tiêu diệt Monster (kể cả khi Boss cũ còn sống)
+            while (_pendingBossSpawns > 0)
+            {
+                if (!SpawnOneBoss())
+                {
+                    break;
+                }
+
+                _pendingBossSpawns--;
+            }
+
+            // Bước 5: Xác định ngưỡng Min/Max Monster hiện hành (giảm một nửa khi đang trong trạng thái giảm triệu hồi)
+            int effectiveMinEnemy = IsReducedSpawnActive ? _minEnemy / 2 : _minEnemy;
+            int effectiveMaxEnemy = IsReducedSpawnActive ? Mathf.Max(effectiveMinEnemy, _maxEnemy / 2) : _maxEnemy;
+
+            // Bước 6: Nếu số lượng nhỏ hơn Min hiện hành thì lập tức spawn thêm cho đủ
+            while (_activeEnemies.Count < effectiveMinEnemy)
             {
                 if (!SpawnOneEnemy())
                 {
@@ -149,15 +192,15 @@ namespace Swiping.Enemies
                 _spawnTimer = 0f;
             }
 
-            // Bước 4: Nếu đã đạt hoặc vượt maxEnemy thì không spawn thêm nữa
-            if (_activeEnemies.Count >= _maxEnemy)
+            // Bước 7: Nếu đã đạt hoặc vượt Max hiện hành thì giữ nguyên các Monster đang có và không spawn thêm
+            if (_activeEnemies.Count >= effectiveMaxEnemy)
             {
                 _spawnTimer = 0f;
                 return;
             }
 
-            // Bước 5: Ở khoảng giữa [minEnemy, maxEnemy), tính tốc độ spawn (càng gần minEnemy càng nhanh, tối đa x2)
-            float currentInterval = ComputeCurrentSpawnInterval(_activeEnemies.Count);
+            // Bước 8: Ở khoảng giữa [effectiveMin, effectiveMax), tính tốc độ spawn
+            float currentInterval = ComputeCurrentSpawnInterval(_activeEnemies.Count, effectiveMinEnemy, effectiveMaxEnemy);
             _spawnTimer += Time.deltaTime;
             if (_spawnTimer >= currentInterval)
             {
@@ -166,18 +209,18 @@ namespace Swiping.Enemies
             }
         }
 
-        private float ComputeCurrentSpawnInterval(int currentCount)
+        private float ComputeCurrentSpawnInterval(int currentCount, int effectiveMinEnemy, int effectiveMaxEnemy)
         {
-            // Bước 1: Tính độ gần với minEnemy trong khoảng [0..1] (1 khi tại minEnemy, 0 khi tiến tới maxEnemy)
-            if (_maxEnemy <= _minEnemy)
+            // Bước 1: Tính độ gần với effectiveMinEnemy trong khoảng [0..1] (1 khi tại min, 0 khi tiến tới max)
+            if (effectiveMaxEnemy <= effectiveMinEnemy)
             {
                 return _baseSpawnInterval * 0.5f;
             }
 
-            float normalizedFromMin = Mathf.Clamp01((float)(currentCount - _minEnemy) / (_maxEnemy - _minEnemy));
+            float normalizedFromMin = Mathf.Clamp01((float)(currentCount - effectiveMinEnemy) / (effectiveMaxEnemy - effectiveMinEnemy));
             float proximityToMin = 1f - normalizedFromMin;
 
-            // Bước 2: Hệ số tốc độ tăng từ 1.0x lên tối đa 2.0x khi càng gần minEnemy
+            // Bước 2: Hệ số tốc độ tăng từ 1.0x lên tối đa 2.0x khi càng gần min
             float speedMultiplier = Mathf.Lerp(1f, 2f, proximityToMin);
             return _baseSpawnInterval / speedMultiplier;
         }
@@ -378,13 +421,51 @@ namespace Swiping.Enemies
             return false;
         }
 
-        private EnemyController PickRandomValidPrefab()
+        private bool SpawnOneBoss()
         {
-            int count = _enemyPrefabs.Count;
+            // Bước 1: Chọn ngẫu nhiên một Prefab Boss hợp lệ (không giới hạn nếu Boss cũ vẫn còn sống)
+            EnemyController bossPrefab = PickRandomValidPrefab(_bossPrefabs);
+            if (bossPrefab == null)
+            {
+                return false;
+            }
+
+            // Bước 2: Tìm vị trí hợp lệ trên NavMesh trong vành khuyên [minR, maxR]
+            if (!TryFindValidSpawnPosition(out Vector3 spawnPosXZ))
+            {
+                return false;
+            }
+
+            // Bước 3: Khởi tạo Boss với cấp độ theo cơ chế sinh level của Monster và đăng ký sự kiện tiêu diệt Boss
+            EnemyController bossInstance = Instantiate(bossPrefab, spawnPosXZ, Quaternion.identity);
+            int bossLevel = RollEnemyLevel();
+            bossInstance.InitializeRuntimeDependencies(
+                _matchStateController,
+                _playerHealth,
+                _playerExperience,
+                bossLevel,
+                isElite: false);
+
+            bossInstance.OnEnemyDied += HandleBossDied;
+            _activeBosses.Add(bossInstance);
+
+            // Bước 4: Kích hoạt / làm mới thời gian duy trì trạng thái giảm một nửa Min/Max Monster (10s)
+            _reducedSpawnTimer = _bossReducedSpawnDuration;
+            return true;
+        }
+
+        private EnemyController PickRandomValidPrefab(List<EnemyController> prefabs)
+        {
+            if (prefabs == null || prefabs.Count == 0)
+            {
+                return null;
+            }
+
+            int count = prefabs.Count;
             int startIndex = Random.Range(0, count);
             for (int i = 0; i < count; i++)
             {
-                EnemyController candidate = _enemyPrefabs[(startIndex + i) % count];
+                EnemyController candidate = prefabs[(startIndex + i) % count];
                 if (candidate != null)
                 {
                     return candidate;
@@ -392,6 +473,11 @@ namespace Swiping.Enemies
             }
 
             return null;
+        }
+
+        private EnemyController PickRandomValidPrefab()
+        {
+            return PickRandomValidPrefab(_enemyPrefabs);
         }
 
         private void HandleEnemyDied(EnemyController deadEnemy)
@@ -402,6 +488,30 @@ namespace Swiping.Enemies
                 deadEnemy.OnEnemyDied -= HandleEnemyDied;
                 _activeEnemies.Remove(deadEnemy);
                 _instanceToPrefab.Remove(deadEnemy);
+            }
+
+            // Bước 2: Đếm số Monster đã tiêu diệt; đủ 30 con thì xếp hàng triệu hồi 1 Boss ngẫu nhiên
+            _monsterKillsSinceLastBoss++;
+            while (_monsterKillsSinceLastBoss >= _killsPerBossSpawn)
+            {
+                _monsterKillsSinceLastBoss -= _killsPerBossSpawn;
+                _pendingBossSpawns++;
+            }
+        }
+
+        private void HandleBossDied(EnemyController deadBoss)
+        {
+            // Bước 1: Gỡ Boss đã bị tiêu diệt khỏi danh sách theo dõi
+            if (deadBoss != null)
+            {
+                deadBoss.OnEnemyDied -= HandleBossDied;
+                _activeBosses.Remove(deadBoss);
+            }
+
+            // Bước 2: Chắc chắn thưởng cho Player +1 lượt rút thẻ buff (EXP đã được EnemyController cộng theo công thức)
+            if (_buffDeckController != null)
+            {
+                _buffDeckController.GrantBonusPick(1);
             }
         }
 
@@ -419,6 +529,23 @@ namespace Swiping.Enemies
                     }
 
                     _activeEnemies.RemoveAt(i);
+                }
+            }
+        }
+
+        private void PruneDeadOrDestroyedBosses()
+        {
+            for (int i = _activeBosses.Count - 1; i >= 0; i--)
+            {
+                EnemyController boss = _activeBosses[i];
+                if (boss == null || boss.IsDead)
+                {
+                    if (boss != null)
+                    {
+                        boss.OnEnemyDied -= HandleBossDied;
+                    }
+
+                    _activeBosses.RemoveAt(i);
                 }
             }
         }
