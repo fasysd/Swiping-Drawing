@@ -149,7 +149,7 @@ MonoBehaviour:
   _lingerAfterDetonate: 0.5
   _pullSpeed: 12
   _pullDuration: 0.25
-  _baseDamageCoeff: 112.5
+  _baseDamageCoeff: 1.1125
   _damageCoeffPerLevel: 0.09375
 --- !u!1 &7787313617388636979
 GameObject:

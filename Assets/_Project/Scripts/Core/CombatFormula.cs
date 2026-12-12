@@ -91,7 +91,7 @@ namespace Swiping.Core
             return new EnemyComputedStats
             {
                 MaxHP = baseHp * (1f + 0.072f * lvMinusOne + 0.01f * lvSq),
-                ATK = baseAtk * (1f + 0.043f * lvMinusOne + 0.0073f * lvSq),
+                ATK = baseAtk * (1f + 0.023f * lvMinusOne + 0.0053f * lvSq),
                 Armor = baseArmor + Mathf.FloorToInt(0.095f * lvMinusOne),
                 MoveSpeed = baseSpeed + 2.5f * lvMinusOne
             };

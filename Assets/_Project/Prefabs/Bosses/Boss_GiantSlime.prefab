@@ -245,7 +245,7 @@ MonoBehaviour:
   _maxJumpDistance: 7
   _jumpArcHeight: 2.2
   _slamDamageMultiplier: 1
-  _stunDuration: 1.1
+  _stunDuration: 0.5
   _isJumpingBoolName: IsJumping
 --- !u!195 &4735994145480141539
 NavMeshAgent:

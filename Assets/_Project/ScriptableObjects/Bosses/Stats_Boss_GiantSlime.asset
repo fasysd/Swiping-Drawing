@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Stats_Boss_GiantSlime
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Giant Slime
-  _baseHP: 2650
-  _baseATK: 37.5
-  _baseArmor: 49.5
+  _baseHP: 1650
+  _baseATK: 30.5
+  _baseArmor: 39.5
   _moveSpeed: 350
   _faceset: {fileID: -7527145504033472756, guid: c5e444899aa14114583caa40a84bb47c, type: 3}
   _isBoss: 1

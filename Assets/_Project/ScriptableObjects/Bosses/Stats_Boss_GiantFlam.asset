@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Stats_Boss_GiantFlam
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Giant Flam
-  _baseHP: 2200
-  _baseATK: 37.5
-  _baseArmor: 37.5
+  _baseHP: 1500
+  _baseATK: 27.5
+  _baseArmor: 27.5
   _moveSpeed: 320
   _faceset: {fileID: -7527145504033472756, guid: 6594058f5bfcdee4d9b4c830474f0660, type: 3}
   _isBoss: 1
