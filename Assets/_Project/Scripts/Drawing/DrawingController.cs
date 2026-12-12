@@ -17,7 +17,7 @@ namespace Swiping.Drawing
         [SerializeField] private PlayerInk _playerInk;
         [SerializeField] private DrawSkillExecutor _skillExecutor;
         [SerializeField] private Camera _gameplayCamera;
-        [SerializeField] private LineRenderer _drawLineRenderer;
+        [SerializeField] private ScreenInkTrailGraphic _screenInkTrail;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _drawAction;
@@ -30,7 +30,6 @@ namespace Swiping.Drawing
         [SerializeField] [Range(0f, 1f)] private float _failedDrawInkRefundRatio = 0.5f;
         [SerializeField] private int _minAnchorCount = 6;
         [SerializeField] [Range(0.5f, 0.95f)] private float _minRecognitionScore = 0.75f;
-        [SerializeField] private float _trailHeightOffset = 0.08f;
 
         private readonly List<Vector2> _screenAnchors = new List<Vector2>();
         private readonly List<Vector3> _worldAnchorsXZ = new List<Vector3>();
@@ -44,7 +43,7 @@ namespace Swiping.Drawing
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _drawLineRenderer == null)
+            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _screenInkTrail == null)
             {
                 Debug.LogError($"[{nameof(DrawingController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -58,8 +57,8 @@ namespace Swiping.Drawing
                 return;
             }
 
-            // Bước 2: Khởi tạo LineRenderer trống lúc bắt đầu
-            _drawLineRenderer.positionCount = 0;
+            // Bước 2: Khởi tạo nét vẽ trên màn hình trống lúc bắt đầu
+            _screenInkTrail.Clear();
             IsDrawing = false;
         }
 
@@ -124,7 +123,6 @@ namespace Swiping.Drawing
                 return;
             }
 
-            worldPointXZ.y = _trailHeightOffset;
             Vector3 lastWorld = _worldAnchorsXZ[_worldAnchorsXZ.Count - 1];
             float distance = Vector3.Distance(worldPointXZ, lastWorld);
 
@@ -174,7 +172,6 @@ namespace Swiping.Drawing
             }
 
             // Bước 2: Bắt đầu vẽ, tạm dừng hồi mực và tạm dừng thời gian trận đấu
-            worldPointXZ.y = _trailHeightOffset;
             IsDrawing = true;
             _consumedInkThisStroke = 0f;
             _playerInk.SetRegenPaused(true);
@@ -227,7 +224,7 @@ namespace Swiping.Drawing
             IsDrawing = false;
             _playerInk.SetRegenPaused(false);
             _matchStateController.SetDrawingPaused(false);
-            _drawLineRenderer.positionCount = 0;
+            _screenInkTrail.Clear();
             OnDrawingStateChanged?.Invoke(false);
 
             // Bước 3: Kiểm tra số điểm neo tối thiểu trước khi chạy thuật toán $1
@@ -296,9 +293,9 @@ namespace Swiping.Drawing
                 _matchStateController.SetDrawingPaused(false);
             }
 
-            if (_drawLineRenderer != null)
+            if (_screenInkTrail != null)
             {
-                _drawLineRenderer.positionCount = 0;
+                _screenInkTrail.Clear();
             }
 
             _screenAnchors.Clear();
@@ -312,12 +309,8 @@ namespace Swiping.Drawing
 
         private void UpdateLineRenderer()
         {
-            // Bước 1: Đồng bộ toàn bộ điểm neo World Space lên LineRenderer
-            _drawLineRenderer.positionCount = _worldAnchorsXZ.Count;
-            for (int i = 0; i < _worldAnchorsXZ.Count; i++)
-            {
-                _drawLineRenderer.SetPosition(i, _worldAnchorsXZ[i]);
-            }
+            // Bước 1: Đồng bộ toàn bộ điểm neo tọa độ màn hình lên ScreenInkTrailGraphic
+            _screenInkTrail.SetScreenPoints(_screenAnchors);
         }
 
         private static void CalculateWorldBoundsXZ(IReadOnlyList<Vector3> worldPoints, out Vector3 centerXZ, out float worldSize)

@@ -2422,7 +2422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7336749489507541570, guid: 9725f68187dae70479a0c7dd3388237f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8438070518473095906, guid: 9725f68187dae70479a0c7dd3388237f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -198965,6 +198965,73 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2016791138685035401, guid: 92cd39eaa06b74745b168df22c5c575c, type: 3}
   m_PrefabInstance: {fileID: 854541204}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &856029391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856029393}
+  - component: {fileID: 856029392}
+  - component: {fileID: 856029394}
+  m_Layer: 5
+  m_Name: DrawInkTrailUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &856029392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856029391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a3e685710ebcf6468f1b08aabca09be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Drawing.ScreenInkTrailGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.2509804, g: 0.8509804, b: 1, a: 0.9490196}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _parentCanvas: {fileID: 1713637545}
+  _lineThickness: 10
+--- !u!224 &856029393
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856029391}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1713637546}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &856029394
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856029391}
+  m_CullTransparentMesh: 1
 --- !u!1001 &856913809
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -362408,7 +362475,7 @@ MonoBehaviour:
   _playerInk: {fileID: 1308801920}
   _skillExecutor: {fileID: 1577198816}
   _gameplayCamera: {fileID: 1547590567}
-  _drawLineRenderer: {fileID: 1291152084}
+  _screenInkTrail: {fileID: 856029392}
   _drawAction: {fileID: -5133128564794907720, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _pointerPositionAction: {fileID: 988142338490662929, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _gestureTemplates:
@@ -362422,7 +362489,6 @@ MonoBehaviour:
   _failedDrawInkRefundRatio: 0.5
   _minAnchorCount: 6
   _minRecognitionScore: 0.6
-  _trailHeightOffset: 0.08
 --- !u!4 &1577198818
 Transform:
   m_ObjectHideFlags: 0
@@ -365655,6 +365721,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 856029393}
   - {fileID: 160894285}
   - {fileID: 1807093935}
   - {fileID: 792890144}

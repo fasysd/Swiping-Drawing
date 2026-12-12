@@ -192,7 +192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.NightEffectLight
   _targetLight: {fileID: 8133474128587493576}
   _nightIntensity: 3.5
-  _nightRange: 6
+  _nightRange: 10
   _smoothWithTransition: 1
 --- !u!114 &3534048630547967698
 MonoBehaviour:
