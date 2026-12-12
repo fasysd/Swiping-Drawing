@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "Th\u1EE7y Tri\u1EC1u Phun Tr\xE0o"
   _description: "V\u1EBD Tr\xF2n (O): Li\xEAn t\u1EE5c h\xFAt k\u1EBB \u0111\u1ECBch v\xE0o trung t\xE2m. Sau 1.2s s\u1EBD phun tr\xE0o g\xE2y s\xE1t th\u01B0\u01A1ng b\u1EB1ng 225% T\u1EA5n c\xF4ng (+18.75%/level) v\xE0 \u0111\u1EA9y l\xF9i k\u1EBB \u0111\u1ECBch trong ph\u1EA1m vi ra xa. \u0110\u1ED3ng th\u1EDDi nh\u1EADn Khi\xEAn b\u1EB1ng 7.5% M\xE1u t\u1ED1i \u0111a (+3%/level). (CD 6s)"
   _icon: {fileID: 850701001442639697, guid: d82bb683e66d6904aa2ce202f78783f7, type: 3}
+  _titleEn: Tidal Geyser
+  _descriptionEn: 'Draw Circle (O): Continuously pulls enemies toward the center. Erupts after 1.2s dealing 225% ATK (+18.75%/level) and knocking enemies away. Grants Shield equal to 7.5% Max HP (+3%/level). (CD 6s)'
   _targetSkill: {fileID: 11400000, guid: f64977767f53bf940be5016a2c4512f2, type: 2}
   _maxStacks: 5
   _levelDescriptions:
@@ -24,3 +26,9 @@ MonoBehaviour:
   - "[C\u1EA5p 3] V\u1EBD Tr\xF2n (O): H\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m r\u1ED3i phun tr\xE0o sau 1.2s, g\xE2y 262.5% T\u1EA5n c\xF4ng v\xE0 \u0111\u1EA9y l\xF9i k\u1EBB \u0111\u1ECBch. Nh\u1EADn Khi\xEAn b\u1EB1ng 13.5% M\xE1u t\u1ED1i \u0111a. (H\u1ED3i chi\xEAu: 6s)"
   - "[C\u1EA5p 4] V\u1EBD Tr\xF2n (O): H\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m r\u1ED3i phun tr\xE0o sau 1.2s, g\xE2y 281.25% T\u1EA5n c\xF4ng v\xE0 \u0111\u1EA9y l\xF9i k\u1EBB \u0111\u1ECBch. Nh\u1EADn Khi\xEAn b\u1EB1ng 16.5% M\xE1u t\u1ED1i \u0111a. (H\u1ED3i chi\xEAu: 6s)"
   - "[C\u1EA5p 5] V\u1EBD Tr\xF2n (O): H\xFAt k\u1EBB \u0111\u1ECBch v\xE0o t\xE2m r\u1ED3i phun tr\xE0o sau 1.2s, g\xE2y 300% T\u1EA5n c\xF4ng v\xE0 \u0111\u1EA9y l\xF9i k\u1EBB \u0111\u1ECBch. Nh\u1EADn Khi\xEAn b\u1EB1ng 19.5% M\xE1u t\u1ED1i \u0111a. (H\u1ED3i chi\xEAu: 6s)"
+  _levelDescriptionsEn:
+  - '[Lv.1] Draw Circle (O): Pulls enemies inward and erupts after 1.2s for 225% ATK and knockback. Grants Shield equal to 7.5% Max HP. (Cooldown: 6s)'
+  - '[Lv.2] Draw Circle (O): Pulls enemies inward and erupts after 1.2s for 243.75% ATK and knockback. Grants Shield equal to 10.5% Max HP. (Cooldown: 6s)'
+  - '[Lv.3] Draw Circle (O): Pulls enemies inward and erupts after 1.2s for 262.5% ATK and knockback. Grants Shield equal to 13.5% Max HP. (Cooldown: 6s)'
+  - '[Lv.4] Draw Circle (O): Pulls enemies inward and erupts after 1.2s for 281.25% ATK and knockback. Grants Shield equal to 16.5% Max HP. (Cooldown: 6s)'
+  - '[Lv.5] Draw Circle (O): Pulls enemies inward and erupts after 1.2s for 300% ATK and knockback. Grants Shield equal to 19.5% Max HP. (Cooldown: 6s)'

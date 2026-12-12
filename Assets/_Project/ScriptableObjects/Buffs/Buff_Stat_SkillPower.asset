@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "B\xFAt Ph\xE1p Th\u1EA7n S\u1EA7u"
   _description: "+15% S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng"
   _icon: {fileID: 2349633940511269874, guid: acc72be7b8a533e4c82e57bdb93aff97, type: 3}
+  _titleEn: Masterful Brushwork
+  _descriptionEn: +15% Skill Power
   _statType: 9
   _fixedBonus: 0.15
   _bonusCurrentHpIfMaxHp: 0

@@ -1,4 +1,5 @@
 using Swiping.Core;
+using Swiping.Core.Localization;
 using Swiping.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -62,11 +63,15 @@ namespace Swiping.UI
                 float elapsed = _matchStateController.ElapsedMatchTime;
                 int mins = Mathf.FloorToInt(elapsed / 60f);
                 int secs = Mathf.FloorToInt(elapsed % 60f);
-                _summaryText.text =
+                _summaryText.text = LocalizationService.Get(
+                    $"GAME OVER\n" +
+                    $"Survival Time: {mins:00}:{secs:00}\n" +
+                    $"Level Reached: Lv.{_playerExperience.Level}\n" +
+                    $"Enemies Defeated: {_matchStateController.TotalKills}",
                     $"TRẬN ĐẤU KẾT THÚC\n" +
                     $"Thời gian sống sót: {mins:00}:{secs:00}\n" +
                     $"Cấp độ đạt được: Lv.{_playerExperience.Level}\n" +
-                    $"Quái đã tiêu diệt: {_matchStateController.TotalKills}";
+                    $"Quái đã tiêu diệt: {_matchStateController.TotalKills}");
             }
         }
 

@@ -1,3 +1,4 @@
+using Swiping.Core.Localization;
 using UnityEngine;
 
 namespace Swiping.Enemies
@@ -16,6 +17,7 @@ namespace Swiping.Enemies
         [SerializeField] private Sprite _faceset;
         [SerializeField] private bool _isBoss;
         [SerializeField] [TextArea(3, 6)] private string _combatMechanicDescription;
+        [SerializeField] [TextArea(3, 6)] private string _combatMechanicDescriptionEn;
 
         public string EnemyName => _enemyName;
         public float BaseHP => _baseHP;
@@ -24,6 +26,8 @@ namespace Swiping.Enemies
         public float MoveSpeed => _moveSpeed;
         public Sprite Faceset => _faceset;
         public bool IsBoss => _isBoss;
-        public string CombatMechanicDescription => _combatMechanicDescription;
+        public string CombatMechanicDescription => LocalizationService.CurrentLanguage == GameLanguage.English && !string.IsNullOrWhiteSpace(_combatMechanicDescriptionEn)
+            ? _combatMechanicDescriptionEn
+            : _combatMechanicDescription;
     }
 }

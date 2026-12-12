@@ -20,3 +20,4 @@ MonoBehaviour:
   _faceset: {fileID: -7527145504033472756, guid: 6594058f5bfcdee4d9b4c830474f0660, type: 3}
   _isBoss: 1
   _combatMechanicDescription: "Boss nguy\xEAn t\u1ED1 l\u1EEDa bao quanh b\u1EDFi V\xF9ng Thi\xEAu \u0110\u1ED1t g\xE2y s\xE1t th\u01B0\u01A1ng li\xEAn t\u1EE5c m\u1ED7i 0.45s. Khi m\u1EE5c ti\xEAu \u1EDF xa s\u1EBD L\u01B0\u1EDBt nhanh \xE1p s\xE1t; khi \u1EDF g\u1EA7n s\u1EBD Ph\xF3ng to c\u01A1 th\u1EC3 \u0111\u1EC3 m\u1EDF r\u1ED9ng v\xF9ng thi\xEAu \u0111\u1ED1t."
+  _combatMechanicDescriptionEn: Fire elemental Boss surrounded by a Burn Aura ticking every 0.45s. Dashes rapidly when far away and Enlarges its body when near to expand the burn zone.

@@ -231,7 +231,8 @@ MonoBehaviour:
   _guideBodyText: {fileID: 9474669}
   _guideScrollRect: {fileID: 730481023}
   _closeButton: {fileID: 1695312102}
-  _guideContent: "=== H\u01AF\u1EDANG D\u1EAAN CH\u01A0I GAME ===\n\n1. \u0110I\u1EC0U KHI\u1EC2N C\u01A0 B\u1EA2N\n- Di chuy\u1EC3n: Nh\u1EA5n W / A / S / D ho\u1EB7c c\xE1c ph\xEDm M\u0169i t\xEAn \u0111\u1EC3 di chuy\u1EC3n 8 h\u01B0\u1EDBng.\n- T\u1EA1m d\u1EEBng: Nh\u1EA5n ph\xEDm Esc \u0111\u1EC3 m\u1EDF/\u0111\xF3ng t\u1EA1m d\u1EEBng.\n\n2. C\u01A0 CH\u1EBE CH\xC9M (SLASH)\n- Gi\u1EEF Chu\u1ED9t tr\xE1i v\xE0 vu\u1ED1t theo h\u01B0\u1EDBng mong mu\u1ED1n \u0111\u1EC3 tung \u0111\xF2n ch\xE9m c\u1EADn chi\u1EBFn.\n- Nh\u1EA5n \u0111\xFAp Chu\u1ED9t tr\xE1i (Double-click) \u0111\u1EC3 b\u1EADt ho\u1EB7c t\u1EAFt ch\u1EBF \u0111\u1ED9 t\u1EF1 \u0111\u1ED9ng ch\xE9m (Auto-Slash).\n- Khi m\u1EDF kh\xF3a Th\u1EBB K\u1EF9 N\u0103ng Ch\xE9m, c\xE1c \u0111\xF2n ch\xE9m tr\xFAng m\u1EE5c ti\xEAu ho\u1EB7c h\u1EA1 g\u1EE5c k\u1EBB \u0111\u1ECBch s\u1EBD c\xF3 x\xE1c su\u1EA5t k\xEDch ho\u1EA1t hi\u1EC7u \u1EE9ng k\u1EF9 n\u0103ng \u0111i k\xE8m.\n\n3. C\u01A0 CH\u1EBE V\u1EBC K\u1EF8 N\u0102NG (DRAW)\n- Gi\u1EEF Chu\u1ED9t ph\u1EA3i \u0111\u1EC3 t\u1EA1m ng\u01B0ng th\u1EDDi gian (Bullet Time) v\xE0 v\u1EBD h\xECnh m\u1EABu l\xEAn m\xE0n h\xECnh.\n- C\xE1c h\xECnh m\u1EABu k\u1EF9 n\u0103ng g\u1ED3m: Tr\xF2n (O), Tam Gi\xE1c (\u0394), Ch\u1EEF Z (Z), Ng\xF4i Sao (\u2605), v\xE0 K\xFD t\u1EF1 (&).\n- V\u1EBD ti\xEAu t\u1ED1n M\u1EF1c (Ink) theo \u0111\u1ED9 d\xE0i n\xE9t v\u1EBD; n\u1EBFu v\u1EBD kh\xF4ng kh\u1EDBp h\xECnh m\u1EABu s\u1EBD \u0111\u01B0\u1EE3c ho\xE0n l\u1EA1i 50% l\u01B0\u1EE3ng m\u1EF1c \u0111\xE3 d\xF9ng.\n\n4. TH\u1EBA N\xC2NG C\u1EA4P & CH\u1ECCN TH\u1EBA\n- M\u1ED7i l\u1EA7n l\xEAn c\u1EA5p ho\u1EB7c h\u1EA1 g\u1EE5c Boss, b\u1EA1n nh\u1EADn th\xEAm l\u01B0\u1EE3t ch\u1ECDn th\u1EBB n\xE2ng c\u1EA5p.\n- Nh\u1EA5n ph\xEDm Tab ho\u1EB7c E khi c\xF3 l\u01B0\u1EE3t \u0111\u1EC3 m\u1EDF giao di\u1EC7n ch\u1ECDn 1 trong 3 th\u1EBB (Ch\u1EC9 s\u1ED1, K\u1EF9 n\u0103ng Ch\xE9m, K\u1EF9 n\u0103ng V\u1EBD, Ti\u1EC7n \xEDch).\n- N\u1EBFu t\xEDch l\u0169y \u0111\u1EA1t 8 l\u01B0\u1EE3t ch\u1ECDn ch\u01B0a d\xF9ng, giao di\u1EC7n ch\u1ECDn th\u1EBB s\u1EBD t\u1EF1 \u0111\u1ED9ng \xE9p m\u1EDF.\n\n5. CHU\u1EA8N B\u1ECA TR\u01AF\u1EDAC TR\u1EACN T\u1EA0I MAIN MENU\n- B\u1EA5m v\xE0o 2 \xF4 th\u1EBB b\xEAn ph\u1EA3i m\xE0n h\xECnh \u0111\u1EC3 ch\u1ECDn s\u1EB5n 1 Th\u1EBB K\u1EF9 N\u0103ng Ch\xE9m v\xE0 1 Th\u1EBB K\u1EF9 N\u0103ng V\u1EBD kh\u1EDFi \u0111\u1EA7u (\u1EDF C\u1EA5p 1) ho\u1EB7c ch\u1ECDn T\u1EEB b\u1ECF.\n- B\u1EA5m n\xFAt Tra c\u1EE9u \u0111\u1EC3 xem to\xE0n b\u1ED9 danh s\xE1ch th\u1EBB b\xE0i theo t\u1EEBng c\u1EA5p \u0111\u1ED9 v\xE0 th\xF4ng tin c\u01A1 ch\u1EBF c\u1EE7a t\u1EEBng Qu\xE1i v\u1EADt / Boss."
+  _guideContentEn: "=== GAMEPLAY GUIDE ===\n\n1. BASIC CONTROLS\n- Move: Press W / A / S / D or Arrow keys for 8-directional movement.\n- Pause: Press Esc to open or close the pause menu.\n\n2. SLASH MECHANIC\n- Hold Left Mouse Button and swipe in any direction to perform melee slashes.\n- Double-click Left Mouse Button to toggle Auto-Slash mode.\n- Unlocking Slash Skill Cards grants a chance to trigger bonus skill effects on hit or on enemy kill.\n\n3. DRAW SKILL MECHANIC\n- Hold Right Mouse Button to slow time (Bullet Time) and draw a gesture shape on screen.\n- Available shapes: Circle (O), Triangle (\u0394), Z-Shape (Z), Star (\u2605), and Ampersand (&).\n- Drawing consumes Ink based on stroke length; failed gestures refund 50% of the Ink spent.\n\n4. UPGRADE CARDS & LEVELING\n- Leveling up or defeating Bosses grants Buff Card picks.\n- Press Tab or E when you have pending picks to choose 1 of 3 cards (Stat, Slash Skill, Draw Skill, or Utility).\n- Reaching 8 unspent picks automatically opens the card selection screen.\n\n5. MAIN MENU PREPARATION\n- Click the 2 card slots on the right to choose 1 starting Slash Card and 1 starting Draw Card (at Lv.1), or abandon them.\n- Open the Encyclopedia to inspect all cards by level and view enemy/Boss combat mechanics."
+  _guideContent: "=== H\u01AF\u1EDANG D\u1EAAN CH\u01A0I GAME ===\n\n1. \u0110I\u1EC0U KHI\u1EC2N C\u01A0 B\u1EA2N\n- Di chuy\u1EC3n: Nh\u1EA5n W / A / S / D ho\u1EB7c c\xE1c ph\xEDm M\u0169i t\xEAn \u0111\u1EC3 di chuy\u1EC3n 8 h\u01B0\u1EDBng.\n- T\u1EA1m d\u1EEBng: Nh\u1EA5n ph\xEDm Esc \u0111\u1EC3 m\u1EDF/\u0111\xF3ng t\u1EA1m d\u1EEBng.\n\n2. C\u01A0 CH\u1EBE CH\xC9M (SLASH)\n- Gi\u1EEF Chu\u1ED9t tr\xE1i v\xE0 vu\u1ED1t theo h\u01B0\u1EDBng mong mu\u1ED1n \u0111\u1EC3 tung \u0111\xF2n ch\xE9m.\n- Nh\u1EA5n \u0111\xFAp Chu\u1ED9t tr\xE1i (Double-click) \u0111\u1EC3 b\u1EADt ho\u1EB7c t\u1EAFt ch\u1EBF \u0111\u1ED9 t\u1EF1 \u0111\u1ED9ng ch\xE9m (Auto-Slash).\n- Khi m\u1EDF kh\xF3a Th\u1EBB K\u1EF9 N\u0103ng Ch\xE9m, c\xE1c \u0111\xF2n ch\xE9m tr\xFAng m\u1EE5c ti\xEAu ho\u1EB7c h\u1EA1 g\u1EE5c k\u1EBB \u0111\u1ECBch s\u1EBD c\xF3 x\xE1c su\u1EA5t k\xEDch ho\u1EA1t hi\u1EC7u \u1EE9ng k\u1EF9 n\u0103ng \u0111i k\xE8m.\n\n3. C\u01A0 CH\u1EBE V\u1EBC K\u1EF8 N\u0102NG (DRAW)\n- Gi\u1EEF Chu\u1ED9t ph\u1EA3i \u0111\u1EC3 t\u1EA1m ng\u01B0ng th\u1EDDi gian (Bullet Time) v\xE0 v\u1EBD h\xECnh m\u1EABu l\xEAn m\xE0n h\xECnh.\n- C\xE1c h\xECnh m\u1EABu k\u1EF9 n\u0103ng g\u1ED3m: Tr\xF2n (O), Tam Gi\xE1c (\u0394), Ch\u1EEF Z (Z), Ng\xF4i Sao (\u2605), v\xE0 K\xFD t\u1EF1 (&).\n- V\u1EBD ti\xEAu t\u1ED1n M\u1EF1c (Ink) theo \u0111\u1ED9 d\xE0i n\xE9t v\u1EBD; n\u1EBFu v\u1EBD kh\xF4ng kh\u1EDBp h\xECnh m\u1EABu s\u1EBD \u0111\u01B0\u1EE3c ho\xE0n l\u1EA1i 50% l\u01B0\u1EE3ng m\u1EF1c \u0111\xE3 d\xF9ng.\n\n4. TH\u1EBA N\xC2NG C\u1EA4P & CH\u1ECCN TH\u1EBA\n- M\u1ED7i l\u1EA7n l\xEAn c\u1EA5p ho\u1EB7c h\u1EA1 g\u1EE5c Boss, b\u1EA1n nh\u1EADn th\xEAm l\u01B0\u1EE3t ch\u1ECDn th\u1EBB n\xE2ng c\u1EA5p.\n- Nh\u1EA5n ph\xEDm Tab ho\u1EB7c E khi c\xF3 l\u01B0\u1EE3t \u0111\u1EC3 m\u1EDF giao di\u1EC7n ch\u1ECDn 1 trong 3 th\u1EBB (Ch\u1EC9 s\u1ED1, K\u1EF9 n\u0103ng Ch\xE9m, K\u1EF9 n\u0103ng V\u1EBD, Ti\u1EC7n \xEDch).\n- N\u1EBFu t\xEDch l\u0169y \u0111\u1EA1t 8 l\u01B0\u1EE3t ch\u1ECDn ch\u01B0a d\xF9ng, giao di\u1EC7n ch\u1ECDn th\u1EBB s\u1EBD t\u1EF1 \u0111\u1ED9ng \xE9p m\u1EDF.\n\n5. CHU\u1EA8N B\u1ECA TR\u01AF\u1EDAC TR\u1EACN T\u1EA0I MAIN MENU\n- B\u1EA5m v\xE0o 2 \xF4 th\u1EBB b\xEAn ph\u1EA3i m\xE0n h\xECnh \u0111\u1EC3 ch\u1ECDn s\u1EB5n 1 Th\u1EBB K\u1EF9 N\u0103ng Ch\xE9m v\xE0 1 Th\u1EBB K\u1EF9 N\u0103ng V\u1EBD kh\u1EDFi \u0111\u1EA7u (\u1EDF C\u1EA5p 1) ho\u1EB7c ch\u1ECDn T\u1EEB b\u1ECF.\n- B\u1EA5m n\xFAt Tra c\u1EE9u \u0111\u1EC3 xem to\xE0n b\u1ED9 danh s\xE1ch th\u1EBB b\xE0i theo t\u1EEBng c\u1EA5p \u0111\u1ED9 v\xE0 th\xF4ng tin c\u01A1 ch\u1EBF c\u1EE7a t\u1EEBng Qu\xE1i v\u1EADt / Boss."
 --- !u!224 &62171103
 RectTransform:
   m_ObjectHideFlags: 0
@@ -613,6 +614,7 @@ GameObject:
   - component: {fileID: 136304074}
   - component: {fileID: 136304073}
   - component: {fileID: 136304072}
+  - component: {fileID: 136304075}
   m_Layer: 0
   m_Name: DrawSlotLabel
   m_TagString: Untagged
@@ -703,6 +705,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 136304070}
   m_CullTransparentMesh: 1
+--- !u!114 &136304075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136304070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 136304073}
+  _englishText: STARTING DRAW CARD
+  _vietnameseText: "TH\u1EBA K\u1EF8 N\u0102NG V\u1EBC KH\u1EDEI \u0110\u1EA6U"
 --- !u!1001 &149574787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1138,6 +1155,7 @@ GameObject:
   - component: {fileID: 223378067}
   - component: {fileID: 223378066}
   - component: {fileID: 223378065}
+  - component: {fileID: 223378068}
   m_Layer: 0
   m_Name: StatSectionHeader
   m_TagString: Untagged
@@ -1228,6 +1246,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223378063}
   m_CullTransparentMesh: 1
+--- !u!114 &223378068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223378063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 223378066}
+  _englishText: "\u25B8 STAT CARDS"
+  _vietnameseText: "\u25B8 TH\u1EBA CH\u1EC8 S\u1ED0"
 --- !u!1001 &242760094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1421,6 +1454,7 @@ GameObject:
   - component: {fileID: 261951471}
   - component: {fileID: 261951470}
   - component: {fileID: 261951469}
+  - component: {fileID: 261951472}
   m_Layer: 0
   m_Name: DrawSectionHeader
   m_TagString: Untagged
@@ -1511,6 +1545,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 261951467}
   m_CullTransparentMesh: 1
+--- !u!114 &261951472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261951467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 261951470}
+  _englishText: "\u25B8 DRAW SKILL CARDS (Lv.1 \u2192 Lv.5)"
+  _vietnameseText: "\u25B8 TH\u1EBA K\u1EF8 N\u0102NG V\u1EBC (C\u1EA5p 1 \u2192 C\u1EA5p 5)"
 --- !u!1 &284454980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,6 +1891,7 @@ GameObject:
   - component: {fileID: 362911639}
   - component: {fileID: 362911638}
   - component: {fileID: 362911637}
+  - component: {fileID: 362911640}
   m_Layer: 0
   m_Name: BossEnemiesHeader
   m_TagString: Untagged
@@ -1932,6 +1982,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362911635}
   m_CullTransparentMesh: 1
+--- !u!114 &362911640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362911635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 362911638}
+  _englishText: "\u25B8 BOSSES"
+  _vietnameseText: "\u25B8 BOSS"
 --- !u!1 &391628795
 GameObject:
   m_ObjectHideFlags: 0
@@ -2142,6 +2207,7 @@ GameObject:
   - component: {fileID: 474563169}
   - component: {fileID: 474563171}
   - component: {fileID: 474563170}
+  - component: {fileID: 474563172}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2210,6 +2276,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 474563168}
   m_CullTransparentMesh: 1
+--- !u!114 &474563172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474563168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 474563170}
+  _englishText: CARDS
+  _vietnameseText: "TH\u1EBA"
 --- !u!1 &474873300
 GameObject:
   m_ObjectHideFlags: 0
@@ -2486,6 +2567,7 @@ GameObject:
   - component: {fileID: 644918736}
   - component: {fileID: 644918735}
   - component: {fileID: 644918734}
+  - component: {fileID: 644918737}
   m_Layer: 0
   m_Name: NormalEnemiesHeader
   m_TagString: Untagged
@@ -2576,6 +2658,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644918732}
   m_CullTransparentMesh: 1
+--- !u!114 &644918737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644918732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 644918735}
+  _englishText: "\u25B8 NORMAL ENEMIES"
+  _vietnameseText: "\u25B8 K\u1EBA \u0110\u1ECACH TH\u01AF\u1EDCNG"
 --- !u!1 &695423537
 GameObject:
   m_ObjectHideFlags: 0
@@ -2699,6 +2796,7 @@ GameObject:
   - component: {fileID: 716814778}
   - component: {fileID: 716814777}
   - component: {fileID: 716814776}
+  - component: {fileID: 716814779}
   m_Layer: 0
   m_Name: UtilitySectionHeader
   m_TagString: Untagged
@@ -2789,6 +2887,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 716814774}
   m_CullTransparentMesh: 1
+--- !u!114 &716814779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716814774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 716814777}
+  _englishText: "\u25B8 UTILITY CARDS"
+  _vietnameseText: "\u25B8 TH\u1EBA TI\u1EC6N \xCDCH"
 --- !u!1 &721097304
 GameObject:
   m_ObjectHideFlags: 0
@@ -2915,6 +3028,127 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721097304}
   m_CullTransparentMesh: 1
+--- !u!1 &722144518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 722144519}
+  - component: {fileID: 722144521}
+  - component: {fileID: 722144520}
+  - component: {fileID: 722144522}
+  m_Layer: 0
+  m_Name: LanguageButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &722144519
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722144518}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2044634536}
+  m_Father: {fileID: 1761607236}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.12, y: 0.14}
+  m_AnchorMax: {x: 0.12, y: 0.14}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 220, y: 88}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &722144520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722144518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d932981ad8a3ce3458ea388621759d41, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.25
+--- !u!222 &722144521
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722144518}
+  m_CullTransparentMesh: 1
+--- !u!114 &722144522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722144518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 2
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 21300000, guid: 6418b0d061825934ca7daa35b257bd0b, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: e33aad56b4a2fda4bbfdf0d9b35fe976, type: 3}
+    m_SelectedSprite: {fileID: 21300000, guid: 6418b0d061825934ca7daa35b257bd0b, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: 358fdf497745c354a8f00f1c010da838, type: 3}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 722144520}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &730481019
 GameObject:
   m_ObjectHideFlags: 0
@@ -3155,6 +3389,7 @@ GameObject:
   - component: {fileID: 797803939}
   - component: {fileID: 797803941}
   - component: {fileID: 797803940}
+  - component: {fileID: 797803942}
   m_Layer: 0
   m_Name: HeaderTitle
   m_TagString: Untagged
@@ -3223,6 +3458,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 797803938}
   m_CullTransparentMesh: 1
+--- !u!114 &797803942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797803938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 797803940}
+  _englishText: GAMEPLAY GUIDE
+  _vietnameseText: "H\u01AF\u1EDANG D\u1EAAN CH\u01A0I"
 --- !u!1 &800434055
 GameObject:
   m_ObjectHideFlags: 0
@@ -3343,6 +3593,7 @@ GameObject:
   - component: {fileID: 824448445}
   - component: {fileID: 824448447}
   - component: {fileID: 824448446}
+  - component: {fileID: 824448448}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3411,6 +3662,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 824448444}
   m_CullTransparentMesh: 1
+--- !u!114 &824448448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824448444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 824448446}
+  _englishText: QUIT
+  _vietnameseText: "THO\xC1T"
 --- !u!1 &862276171
 GameObject:
   m_ObjectHideFlags: 0
@@ -4740,6 +5006,7 @@ GameObject:
   - component: {fileID: 1176036318}
   - component: {fileID: 1176036320}
   - component: {fileID: 1176036319}
+  - component: {fileID: 1176036321}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -4808,6 +5075,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1176036317}
   m_CullTransparentMesh: 1
+--- !u!114 &1176036321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176036317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 1176036319}
+  _englishText: ENEMIES
+  _vietnameseText: "K\u1EBA \u0110\u1ECACH"
 --- !u!1 &1262963986
 GameObject:
   m_ObjectHideFlags: 0
@@ -5453,6 +5735,7 @@ GameObject:
   - component: {fileID: 1478479692}
   - component: {fileID: 1478479694}
   - component: {fileID: 1478479693}
+  - component: {fileID: 1478479695}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -5521,6 +5804,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478479691}
   m_CullTransparentMesh: 1
+--- !u!114 &1478479695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478479691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 1478479693}
+  _englishText: ABANDON (UNEQUIP)
+  _vietnameseText: "T\u1EEA B\u1ECE (KH\xD4NG MANG TH\u1EBA N\xC0Y)"
 --- !u!1 &1574376680
 GameObject:
   m_ObjectHideFlags: 0
@@ -6132,6 +6430,8 @@ MonoBehaviour:
   _quitButton: {fileID: 1446897157}
   _encyclopediaButton: {fileID: 173852793}
   _guideButton: {fileID: 732144783}
+  _languageButton: {fileID: 722144522}
+  _languageButtonText: {fileID: 2044634534}
   _startingSlashSlotView: {fileID: 149574789}
   _startingDrawSlotView: {fileID: 242760095}
   _startingSkillPickerUI: {fileID: 94161989}
@@ -6219,6 +6519,7 @@ RectTransform:
   - {fileID: 1446897160}
   - {fileID: 173852796}
   - {fileID: 732144786}
+  - {fileID: 722144519}
   - {fileID: 1774311401}
   - {fileID: 94161990}
   - {fileID: 1119596757}
@@ -6533,6 +6834,7 @@ GameObject:
   - component: {fileID: 1846030797}
   - component: {fileID: 1846030798}
   - component: {fileID: 1846030799}
+  - component: {fileID: 1846030800}
   m_Layer: 0
   m_Name: HeaderTitle
   m_TagString: Untagged
@@ -6601,6 +6903,21 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "CH\u1ECCN TH\u1EBA K\u1EF8 N\u0102NG KH\u1EDEI \u0110\u1EA6U"
+--- !u!114 &1846030800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846030796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 1846030799}
+  _englishText: SELECT STARTING SKILL CARD
+  _vietnameseText: "CH\u1ECCN TH\u1EBA K\u1EF8 N\u0102NG KH\u1EDEI \u0110\u1EA6U"
 --- !u!1 &1851792112
 GameObject:
   m_ObjectHideFlags: 0
@@ -6612,6 +6929,7 @@ GameObject:
   - component: {fileID: 1851792113}
   - component: {fileID: 1851792115}
   - component: {fileID: 1851792114}
+  - component: {fileID: 1851792116}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -6680,6 +6998,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1851792112}
   m_CullTransparentMesh: 1
+--- !u!114 &1851792116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851792112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 1851792114}
+  _englishText: GUIDE
+  _vietnameseText: "H\u01AF\u1EDANG D\u1EAAN"
 --- !u!1 &1861090858
 GameObject:
   m_ObjectHideFlags: 0
@@ -6932,6 +7265,7 @@ GameObject:
   - component: {fileID: 1980465411}
   - component: {fileID: 1980465410}
   - component: {fileID: 1980465409}
+  - component: {fileID: 1980465412}
   m_Layer: 0
   m_Name: SlashSlotLabel
   m_TagString: Untagged
@@ -7022,6 +7356,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1980465407}
   m_CullTransparentMesh: 1
+--- !u!114 &1980465412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980465407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 1980465410}
+  _englishText: STARTING SLASH CARD
+  _vietnameseText: "TH\u1EBA K\u1EF8 N\u0102NG CH\xC9M KH\u1EDEI \u0110\u1EA6U"
 --- !u!1 &2013426286
 GameObject:
   m_ObjectHideFlags: 0
@@ -7148,6 +7497,85 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2013426286}
   m_CullTransparentMesh: 1
+--- !u!1 &2044634533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2044634536}
+  - component: {fileID: 2044634535}
+  - component: {fileID: 2044634534}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2044634534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044634533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.97, b: 0.9, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'LANGUAGE: EN'
+--- !u!222 &2044634535
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044634533}
+  m_CullTransparentMesh: 1
+--- !u!224 &2044634536
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044634533}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 722144519}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2069795810
 GameObject:
   m_ObjectHideFlags: 0
@@ -7160,6 +7588,7 @@ GameObject:
   - component: {fileID: 2069795814}
   - component: {fileID: 2069795813}
   - component: {fileID: 2069795812}
+  - component: {fileID: 2069795815}
   m_Layer: 0
   m_Name: SlashSectionHeader
   m_TagString: Untagged
@@ -7250,6 +7679,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2069795810}
   m_CullTransparentMesh: 1
+--- !u!114 &2069795815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069795810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 2069795813}
+  _englishText: "\u25B8 SLASH SKILL CARDS (Lv.1 \u2192 Lv.5)"
+  _vietnameseText: "\u25B8 TH\u1EBA K\u1EF8 N\u0102NG CH\xC9M (C\u1EA5p 1 \u2192 C\u1EA5p 5)"
 --- !u!1 &2085151051
 GameObject:
   m_ObjectHideFlags: 0
@@ -7336,6 +7780,7 @@ GameObject:
   - component: {fileID: 2090573073}
   - component: {fileID: 2090573075}
   - component: {fileID: 2090573074}
+  - component: {fileID: 2090573076}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7404,6 +7849,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2090573072}
   m_CullTransparentMesh: 1
+--- !u!114 &2090573076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090573072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 2090573074}
+  _englishText: ENCYCLOPEDIA
+  _vietnameseText: "TRA C\u1EE8U"
 --- !u!1 &2097443167
 GameObject:
   m_ObjectHideFlags: 0
@@ -7415,6 +7875,7 @@ GameObject:
   - component: {fileID: 2097443168}
   - component: {fileID: 2097443170}
   - component: {fileID: 2097443169}
+  - component: {fileID: 2097443171}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -7483,6 +7944,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2097443167}
   m_CullTransparentMesh: 1
+--- !u!114 &2097443171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097443167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1398bb15787d6c43ae791d4fc79de41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Core.Localization.LocalizedText
+  _targetText: {fileID: 2097443169}
+  _englishText: START
+  _vietnameseText: "B\u1EAET \u0110\u1EA6U"
 --- !u!1 &2113967532
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using System;
 using Swiping.Buffs;
+using Swiping.Core.Localization;
 using Swiping.Enemies;
 using UnityEngine;
 using UnityEngine.UI;
@@ -117,7 +118,7 @@ namespace Swiping.UI.Encyclopedia
             // Bước 3: Gán tên kẻ địch và mô tả cơ chế chiến đấu
             _titleText.text = enemy.EnemyName;
             _descriptionText.text = string.IsNullOrWhiteSpace(enemy.CombatMechanicDescription)
-                ? "Chưa có mô tả cơ chế chiến đấu."
+                ? LocalizationService.Get("No combat mechanic description.", "Chưa có mô tả cơ chế chiến đấu.")
                 : enemy.CombatMechanicDescription;
 
             // Bước 4: Cập nhật lại bố cục và cuộn khung mô tả về đầu

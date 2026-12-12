@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "Nh\xE3n Quan Chu\u1EA9n X\xE1c"
   _description: "+8% T\u1EC9 l\u1EC7 ch\xED m\u1EA1ng (tr\u1EA7n 100%)"
   _icon: {fileID: -4453743730957399991, guid: 86bb96eb7871dea42ab3523a296a3b3c, type: 3}
+  _titleEn: Precision Eye
+  _descriptionEn: +8% Crit Chance (cap 100%)
   _statType: 5
   _fixedBonus: 0.08
   _bonusCurrentHpIfMaxHp: 0

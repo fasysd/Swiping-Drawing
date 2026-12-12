@@ -20,3 +20,4 @@ MonoBehaviour:
   _faceset: {fileID: -7527145504033472756, guid: 4c69a08487384214d8c44983588aeccd, type: 3}
   _isBoss: 0
   _combatMechanicDescription: "Qu\xE1i \u0111\xE1nh xa. Gi\u1EEF kho\u1EA3ng c\xE1ch an to\xE0n v\xE0 li\xEAn t\u1EE5c b\u1EAFn \u0111\u1EA1n n\u0103ng l\u01B0\u1EE3ng v\u1EC1 ph\xEDa v\u1ECB tr\xED ng\u01B0\u1EDDi ch\u01A1i."
+  _combatMechanicDescriptionEn: Ranged monster. Keeps a safe distance and continuously fires energy projectiles toward the player's position.

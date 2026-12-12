@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "Tinh Tr\u1EADn H\u1EE7y Di\u1EC7t"
   _description: "V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y 8 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 150% T\u1EA5n c\xF4ng (+18.75%/level) trong ph\u1EA1m vi l\u1EDBn, \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 337.5% T\u1EA5n c\xF4ng (+33.75%/level). K\u1EBB \u0111\u1ECBch nh\u1EADn b\u1EA5t k\u1EF3 \u0111\xF2n n\xE0o \u0111\u1EC1u b\u1ECB cho\xE1ng 0.15s. Khi k\u1EBFt th\xFAc s\u1EBD h\u1ED3i 10% M\xE1u t\u1ED1i \u0111a (CD 14s)"
   _icon: {fileID: -3359425586960486396, guid: 154fdb79783ef834e85718a0d7c7c9fc, type: 3}
+  _titleEn: Astral Starfall
+  _descriptionEn: "Draw Star (\u2605): Deals 8 hits of 150% ATK (+18.75%/level) in a large area; final hit deals an extra 337.5% ATK (+33.75%/level). Every hit stuns for 0.15s and heals 10% Max HP upon completion. (CD 14s)"
   _targetSkill: {fileID: 11400000, guid: e65e582f255ebff4ba425c6ab83c1a2a, type: 2}
   _maxStacks: 5
   _levelDescriptions:
@@ -24,3 +26,9 @@ MonoBehaviour:
   - "[C\u1EA5p 3] V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y t\u1ED1i \u0111a 8 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 187.5% T\u1EA5n c\xF4ng, \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 405% T\u1EA5n c\xF4ng. M\u1ED7i \u0111\xF2n l\xE0m cho\xE1ng 0.15s v\xE0 h\u1ED3i 10% M\xE1u t\u1ED1i \u0111a khi k\u1EBFt th\xFAc. (H\u1ED3i chi\xEAu: 14s)"
   - "[C\u1EA5p 4] V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y t\u1ED1i \u0111a 8 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 206.25% T\u1EA5n c\xF4ng, \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 438.75% T\u1EA5n c\xF4ng. M\u1ED7i \u0111\xF2n l\xE0m cho\xE1ng 0.15s v\xE0 h\u1ED3i 10% M\xE1u t\u1ED1i \u0111a khi k\u1EBFt th\xFAc. (H\u1ED3i chi\xEAu: 14s)"
   - "[C\u1EA5p 5] V\u1EBD Ng\xF4i Sao (\u2605): G\xE2y t\u1ED1i \u0111a 8 l\u1EA7n s\xE1t th\u01B0\u01A1ng b\u1EB1ng 225% T\u1EA5n c\xF4ng, \u0111\xF2n cu\u1ED1i g\xE2y th\xEAm 472.5% T\u1EA5n c\xF4ng. M\u1ED7i \u0111\xF2n l\xE0m cho\xE1ng 0.15s v\xE0 h\u1ED3i 10% M\xE1u t\u1ED1i \u0111a khi k\u1EBFt th\xFAc. (H\u1ED3i chi\xEAu: 14s)"
+  _levelDescriptionsEn:
+  - "[Lv.1] Draw Star (\u2605): Deals up to 8 hits of 150% ATK; final hit deals an extra 337.5% ATK. Each hit stuns for 0.15s and heals 10% Max HP on completion. (Cooldown: 14s)"
+  - "[Lv.2] Draw Star (\u2605): Deals up to 8 hits of 168.75% ATK; final hit deals an extra 371.25% ATK. Each hit stuns for 0.15s and heals 10% Max HP on completion. (Cooldown: 14s)"
+  - "[Lv.3] Draw Star (\u2605): Deals up to 8 hits of 187.5% ATK; final hit deals an extra 405% ATK. Each hit stuns for 0.15s and heals 10% Max HP on completion. (Cooldown: 14s)"
+  - "[Lv.4] Draw Star (\u2605): Deals up to 8 hits of 206.25% ATK; final hit deals an extra 438.75% ATK. Each hit stuns for 0.15s and heals 10% Max HP on completion. (Cooldown: 14s)"
+  - "[Lv.5] Draw Star (\u2605): Deals up to 8 hits of 225% ATK; final hit deals an extra 472.5% ATK. Each hit stuns for 0.15s and heals 10% Max HP on completion. (Cooldown: 14s)"

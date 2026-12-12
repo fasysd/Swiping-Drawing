@@ -1,3 +1,4 @@
+using Swiping.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +12,29 @@ namespace Swiping.UI.MainMenu
         [SerializeField] private ScrollRect _guideScrollRect;
         [SerializeField] private Button _closeButton;
 
-        [Header("Nội dung Hướng dẫn")]
+        [Header("Nội dung Hướng dẫn (English)")]
+        [SerializeField] [TextArea(12, 30)] private string _guideContentEn =
+            "=== GAMEPLAY GUIDE ===\n\n" +
+            "1. BASIC CONTROLS\n" +
+            "- Move: Press W / A / S / D or Arrow keys for 8-directional movement.\n" +
+            "- Pause: Press Esc to open or close the pause menu.\n\n" +
+            "2. SLASH MECHANIC\n" +
+            "- Hold Left Mouse Button and swipe in any direction to perform melee slashes.\n" +
+            "- Double-click Left Mouse Button to toggle Auto-Slash mode.\n" +
+            "- Unlocking Slash Skill Cards grants a chance to trigger bonus skill effects on hit or on enemy kill.\n\n" +
+            "3. DRAW SKILL MECHANIC\n" +
+            "- Hold Right Mouse Button to slow time (Bullet Time) and draw a gesture shape on screen.\n" +
+            "- Available shapes: Circle (O), Triangle (Δ), Z-Shape (Z), Star (★), and Ampersand (&).\n" +
+            "- Drawing consumes Ink based on stroke length; failed gestures refund 50% of the Ink spent.\n\n" +
+            "4. UPGRADE CARDS & LEVELING\n" +
+            "- Leveling up or defeating Bosses grants Buff Card picks.\n" +
+            "- Press Tab or E when you have pending picks to choose 1 of 3 cards (Stat, Slash Skill, Draw Skill, or Utility).\n" +
+            "- Reaching 8 unspent picks automatically opens the card selection screen.\n\n" +
+            "5. MAIN MENU PREPARATION\n" +
+            "- Click the 2 card slots on the right to choose 1 starting Slash Card and 1 starting Draw Card (at Lv.1), or abandon them.\n" +
+            "- Open the Encyclopedia to inspect all cards by level and view enemy/Boss combat mechanics.";
+
+        [Header("Nội dung Hướng dẫn (Tiếng Việt)")]
         [SerializeField] [TextArea(12, 30)] private string _guideContent =
             "=== HƯỚNG DẪN CHƠI GAME ===\n\n" +
             "1. ĐIỀU KHIỂN CƠ BẢN\n" +
@@ -69,11 +92,15 @@ namespace Swiping.UI.MainMenu
 
         public void Open()
         {
-            // Bước 1: Hiển thị hộp thoại và gán nội dung văn bản hướng dẫn
+            // Bước 1: Hiển thị hộp thoại và gán nội dung văn bản hướng dẫn theo ngôn ngữ hiện tại
             _panelRoot.SetActive(true);
-            _guideBodyText.text = string.IsNullOrEmpty(_guideContent)
-                ? "Chưa có nội dung hướng dẫn."
+            string selectedGuide = LocalizationService.CurrentLanguage == GameLanguage.English && !string.IsNullOrWhiteSpace(_guideContentEn)
+                ? _guideContentEn
                 : _guideContent;
+
+            _guideBodyText.text = string.IsNullOrEmpty(selectedGuide)
+                ? LocalizationService.Get("No guide content available.", "Chưa có nội dung hướng dẫn.")
+                : selectedGuide;
 
             // Bước 2: Tính lại kích thước Content và đưa thanh cuộn về đầu
             if (_guideScrollRect.content != null)

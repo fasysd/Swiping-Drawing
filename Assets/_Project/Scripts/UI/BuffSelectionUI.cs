@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Swiping.Buffs;
 using Swiping.Core;
+using Swiping.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -437,17 +438,21 @@ namespace Swiping.UI
 
         private void UpdateStatusTexts(int pendingPicks, int remainingRerolls, bool canClose)
         {
-            // Bước 1: Cập nhật text số lượt chọn, nút Làm mới và hướng dẫn nút Đóng
-            _pendingCountText.text = $"Lượt chọn thẻ còn lại: {pendingPicks}";
-            _rerollButtonText.text = $"Làm mới ({remainingRerolls})";
+            // Bước 1: Cập nhật text số lượt chọn, nút Làm mới và hướng dẫn nút Đóng theo ngôn ngữ
+            _pendingCountText.text = LocalizationService.Get(
+                $"Remaining Picks: {pendingPicks}",
+                $"Lượt chọn thẻ còn lại: {pendingPicks}");
+            _rerollButtonText.text = LocalizationService.Get(
+                $"Reroll ({remainingRerolls})",
+                $"Làm mới ({remainingRerolls})");
 
             if (_closeHintText != null)
             {
                 _closeHintText.text = canClose
-                    ? "Có thể đóng"
+                    ? LocalizationService.Get("Ready to close", "Có thể đóng")
                     : (pendingPicks >= 8
-                        ? "Đang ép mở (>=8 lượt): chọn đến khi còn < 8 lượt"
-                        : "Chọn ít nhất 1 thẻ để mở khóa nút Đóng");
+                        ? LocalizationService.Get("Forced open (>=8 picks): pick until < 8 remain", "Đang ép mở (>=8 lượt): chọn đến khi còn < 8 lượt")
+                        : LocalizationService.Get("Pick at least 1 card to unlock Close", "Chọn ít nhất 1 thẻ để mở khóa nút Đóng"));
             }
 
             if (!_isAnimating)

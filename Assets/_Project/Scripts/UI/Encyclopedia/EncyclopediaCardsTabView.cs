@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Swiping.Buffs;
+using Swiping.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,8 +22,10 @@ namespace Swiping.UI.Encyclopedia
         [SerializeField] private CardDisplayView _cardPrefab;
         [SerializeField] private EncyclopediaSkillRowView _skillRowPrefab;
 
+        private readonly List<CardDisplayView> _spawnedStaticCards = new List<CardDisplayView>();
         private readonly List<EncyclopediaSkillRowView> _spawnedSkillRows = new List<EncyclopediaSkillRowView>();
         private bool _isBuilt;
+        private GameLanguage _builtLanguage;
 
         private void Awake()
         {
@@ -40,13 +43,20 @@ namespace Swiping.UI.Encyclopedia
 
         public void BuildIfNeeded(EncyclopediaDatabaseSO database)
         {
-            // Bước 1: Chỉ khởi tạo danh sách thẻ một lần duy nhất để tối ưu hiệu năng khi chuyển Tab
-            if (_isBuilt || database == null || database.BuffCardTheme == null)
+            // Bước 1: Nếu đã dựng nhưng ngôn ngữ đã thay đổi thì xóa thẻ cũ để dựng lại theo ngôn ngữ mới
+            if (_isBuilt && _builtLanguage == LocalizationService.CurrentLanguage)
             {
                 return;
             }
 
+            if (database == null || database.BuffCardTheme == null)
+            {
+                return;
+            }
+
+            ClearSpawned();
             _isBuilt = true;
+            _builtLanguage = LocalizationService.CurrentLanguage;
             IReadOnlyList<BuffCardSO> allCards = database.BuffCards;
             BuffCardThemeSO theme = database.BuffCardTheme;
 
@@ -109,6 +119,30 @@ namespace Swiping.UI.Encyclopedia
             cardView.BindBuffCard(card, theme, displayLevel: 0);
             cardView.SetClickCallback(null);
             cardView.SetSelectedHighlight(false);
+            _spawnedStaticCards.Add(cardView);
+        }
+
+        private void ClearSpawned()
+        {
+            for (int i = 0; i < _spawnedStaticCards.Count; i++)
+            {
+                if (_spawnedStaticCards[i] != null)
+                {
+                    Destroy(_spawnedStaticCards[i].gameObject);
+                }
+            }
+
+            _spawnedStaticCards.Clear();
+
+            for (int i = 0; i < _spawnedSkillRows.Count; i++)
+            {
+                if (_spawnedSkillRows[i] != null)
+                {
+                    Destroy(_spawnedSkillRows[i].gameObject);
+                }
+            }
+
+            _spawnedSkillRows.Clear();
         }
 
         private void SpawnSkillRow(BuffCardSO card, BuffCardThemeSO theme, RectTransform container)

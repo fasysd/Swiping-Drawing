@@ -20,3 +20,4 @@ MonoBehaviour:
   _faceset: {fileID: -7527145504033472756, guid: c5e444899aa14114583caa40a84bb47c, type: 3}
   _isBoss: 1
   _combatMechanicDescription: "Boss kh\u1ED5ng l\u1ED3 v\u1EDBi k\u1EF9 n\u0103ng Nh\u1EA3y D\u1EADp \u0110\u1EA5t: li\xEAn t\u1EE5c nh\u1EA3y v\u1ECDt theo qu\u1EF9 \u0111\u1EA1o v\xF2ng cung v\u1EC1 ph\xEDa ng\u01B0\u1EDDi ch\u01A1i, khi ti\u1EBFp \u0111\u1EA5t t\u1EA1o s\xF3ng ch\u1EA5n \u0111\u1ED9ng di\u1EC7n r\u1ED9ng g\xE2y 150% T\u1EA5n c\xF4ng k\xE8m Cho\xE1ng."
+  _combatMechanicDescriptionEn: 'Colossal Boss with Jump Slam: leaps in a high arc toward the player and slams down to create a shockwave dealing 150% ATK plus Stun.'

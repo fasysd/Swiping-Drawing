@@ -20,3 +20,4 @@ MonoBehaviour:
   _faceset: {fileID: -7527145504033472756, guid: a7af4d700f3ae0540933fdb2164257eb, type: 3}
   _isBoss: 1
   _combatMechanicDescription: "Boss truy \u0111u\u1ED5i b\u1EC1n b\u1EC9. Khi \xE1p s\xE1t \u0111\u1EE7 g\u1EA7n s\u1EBD d\u1EEBng l\u1EA1i v\u1EADn l\u1EF1c r\u1ED3i tung Ti\u1EBFng G\u1EA7m Di\u1EC7n R\u1ED9ng g\xE2y 160% T\u1EA5n c\xF4ng v\xE0 L\xE0m ch\u1EADm m\u1EA1nh t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n c\u1EE7a ng\u01B0\u1EDDi ch\u01A1i."
+  _combatMechanicDescriptionEn: Relentless pursuing Boss. When close enough, pauses to charge and unleashes an AoE Roar dealing 160% ATK and heavily Slowing the player.

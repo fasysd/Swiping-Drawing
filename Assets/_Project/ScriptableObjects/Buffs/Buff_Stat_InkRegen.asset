@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "D\xF2ng M\u1EF1c Tu\xF4n Tr\xE0o"
   _description: "+4.5 H\u1ED3i m\u1EF1c / gi\xE2y"
   _icon: {fileID: 3994420473839645271, guid: 1f186e7aac5052645a4ddd53117a19ba, type: 3}
+  _titleEn: Overflowing Ink
+  _descriptionEn: +4.5 Ink Regen / sec
   _statType: 8
   _fixedBonus: 4.5
   _bonusCurrentHpIfMaxHp: 0

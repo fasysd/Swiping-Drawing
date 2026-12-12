@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "V\u1EC7t L\u1EEDa Ch\xE9m"
   _description: "Khi ch\xE9m t\u1EA1o ra c\xE1c v\xF9ng l\u1EEDa thi\xEAu \u0111\u1ED1t k\u1EBB \u0111\u1ECBch m\u1ED7i 0.25s."
   _icon: {fileID: -1078673925296097656, guid: 6ec345dc5718ec8488466095040da3a9, type: 3}
+  _titleEn: Blazing Trail Slash
+  _descriptionEn: Slashing leaves behind fire zones that burn enemies every 0.25s.
   _targetSkill: {fileID: 11400000, guid: 8913e0faaf5c1df4eb9dce3dbdd88bdb, type: 2}
   _maxStacks: 5
   _levelDescriptions:
@@ -24,3 +26,9 @@ MonoBehaviour:
   - "[C\u1EA5p 3] Khi h\u1EA1 g\u1EE5c k\u1EBB \u0111\u1ECBch c\xF3 35% k\xEDch ho\u1EA1t tr\u1EA1ng th\xE1i trong 3s: c\xE1c \u0111\xF2n ch\xE9m t\u1EA1o v\xF9ng l\u1EEDa t\u1ED3n t\u1EA1i 5s, thi\xEAu \u0111\u1ED1t g\xE2y 75% T\u1EA5n c\xF4ng m\u1ED7i 0.25s."
   - "[C\u1EA5p 4] Khi h\u1EA1 g\u1EE5c k\u1EBB \u0111\u1ECBch c\xF3 35% k\xEDch ho\u1EA1t tr\u1EA1ng th\xE1i trong 3s: c\xE1c \u0111\xF2n ch\xE9m t\u1EA1o v\xF9ng l\u1EEDa t\u1ED3n t\u1EA1i 5s, thi\xEAu \u0111\u1ED1t g\xE2y 84.375% T\u1EA5n c\xF4ng m\u1ED7i 0.25s."
   - "[C\u1EA5p 5] Khi h\u1EA1 g\u1EE5c k\u1EBB \u0111\u1ECBch c\xF3 35% k\xEDch ho\u1EA1t tr\u1EA1ng th\xE1i trong 3s: c\xE1c \u0111\xF2n ch\xE9m t\u1EA1o v\xF9ng l\u1EEDa t\u1ED3n t\u1EA1i 5s, thi\xEAu \u0111\u1ED1t g\xE2y 93.75% T\u1EA5n c\xF4ng m\u1ED7i 0.25s."
+  _levelDescriptionsEn:
+  - '[Lv.1] Killing an enemy has a 35% chance to activate for 3s: slashes leave 5s fire zones burning for 56.25% ATK every 0.25s.'
+  - '[Lv.2] Killing an enemy has a 35% chance to activate for 3s: slashes leave 5s fire zones burning for 65.625% ATK every 0.25s.'
+  - '[Lv.3] Killing an enemy has a 35% chance to activate for 3s: slashes leave 5s fire zones burning for 75% ATK every 0.25s.'
+  - '[Lv.4] Killing an enemy has a 35% chance to activate for 3s: slashes leave 5s fire zones burning for 84.375% ATK every 0.25s.'
+  - '[Lv.5] Killing an enemy has a 35% chance to activate for 3s: slashes leave 5s fire zones burning for 93.75% ATK every 0.25s.'

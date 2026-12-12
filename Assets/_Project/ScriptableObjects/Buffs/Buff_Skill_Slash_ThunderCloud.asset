@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "M\xE2y S\u1EA5m Truy \u0110u\u1ED5i"
   _description: "Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o \u0111\xE1m m\xE2y \u0111i\u1EC7n \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch v\xE0 gi\u1EADt s\xE9t."
   _icon: {fileID: -9114731017679798604, guid: 0ac18d34ccace9e448ca07d3937a7d83, type: 3}
+  _titleEn: Chasing Thundercloud
+  _descriptionEn: Slashing hits have a 15% chance to summon a thundercloud that chases and zaps enemies.
   _targetSkill: {fileID: 11400000, guid: 9e1ea4ca7190f67429e781622b5c21c2, type: 2}
   _maxStacks: 5
   _levelDescriptions:
@@ -24,3 +26,9 @@ MonoBehaviour:
   - "[C\u1EA5p 3] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 187.5% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
   - "[C\u1EA5p 4] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 206.25% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
   - "[C\u1EA5p 5] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m c\u01B0\u1EDDng h\xF3a \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 4.2s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 17 l\u1EA7n g\xE2y 180% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  _levelDescriptionsEn:
+  - '[Lv.1] Slash hits have a 15% chance to summon a 2.1s thundercloud that chases enemies, zapping up to 7 times for 150% ATK every 0.2s. (CD: 2s)'
+  - '[Lv.2] Slash hits have a 15% chance to summon a 2.1s thundercloud that chases enemies, zapping up to 7 times for 168.75% ATK every 0.2s. (CD: 2s)'
+  - '[Lv.3] Slash hits have a 15% chance to summon a 2.1s thundercloud that chases enemies, zapping up to 7 times for 187.5% ATK every 0.2s. (CD: 2s)'
+  - '[Lv.4] Slash hits have a 15% chance to summon a 2.1s thundercloud that chases enemies, zapping up to 7 times for 206.25% ATK every 0.2s. (CD: 2s)'
+  - '[Lv.5] Slash hits have a 15% chance to summon an empowered 4.2s thundercloud that chases enemies, zapping up to 17 times for 225% ATK every 0.2s. (CD: 2s)'

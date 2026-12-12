@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "\u0110\xF2n Ch\xED M\u1EA1ng N\u1EB7ng"
   _description: "+20% S\xE1t th\u01B0\u01A1ng ch\xED m\u1EA1ng"
   _icon: {fileID: 1207029148316551691, guid: 44c9e7af13d2b7d4aa2b33db2099be3a, type: 3}
+  _titleEn: Heavy Critical Strike
+  _descriptionEn: +20% Crit Damage
   _statType: 6
   _fixedBonus: 0.2
   _bonusCurrentHpIfMaxHp: 0

@@ -1,4 +1,5 @@
 using Swiping.Buffs;
+using Swiping.Core.Localization;
 using Swiping.Player;
 using Swiping.UI.Encyclopedia;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace Swiping.UI.MainMenu
         [SerializeField] private Button _quitButton;
         [SerializeField] private Button _encyclopediaButton;
         [SerializeField] private Button _guideButton;
+        [SerializeField] private Button _languageButton;
+        [SerializeField] private Text _languageButtonText;
 
         [Header("Starting Skill Slots")]
         [SerializeField] private CardDisplayView _startingSlashSlotView;
@@ -34,6 +37,7 @@ namespace Swiping.UI.MainMenu
             // Bước 1: Kiểm tra đầy đủ tham chiếu dữ liệu, nút bấm và popup từ Inspector
             if (_startingLoadout == null || _encyclopediaDatabase == null
                 || _startButton == null || _quitButton == null || _encyclopediaButton == null || _guideButton == null
+                || _languageButton == null || _languageButtonText == null
                 || _startingSlashSlotView == null || _startingDrawSlotView == null
                 || _startingSkillPickerUI == null || _encyclopediaUI == null || _guidePopupUI == null)
             {
@@ -53,12 +57,15 @@ namespace Swiping.UI.MainMenu
             _quitButton.onClick.AddListener(HandleQuitClicked);
             _encyclopediaButton.onClick.AddListener(HandleEncyclopediaClicked);
             _guideButton.onClick.AddListener(HandleGuideClicked);
+            _languageButton.onClick.AddListener(HandleLanguageClicked);
+            LocalizationService.OnLanguageChanged += HandleLanguageChanged;
 
             // Bước 2: Gán sự kiện click lên 2 ô thẻ khởi đầu để mở popup chọn thẻ
             _startingSlashSlotView.SetClickCallback(HandleSlashSlotClicked);
             _startingDrawSlotView.SetClickCallback(HandleDrawSlotClicked);
 
-            // Bước 3: Cập nhật hiển thị 2 ô thẻ khởi đầu ngay khi kích hoạt MainMenu
+            // Bước 3: Cập nhật hiển thị nút ngôn ngữ và 2 ô thẻ khởi đầu ngay khi kích hoạt MainMenu
+            RefreshLanguageButtonLabel();
             RefreshStartingSkillSlots();
         }
 
@@ -85,6 +92,13 @@ namespace Swiping.UI.MainMenu
                 _guideButton.onClick.RemoveListener(HandleGuideClicked);
             }
 
+            if (_languageButton != null)
+            {
+                _languageButton.onClick.RemoveListener(HandleLanguageClicked);
+            }
+
+            LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
+
             if (_startingSlashSlotView != null)
             {
                 _startingSlashSlotView.SetClickCallback(null);
@@ -107,6 +121,7 @@ namespace Swiping.UI.MainMenu
             }
 
             // Bước 2: Cập nhật hiển thị ô Thẻ Kỹ năng Chém khởi đầu
+            string changeOrAbandonHint = LocalizationService.Get("Click to change or abandon", "Bấm để đổi hoặc từ bỏ");
             SlashSkillBuffCardSO selectedSlash = _startingLoadout.SelectedSlashCard;
             if (selectedSlash != null)
             {
@@ -114,14 +129,16 @@ namespace Swiping.UI.MainMenu
                     selectedSlash,
                     theme,
                     displayLevel: 1,
-                    footerHint: "Bấm để đổi hoặc từ bỏ");
+                    footerHint: changeOrAbandonHint);
             }
             else
             {
                 _startingSlashSlotView.BindEmptySlot(
                     theme.CardBackSprite,
-                    "Chưa chọn thẻ Chém",
-                    "Không mang thẻ kỹ năng Chém khi bắt đầu.\n\n<color=#FFE07D>Bấm vào đây để chọn thẻ</color>");
+                    LocalizationService.Get("No Slash Card", "Chưa chọn thẻ Chém"),
+                    LocalizationService.Get(
+                        "No starting Slash skill equipped.\n\n<color=#FFE07D>Click here to select a card</color>",
+                        "Không mang thẻ kỹ năng Chém khi bắt đầu.\n\n<color=#FFE07D>Bấm vào đây để chọn thẻ</color>"));
             }
 
             // Bước 3: Cập nhật hiển thị ô Thẻ Kỹ năng Vẽ khởi đầu
@@ -132,15 +149,36 @@ namespace Swiping.UI.MainMenu
                     selectedDraw,
                     theme,
                     displayLevel: 1,
-                    footerHint: "Bấm để đổi hoặc từ bỏ");
+                    footerHint: changeOrAbandonHint);
             }
             else
             {
                 _startingDrawSlotView.BindEmptySlot(
                     theme.CardBackSprite,
-                    "Chưa chọn thẻ Vẽ",
-                    "Không mang thẻ kỹ năng Vẽ khi bắt đầu.\n\n<color=#FFE07D>Bấm vào đây để chọn thẻ</color>");
+                    LocalizationService.Get("No Draw Card", "Chưa chọn thẻ Vẽ"),
+                    LocalizationService.Get(
+                        "No starting Draw skill equipped.\n\n<color=#FFE07D>Click here to select a card</color>",
+                        "Không mang thẻ kỹ năng Vẽ khi bắt đầu.\n\n<color=#FFE07D>Bấm vào đây để chọn thẻ</color>"));
             }
+        }
+
+        private void RefreshLanguageButtonLabel()
+        {
+            // Bước 1: Hiển thị nhãn ngôn ngữ hiện tại trên nút chuyển ngôn ngữ
+            _languageButtonText.text = LocalizationService.Get("LANGUAGE: EN", "NGÔN NGỮ: VI");
+        }
+
+        private void HandleLanguageClicked()
+        {
+            // Bước 1: Chuyển luân phiên Tiếng Anh -> Tiếng Việt -> Tiếng Anh
+            LocalizationService.ToggleNextLanguage();
+        }
+
+        private void HandleLanguageChanged(GameLanguage _)
+        {
+            // Bước 1: Đồng bộ lại nhãn nút ngôn ngữ và nội dung 2 ô thẻ khởi đầu
+            RefreshLanguageButtonLabel();
+            RefreshStartingSkillSlots();
         }
 
         private void HandleSlashSlotClicked()

@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: "N\xE9t Ch\xE9m S\u1EAFc B\xE9n"
   _description: "+12 T\u1EA5n c\xF4ng (ATK)"
   _icon: {fileID: -498896643691289192, guid: 372c23bc051d00b45ad130c5b80f6313, type: 3}
+  _titleEn: Sharp Slash Stroke
+  _descriptionEn: +12 Attack (ATK)
   _statType: 4
   _fixedBonus: 12
   _bonusCurrentHpIfMaxHp: 0

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Swiping.Buffs;
+using Swiping.Core.Localization;
 using Swiping.UI.Encyclopedia;
 using UnityEngine;
 using UnityEngine.UI;
@@ -74,7 +75,7 @@ namespace Swiping.UI.MainMenu
         {
             // Bước 1: Lấy danh sách thẻ Kỹ năng Chém từ cơ sở dữ liệu
             List<SlashSkillBuffCardSO> slashCards = _database.GetSlashSkillCards();
-            _headerTitleText.text = "CHỌN THẺ KỸ NĂNG CHÉM KHỞI ĐẦU";
+            _headerTitleText.text = LocalizationService.Get("SELECT STARTING SLASH CARD", "CHỌN THẺ KỸ NĂNG CHÉM KHỞI ĐẦU");
             _onAbandonAction = () =>
             {
                 onPicked?.Invoke(null);
@@ -93,7 +94,7 @@ namespace Swiping.UI.MainMenu
         {
             // Bước 1: Lấy danh sách thẻ Kỹ năng Vẽ từ cơ sở dữ liệu
             List<SkillBuffCardSO> drawCards = _database.GetDrawSkillCards();
-            _headerTitleText.text = "CHỌN THẺ KỸ NĂNG VẼ KHỞI ĐẦU";
+            _headerTitleText.text = LocalizationService.Get("SELECT STARTING DRAW CARD", "CHỌN THẺ KỸ NĂNG VẼ KHỞI ĐẦU");
             _onAbandonAction = () =>
             {
                 onPicked?.Invoke(null);
@@ -147,7 +148,9 @@ namespace Swiping.UI.MainMenu
                     card,
                     theme,
                     displayLevel: 1,
-                    footerHint: isSelected ? "Đang được chọn" : "Bấm để chọn làm thẻ khởi đầu");
+                    footerHint: isSelected
+                        ? LocalizationService.Get("Currently selected", "Đang được chọn")
+                        : LocalizationService.Get("Click to select as starting card", "Bấm để chọn làm thẻ khởi đầu"));
                 view.SetSelectedHighlight(isSelected);
                 view.SetClickCallback(() => onCardClicked?.Invoke(card));
                 _spawnedCards.Add(view);

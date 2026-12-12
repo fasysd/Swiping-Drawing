@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Swiping.Buffs;
 using Swiping.Core;
+using Swiping.Core.Localization;
 using Swiping.Drawing;
 using Swiping.Player;
 using Swiping.Skills;
@@ -247,15 +248,17 @@ namespace Swiping.UI
 
             int mins = Mathf.FloorToInt(elapsedSeconds / 60f);
             int secs = Mathf.FloorToInt(elapsedSeconds % 60f);
-            _matchInfoText.text = $"Thời gian: {mins:00}:{secs:00}   |   Cấp độ: {_playerExperience.Level}   |   Tiêu diệt: {kills}";
+            _matchInfoText.text = LocalizationService.Get(
+                $"Time: {mins:00}:{secs:00}   |   Level: {_playerExperience.Level}   |   Kills: {kills}",
+                $"Thời gian: {mins:00}:{secs:00}   |   Cấp độ: {_playerExperience.Level}   |   Tiêu diệt: {kills}");
         }
 
         private void HandlePendingPicksChanged(int pendingPicks, bool isAlert)
         {
             _openBuffButton.interactable = pendingPicks >= 1;
             _pendingPicksText.text = pendingPicks >= 1
-                ? $"Chọn Thẻ Buff ({pendingPicks}) [Tab/E]"
-                : "Chưa có lượt Buff (0)";
+                ? LocalizationService.Get($"Select Buff ({pendingPicks}) [Tab/E]", $"Chọn Thẻ Buff ({pendingPicks}) [Tab/E]")
+                : LocalizationService.Get("No Buff Picks (0)", "Chưa có lượt Buff (0)");
 
             if (!isAlert && _openBuffButtonImage != null)
             {

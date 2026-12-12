@@ -20,3 +20,4 @@ MonoBehaviour:
   _faceset: {fileID: -7527145504033472756, guid: e61a210350846d64798652c6d3ba125a, type: 3}
   _isBoss: 0
   _combatMechanicDescription: "Qu\xE1i c\u1EADn chi\u1EBFn s\u1EDF h\u1EEFu l\u1EDBp v\u1ECF c\u1EE9ng c\xE1p v\u1EDBi gi\xE1p v\xE0 m\xE1u t\u1ED1t. Ti\u1EBFn ch\u1EADm nh\u01B0ng b\u1EC1n b\u1EC9, h\xFAc c\u1EADn chi\u1EBFn khi \xE1p s\xE1t."
+  _combatMechanicDescriptionEn: Armored melee monster with sturdy Armor and HP. Advances steadily and lunges when within melee range.

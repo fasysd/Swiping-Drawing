@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Swiping.Buffs;
 using Swiping.Core;
+using Swiping.Core.Localization;
 using Swiping.Player;
 using Swiping.Skills;
 using Swiping.Skills.Slash;
@@ -148,22 +149,24 @@ namespace Swiping.UI
 
         private void RefreshStatsBreakdown()
         {
-            // Bước 1: Hiển thị cấp độ hiện tại của nhân vật
-            _playerLevelText.text = $"Cấp độ hiện tại: Lv.{_playerExperience.Level}";
+            // Bước 1: Hiển thị cấp độ hiện tại của nhân vật theo ngôn ngữ
+            _playerLevelText.text = LocalizationService.Get(
+                $"Current Level: Lv.{_playerExperience.Level}",
+                $"Cấp độ hiện tại: Lv.{_playerExperience.Level}");
 
             // Bước 2: Xây dựng chuỗi chi tiết cho 11 chỉ số theo định dạng [Tổng] ([Gốc theo cấp] + [Cộng từ thẻ buff])
             StringBuilder sb = new StringBuilder();
-            AppendStatLine(sb, "Máu tối đa (Max HP)", StatType.MaxHP, isPercent: false);
-            AppendStatLine(sb, "Hồi máu / giây", StatType.HPRegen, isPercent: false);
-            AppendStatLine(sb, "Giáp (Armor)", StatType.Armor, isPercent: false);
-            AppendStatLine(sb, "Tốc độ di chuyển", StatType.MoveSpeed, isPercent: false);
-            AppendStatLine(sb, "Tấn công (ATK)", StatType.ATK, isPercent: false);
-            AppendStatLine(sb, "Tỉ lệ chí mạng", StatType.CritChance, isPercent: true);
-            AppendStatLine(sb, "Sát thương chí mạng", StatType.CritDamage, isPercent: true);
-            AppendStatLine(sb, "Mực tối đa (Max Ink)", StatType.MaxInk, isPercent: false);
-            AppendStatLine(sb, "Hồi mực / giây", StatType.InkRegen, isPercent: false);
-            AppendStatLine(sb, "Sức mạnh kỹ năng", StatType.SkillPower, isPercent: true);
-            AppendStatLine(sb, "Giảm hồi chiêu (CDR)", StatType.CooldownReduction, isPercent: true, appendNewLine: false);
+            AppendStatLine(sb, LocalizationService.Get("Max HP", "Máu tối đa (Max HP)"), StatType.MaxHP, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("HP Regen / s", "Hồi máu / giây"), StatType.HPRegen, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Armor", "Giáp (Armor)"), StatType.Armor, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Move Speed", "Tốc độ di chuyển"), StatType.MoveSpeed, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Attack (ATK)", "Tấn công (ATK)"), StatType.ATK, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Crit Chance", "Tỉ lệ chí mạng"), StatType.CritChance, isPercent: true);
+            AppendStatLine(sb, LocalizationService.Get("Crit Damage", "Sát thương chí mạng"), StatType.CritDamage, isPercent: true);
+            AppendStatLine(sb, LocalizationService.Get("Max Ink", "Mực tối đa (Max Ink)"), StatType.MaxInk, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Ink Regen / s", "Hồi mực / giây"), StatType.InkRegen, isPercent: false);
+            AppendStatLine(sb, LocalizationService.Get("Skill Power", "Sức mạnh kỹ năng"), StatType.SkillPower, isPercent: true);
+            AppendStatLine(sb, LocalizationService.Get("Cooldown Reduction (CDR)", "Giảm hồi chiêu (CDR)"), StatType.CooldownReduction, isPercent: true, appendNewLine: false);
 
             _statsBreakdownText.text = sb.ToString();
         }

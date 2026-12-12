@@ -1,3 +1,4 @@
+using Swiping.Core.Localization;
 using Swiping.Skills;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace Swiping.Buffs
         [SerializeField] private DrawSkillDataSO _targetSkill;
         [SerializeField] private int _maxStacks = 5;
         [SerializeField] [TextArea(2, 5)] private string[] _levelDescriptions = new string[5];
+        [SerializeField] [TextArea(2, 5)] private string[] _levelDescriptionsEn = new string[5];
 
         public DrawSkillDataSO TargetSkill => _targetSkill;
         public int MaxStacks => _maxStacks;
@@ -23,7 +25,15 @@ namespace Swiping.Buffs
             int clampedLevel = Mathf.Clamp(level, 1, Mathf.Max(1, _maxStacks));
             int index = clampedLevel - 1;
 
-            // Bước 2: Trả về mô tả tương ứng với cấp độ yêu cầu nếu đã cấu hình, ngược lại dùng mô tả mặc định
+            // Bước 2: Ưu tiên trả về mô tả Tiếng Anh khi đang ở chế độ Tiếng Anh
+            if (LocalizationService.CurrentLanguage == GameLanguage.English
+                && _levelDescriptionsEn != null && index >= 0 && index < _levelDescriptionsEn.Length
+                && !string.IsNullOrWhiteSpace(_levelDescriptionsEn[index]))
+            {
+                return _levelDescriptionsEn[index];
+            }
+
+            // Bước 3: Trả về mô tả Tiếng Việt tương ứng với cấp độ yêu cầu nếu đã cấu hình
             if (_levelDescriptions != null && index >= 0 && index < _levelDescriptions.Length && !string.IsNullOrWhiteSpace(_levelDescriptions[index]))
             {
                 return _levelDescriptions[index];
@@ -64,27 +74,23 @@ namespace Swiping.Buffs
 
             int current = context.SkillExecutor.GetSkillCardCount(_targetSkill);
             int nextLevel = Mathf.Clamp(current + 1, 1, _maxStacks);
-            int index = nextLevel - 1;
 
-            // Bước 2: Trả về mô tả riêng của cấp độ mục tiêu nếu đã cấu hình, ngược lại dùng mô tả mặc định
-            if (_levelDescriptions != null && index >= 0 && index < _levelDescriptions.Length && !string.IsNullOrWhiteSpace(_levelDescriptions[index]))
-            {
-                return _levelDescriptions[index];
-            }
-
-            return base.GetDescription(context);
+            // Bước 2: Trả về mô tả theo cấp độ mục tiêu và đúng ngôn ngữ hiện tại
+            return GetDescriptionForLevel(nextLevel);
         }
 
         public override string GetRuntimeDetailText(BuffContext context)
         {
-            // Bước 1: Hiển thị tiến độ mở khóa / nâng cấp hiện tại (ví dụ: Mới hoặc Lv.2 -> Lv.3)
+            // Bước 1: Hiển thị tiến độ mở khóa / nâng cấp hiện tại theo ngôn ngữ
             if (_targetSkill == null || context.SkillExecutor == null)
             {
                 return string.Empty;
             }
 
             int current = context.SkillExecutor.GetSkillCardCount(_targetSkill);
-            return current == 0 ? $"Mở khóa ({_targetSkill.ShapeLabel})" : $"Nâng cấp Lv.{current} -> Lv.{current + 1}/{_maxStacks}";
+            return current == 0
+                ? LocalizationService.Get($"Unlock ({_targetSkill.ShapeLabel})", $"Mở khóa ({_targetSkill.ShapeLabel})")
+                : LocalizationService.Get($"Upgrade Lv.{current} -> Lv.{current + 1}/{_maxStacks}", $"Nâng cấp Lv.{current} -> Lv.{current + 1}/{_maxStacks}");
         }
     }
 }
