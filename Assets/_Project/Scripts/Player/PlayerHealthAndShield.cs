@@ -105,7 +105,7 @@ namespace Swiping.Player
             {
                 CurrentShield -= absorbed;
                 OnShieldChanged?.Invoke(CurrentShield);
-                TextValueManager.Instance.Show(TextValueType.ShieldDamageBlocked, absorbed, GetTextSpawnPosition());
+                TextValueManager.Instance.ShowShieldDamageBlocked(absorbed, GetTextSpawnPosition());
             }
 
             float overflow = damageTaken - absorbed;
@@ -113,7 +113,7 @@ namespace Swiping.Player
             {
                 CurrentHP = Mathf.Max(0f, CurrentHP - overflow);
                 OnHealthChanged?.Invoke(CurrentHP, MaxHP);
-                TextValueManager.Instance.Show(TextValueType.CharacterDamageReceived, overflow, GetTextSpawnPosition(), payload.IsCritical);
+                TextValueManager.Instance.ShowCharacterDamageReceived(overflow, GetTextSpawnPosition(), payload.IsCritical);
             }
 
             // Bước 4: Kiểm tra điều kiện Game Over nếu máu chạm 0
@@ -174,7 +174,7 @@ namespace Swiping.Player
             OnHealthChanged?.Invoke(CurrentHP, MaxHP);
             if (actualHeal > 0f)
             {
-                TextValueManager.Instance.Show(TextValueType.CharacterHeal, actualHeal, GetTextSpawnPosition());
+                TextValueManager.Instance.ShowCharacterHeal(actualHeal, GetTextSpawnPosition());
             }
         }
 

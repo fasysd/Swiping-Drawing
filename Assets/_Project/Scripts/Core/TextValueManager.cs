@@ -1,27 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Swiping.Core.Localization;
 using TMPro;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Swiping.Core
 {
-    /// <summary>
-    /// Các phân loại giá trị Text hiển thị trên màn hình.
-    /// </summary>
-    public enum TextValueType
-    {
-        CharacterDamageReceived, // Nhân vật nhận sát thương
-        EnemyDamageReceived,     // Quái nhận sát thương
-        CharacterHeal,           // Nhân vật hồi máu
-        EnemyHeal,               // Quái hồi máu
-        ShieldDamageBlocked,     // Sát thương bị chặn bởi khiên
-        StatusKnockback,         // Hiệu ứng đẩy lùi
-        StatusStun,              // Hiệu ứng làm choáng
-        StatusSlow,              // Hiệu ứng làm chậm
-        StatusPull               // Hiệu ứng hút / kéo
-    }
-
     /// <summary>
     /// Cấu hình hiển thị theo loại TextValue: màu chữ và màu viền (bình thường và chí mạng).
     /// </summary>
@@ -69,6 +54,19 @@ namespace Swiping.Core
     [DisallowMultipleComponent]
     public class TextValueManager : MonoBehaviour
     {
+        private enum TextValueType
+        {
+            CharacterDamageReceived,
+            EnemyDamageReceived,
+            CharacterHeal,
+            EnemyHeal,
+            ShieldDamageBlocked,
+            StatusKnockback,
+            StatusStun,
+            StatusSlow,
+            StatusPull
+        }
+
         #region Inspector fields
 
         [Header("Pool")]
@@ -280,32 +278,70 @@ namespace Swiping.Core
 
         #region Public API
 
-        /// <summary>
-        /// Hiển thị TextValue với đầy đủ phân loại loại giá trị và trạng thái chí mạng.
-        /// </summary>
-        /// <param name="type">Loại giá trị (Sát thương nhận vào của char/enemy, hồi máu của char/enemy).</param>
-        /// <param name="value">Giá trị số hiển thị (làm tròn sang int).</param>
-        /// <param name="worldPosition">Vị trí trong world space.</param>
-        /// <param name="isCritical">Có phải đòn đánh/hồi máu chí mạng không?</param>
-        public void Show(TextValueType type, float value, Vector3 worldPosition, bool isCritical = false)
+        public void ShowCharacterDamageReceived(float damage, Vector3 worldPosition, bool isCritical = false)
         {
-            // Bước 1: Định dạng giá trị số sang chuỗi nguyên và gọi hàm hiển thị dùng chung
-            SpawnTextInternal(type, Mathf.RoundToInt(value).ToString(), worldPosition, isCritical);
+            // Bước 1: Định dạng giá trị sát thương nhân vật nhận vào sang số nguyên và hiển thị
+            SpawnTextInternal(TextValueType.CharacterDamageReceived, Mathf.RoundToInt(damage).ToString(), worldPosition, isCritical);
         }
 
-        /// <summary>
-        /// Hiển thị TextValue dạng chuỗi (dùng cho các hiệu ứng khống chế như Đẩy lùi, Choáng, Làm chậm, Hút).
-        /// </summary>
-        public void ShowText(TextValueType type, string message, Vector3 worldPosition, bool isCritical = false)
+        public void ShowEnemyDamageReceived(float damage, Vector3 worldPosition, bool isCritical = false)
         {
-            // Bước 1: Bỏ qua nếu nội dung chuỗi rỗng
-            if (string.IsNullOrEmpty(message))
+            // Bước 1: Định dạng giá trị sát thương quái nhận vào sang số nguyên và hiển thị
+            SpawnTextInternal(TextValueType.EnemyDamageReceived, Mathf.RoundToInt(damage).ToString(), worldPosition, isCritical);
+        }
+
+        public void ShowCharacterHeal(float healAmount, Vector3 worldPosition, bool isCritical = false)
+        {
+            // Bước 1: Định dạng lượng máu nhân vật hồi phục sang số nguyên và hiển thị
+            SpawnTextInternal(TextValueType.CharacterHeal, Mathf.RoundToInt(healAmount).ToString(), worldPosition, isCritical);
+        }
+
+        public void ShowEnemyHeal(float healAmount, Vector3 worldPosition, bool isCritical = false)
+        {
+            // Bước 1: Định dạng lượng máu quái hồi phục sang số nguyên và hiển thị
+            SpawnTextInternal(TextValueType.EnemyHeal, Mathf.RoundToInt(healAmount).ToString(), worldPosition, isCritical);
+        }
+
+        public void ShowShieldDamageBlocked(float absorbedAmount, Vector3 worldPosition, bool isCritical = false)
+        {
+            // Bước 1: Định dạng lượng sát thương bị khiên chặn sang số nguyên và hiển thị
+            SpawnTextInternal(TextValueType.ShieldDamageBlocked, Mathf.RoundToInt(absorbedAmount).ToString(), worldPosition, isCritical);
+        }
+
+        public void ShowStatusKnockback(Vector3 worldPosition)
+        {
+            // Bước 1: Lấy chuỗi Đẩy lùi theo ngôn ngữ hiện tại và hiển thị
+            SpawnTextInternal(TextValueType.StatusKnockback, LocalizationService.Get("Knockback", "Đẩy lùi"), worldPosition, false);
+        }
+
+        public void ShowStatusStun(Vector3 worldPosition)
+        {
+            // Bước 1: Lấy chuỗi Choáng theo ngôn ngữ hiện tại và hiển thị
+            SpawnTextInternal(TextValueType.StatusStun, LocalizationService.Get("Stun", "Choáng"), worldPosition, false);
+        }
+
+        public void ShowStatusSlow(Vector3 worldPosition, float slowRatio = 0f)
+        {
+            // Bước 1: Định dạng chuỗi Làm chậm (kèm % làm chậm nếu > 0) theo ngôn ngữ hiện tại
+            string message;
+            if (slowRatio > 0f)
             {
-                return;
+                int percent = Mathf.RoundToInt(Mathf.Clamp01(slowRatio) * 100f);
+                message = LocalizationService.Get($"Slow -{percent}%", $"Làm chậm -{percent}%");
+            }
+            else
+            {
+                message = LocalizationService.Get("Slow", "Làm chậm");
             }
 
-            // Bước 2: Gọi hàm hiển thị dùng chung từ pool
-            SpawnTextInternal(type, message, worldPosition, isCritical);
+            // Bước 2: Hiển thị chữ hiệu ứng Làm chậm
+            SpawnTextInternal(TextValueType.StatusSlow, message, worldPosition, false);
+        }
+
+        public void ShowStatusPull(Vector3 worldPosition)
+        {
+            // Bước 1: Lấy chuỗi Hút theo ngôn ngữ hiện tại và hiển thị
+            SpawnTextInternal(TextValueType.StatusPull, LocalizationService.Get("Pull", "Hút"), worldPosition, false);
         }
 
         private void SpawnTextInternal(TextValueType type, string displayText, Vector3 worldPosition, bool isCritical)
@@ -386,19 +422,11 @@ namespace Swiping.Core
             m_Active.Add(item);
         }
 
-        /// <summary>
-        /// Quá tải tương thích ngược với API cũ: hiển thị sát thương enemy nhận vào (mặc định không chí mạng).
-        /// </summary>
-        public void Show(float damage, Vector3 worldPosition, bool isCritical = false)
-        {
-            Show(TextValueType.EnemyDamageReceived, damage, worldPosition, isCritical);
-        }
-
         #endregion
 
         #region Helpers
 
-        public TextValueVisualConfig GetConfig(TextValueType type)
+        private TextValueVisualConfig GetConfig(TextValueType type)
         {
             switch (type)
             {

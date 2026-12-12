@@ -199,8 +199,7 @@ namespace Swiping.Enemies
             // Bước 2.1: Yêu cầu TextValueManager hiển thị lượng sát thương thực tế mà quái nhận vào
             if (finalDamage > 0f)
             {
-                TextValueManager.Instance.Show(
-                    TextValueType.EnemyDamageReceived,
+                TextValueManager.Instance.ShowEnemyDamageReceived(
                     finalDamage,
                     GetTextSpawnPosition(),
                     payload.IsCritical);
@@ -242,7 +241,7 @@ namespace Swiping.Enemies
             KnockbackVelocity += flatDir * force;
 
             // Bước 2: Hiển thị hiệu ứng Đẩy lùi tại vị trí quái
-            TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
+            TextValueManager.Instance.ShowStatusKnockback(GetTextSpawnPosition());
         }
 
         public void ApplyStun(float duration, bool resetTimer = false)
@@ -257,7 +256,7 @@ namespace Swiping.Enemies
             _stunTimer = resetTimer ? duration : Mathf.Max(_stunTimer, duration);
             if (isNewStun)
             {
-                TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusStun(GetTextSpawnPosition());
             }
         }
 
@@ -276,10 +275,7 @@ namespace Swiping.Enemies
 
             if (shouldShowText)
             {
-                TextValueManager.Instance.ShowText(
-                    TextValueType.StatusSlow,
-                    $"Làm chậm -{Mathf.RoundToInt(clampedRatio * 100f)}%",
-                    GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusSlow(GetTextSpawnPosition(), clampedRatio);
             }
         }
 
@@ -298,7 +294,7 @@ namespace Swiping.Enemies
             if (_pullTextTimer <= 0f)
             {
                 _pullTextTimer = _pullTextCooldown;
-                TextValueManager.Instance.ShowText(TextValueType.StatusPull, "Hút", GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusPull(GetTextSpawnPosition());
             }
         }
 

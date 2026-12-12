@@ -84,7 +84,7 @@ namespace Swiping.Player
             KnockbackVelocity += flatDir.normalized * force;
             if (TextValueManager.Instance != null)
             {
-                TextValueManager.Instance.ShowText(TextValueType.StatusKnockback, "Đẩy lùi", GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusKnockback(GetTextSpawnPosition());
             }
         }
 
@@ -100,7 +100,7 @@ namespace Swiping.Player
             _stunTimer = resetTimer ? duration : Mathf.Max(_stunTimer, duration);
             if (isNewStun && TextValueManager.Instance != null)
             {
-                TextValueManager.Instance.ShowText(TextValueType.StatusStun, "Choáng", GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusStun(GetTextSpawnPosition());
             }
         }
 
@@ -117,7 +117,7 @@ namespace Swiping.Player
             _slowTimer = Mathf.Max(_slowTimer, duration);
             if (isNewSlow && TextValueManager.Instance != null)
             {
-                TextValueManager.Instance.ShowText(TextValueType.StatusSlow, "Làm chậm", GetTextSpawnPosition());
+                TextValueManager.Instance.ShowStatusSlow(GetTextSpawnPosition(), slowRatio);
             }
         }
 
