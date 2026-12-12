@@ -19,6 +19,7 @@ namespace Swiping.Enemies.Bosses
         [SerializeField] private SpriteRenderer _visualSpriteRenderer;
         [SerializeField] private BossTriggerZone _attackTriggerZone;
         [SerializeField] private BossTriggerZone _roarDamageZone;
+        [SerializeField] private GameObject _roarEffectObject;
 
         [Header("Movement Settings")]
         [SerializeField] private float _repathInterval = 0.35f;
@@ -81,6 +82,11 @@ namespace Swiping.Enemies.Bosses
             if (_navAgent != null && _navAgent.enabled && _navAgent.isOnNavMesh)
             {
                 _navAgent.Warp(transform.position);
+            }
+
+            if (_roarEffectObject != null)
+            {
+                _roarEffectObject.SetActive(false);
             }
         }
 
@@ -216,7 +222,14 @@ namespace Swiping.Enemies.Bosses
             SyncAnimatorFlags(isMoving: false, isCharging: false);
             _animator.SetTrigger(_attackTriggerName);
 
-            // Bước 2: Gây sát thương diện rộng và Làm chậm cho toàn bộ mục tiêu trong RoarDamageZone
+            // Bước 2: Bật Effect kỹ năng (Effect sẽ tự SetActive(false) sau thời lượng cấu hình)
+            if (_roarEffectObject != null)
+            {
+                _roarEffectObject.SetActive(false);
+                _roarEffectObject.SetActive(true);
+            }
+
+            // Bước 3: Gây sát thương diện rộng và Làm chậm cho toàn bộ mục tiêu trong RoarDamageZone
             _roarDamageZone.GetAliveTargetsSnapshot(_hitSnapshot);
             for (int i = 0; i < _hitSnapshot.Count; i++)
             {

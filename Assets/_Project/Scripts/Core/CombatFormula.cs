@@ -93,7 +93,7 @@ namespace Swiping.Core
                 MaxHP = baseHp * (1f + 0.18f * lvMinusOne + 0.021f * lvSq),
                 ATK = baseAtk * (1f + 0.008f * lvMinusOne + 0.013f * lvSq),
                 Armor = baseArmor + Mathf.FloorToInt(0.65f * lvMinusOne),
-                MoveSpeed = baseSpeed + 2.2f * lvMinusOne
+                MoveSpeed = baseSpeed + 2.5f * lvMinusOne
             };
         }
 

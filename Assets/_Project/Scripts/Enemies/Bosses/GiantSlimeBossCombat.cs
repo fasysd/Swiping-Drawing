@@ -14,11 +14,14 @@ namespace Swiping.Enemies.Bosses
 
         [Header("GiantSlime References")]
         [SerializeField] private NavMeshAgent _navAgent;
+        [SerializeField] private Collider _bodyCollider;
         [SerializeField] private Transform _visualRoot;
         [SerializeField] private BossTriggerZone _slamDamageZone;
+        [SerializeField] private Transform _landingEffectTransform;
 
         [Header("Pathfinding Settings")]
         [SerializeField] private float _repathInterval = 0.25f;
+        [SerializeField] private float _landingNavMeshSampleRadius = 3f;
 
         [Header("Jump & Slam Settings")]
         [SerializeField] private float _jumpCooldown = 1.2f;
@@ -40,6 +43,7 @@ namespace Swiping.Enemies.Bosses
         private Vector3 _jumpStartXZ;
         private Vector3 _jumpTargetXZ;
         private Vector3 _visualOriginLocalPos;
+        private Vector3 _landingEffectOriginLocalPos;
 
         protected override void Awake()
         {
@@ -50,9 +54,9 @@ namespace Swiping.Enemies.Bosses
             }
 
             // Bước 1: Kiểm tra các tham chiếu riêng của GiantSlime từ Inspector
-            if (_navAgent == null || _visualRoot == null || _slamDamageZone == null || _animator == null)
+            if (_navAgent == null || _bodyCollider == null || _visualRoot == null || _slamDamageZone == null || _animator == null)
             {
-                Debug.LogError($"[{nameof(GiantSlimeBossCombat)}] Thiếu tham chiếu (_navAgent, _visualRoot, _slamDamageZone hoặc _animator) trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(GiantSlimeBossCombat)}] Thiếu tham chiếu (_navAgent, _bodyCollider, _visualRoot, _slamDamageZone hoặc _animator) trên {gameObject.name}. Hãy gán trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -61,27 +65,46 @@ namespace Swiping.Enemies.Bosses
             _navAgent.updatePosition = false;
             _navAgent.updateRotation = false;
             _visualOriginLocalPos = _visualRoot.localPosition;
+            if (_landingEffectTransform != null)
+            {
+                _landingEffectOriginLocalPos = _landingEffectTransform.localPosition;
+            }
         }
 
         protected override void OnEnable()
         {
             base.OnEnable();
 
-            // Bước 1: Đặt lại trạng thái nghỉ ban đầu và đồng bộ NavMeshAgent khi Boss xuất hiện
+            // Bước 1: Đặt lại trạng thái nghỉ, va chạm bình thường và đồng bộ NavMeshAgent khi Boss xuất hiện
             _state = SlimeState.IdleCooldown;
             _cooldownTimer = 0.5f;
             _jumpElapsed = 0f;
             _repathTimer = 0f;
+            RestoreNormalTerrainCollision();
             ResetVisualHeight();
             if (_animator != null)
             {
                 _animator.SetBool(_isJumpingBoolName, false);
             }
 
+            if (_landingEffectTransform != null)
+            {
+                _landingEffectTransform.localPosition = _landingEffectOriginLocalPos;
+                _landingEffectTransform.gameObject.SetActive(false);
+            }
+
             if (_navAgent != null && _navAgent.enabled && _navAgent.isOnNavMesh)
             {
                 _navAgent.Warp(transform.position);
             }
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+
+            // Bước 1: Đảm bảo khôi phục va chạm địa hình nếu Boss bị tắt giữa lúc đang nhảy
+            RestoreNormalTerrainCollision();
         }
 
         private void Update()
@@ -125,6 +148,18 @@ namespace Swiping.Enemies.Bosses
             }
         }
 
+        private void LateUpdate()
+        {
+            // Bước 1: Giữ Effect cảnh báo/đáp cố định đúng vị trí chuẩn bị đáp trên mặt đất trong khi Slime đang bay tới
+            if (_landingEffectTransform != null && _landingEffectTransform.gameObject.activeSelf)
+            {
+                _landingEffectTransform.position = new Vector3(
+                    _jumpTargetXZ.x,
+                    transform.position.y + _landingEffectOriginLocalPos.y,
+                    _jumpTargetXZ.z);
+            }
+        }
+
         private void FixedUpdate()
         {
             // Bước 1: Dừng vận tốc khi không trong trạng thái chiến đấu
@@ -162,25 +197,52 @@ namespace Swiping.Enemies.Bosses
 
         private void StartJumpTowardsTarget()
         {
-            // Bước 1: Tính điểm đáp theo đường đi NavMeshAgent (né vật cản) và giới hạn trong _maxJumpDistance
+            // Bước 1: Tính điểm đáp nhảy thẳng về phía mục tiêu (cho phép nhảy băng qua địa hình/vật cản)
             Transform target = _enemyController.TargetTransform;
             Vector3 currentPos = transform.position;
             Vector3 directToTarget = target.position - currentPos;
             directToTarget.y = 0f;
 
-            Vector3 pathDir = ResolveJumpVectorXZ(target.position, directToTarget);
-            float dist = pathDir.magnitude;
-            Vector3 clampedOffset = dist > _maxJumpDistance && dist > 0.001f
-                ? pathDir.normalized * _maxJumpDistance
-                : pathDir;
+            Vector3 clampedOffset = directToTarget.magnitude > _maxJumpDistance && directToTarget.sqrMagnitude > 0.001f
+                ? directToTarget.normalized * _maxJumpDistance
+                : directToTarget;
 
             _jumpStartXZ = new Vector3(currentPos.x, 0f, currentPos.z);
-            _jumpTargetXZ = _jumpStartXZ + clampedOffset;
+            Vector3 rawTargetXZ = _jumpStartXZ + clampedOffset;
+
+            // Đảm bảo điểm đáp cuối cùng nằm trên vùng mặt đất hợp lệ của NavMesh để không kẹt trong vật cản khi chạm đất
+            if (NavMesh.SamplePosition(rawTargetXZ, out NavMeshHit navHit, Mathf.Max(0.5f, _landingNavMeshSampleRadius), NavMesh.AllAreas))
+            {
+                _jumpTargetXZ = new Vector3(navHit.position.x, 0f, navHit.position.z);
+            }
+            else
+            {
+                Vector3 fallbackDir = ResolveJumpVectorXZ(target.position, directToTarget);
+                Vector3 fallbackOffset = fallbackDir.magnitude > _maxJumpDistance && fallbackDir.sqrMagnitude > 0.001f
+                    ? fallbackDir.normalized * _maxJumpDistance
+                    : fallbackDir;
+                _jumpTargetXZ = _jumpStartXZ + fallbackOffset;
+            }
+
             _jumpElapsed = 0f;
             _state = SlimeState.Jumping;
 
+            // Bước 2: Bật chế độ xuyên địa hình khi đang nhảy (Collider -> Trigger, tạm tắt NavMeshAgent)
+            SetAirbornePassThrough(true);
+
             _enemyController.SetAttacking(true);
             _animator.SetBool(_isJumpingBoolName, true);
+
+            // Bước 3: Đặt Effect tại đúng vị trí chuẩn bị đáp xuống và bật lên (tự SetActive(false) qua TimedAutoDisable)
+            if (_landingEffectTransform != null)
+            {
+                _landingEffectTransform.gameObject.SetActive(false);
+                _landingEffectTransform.position = new Vector3(
+                    _jumpTargetXZ.x,
+                    transform.position.y + _landingEffectOriginLocalPos.y,
+                    _jumpTargetXZ.z);
+                _landingEffectTransform.gameObject.SetActive(true);
+            }
         }
 
         private Vector3 ResolveJumpVectorXZ(Vector3 targetPosition, Vector3 directXZ)
@@ -204,7 +266,8 @@ namespace Swiping.Enemies.Bosses
 
         private void ExecuteLandingSlam()
         {
-            // Bước 1: Đưa hình ảnh về độ cao mặt đất và tắt trạng thái nhảy
+            // Bước 1: Khôi phục va chạm địa hình bình thường, đưa hình ảnh về mặt đất và tắt trạng thái nhảy
+            RestoreNormalTerrainCollision();
             ResetVisualHeight();
             _state = SlimeState.IdleCooldown;
             _cooldownTimer = Mathf.Max(0.2f, _jumpCooldown);
@@ -222,6 +285,35 @@ namespace Swiping.Enemies.Bosses
                     target.StatusReceiver.ApplyStun(_stunDuration);
                 }
             }
+        }
+
+        private void SetAirbornePassThrough(bool airborne)
+        {
+            if (_bodyCollider != null && !_enemyController.IsDead)
+            {
+                _bodyCollider.isTrigger = airborne;
+            }
+
+            if (_navAgent != null)
+            {
+                if (airborne)
+                {
+                    _navAgent.enabled = false;
+                }
+                else
+                {
+                    _navAgent.enabled = true;
+                    if (_navAgent.isOnNavMesh)
+                    {
+                        _navAgent.Warp(transform.position);
+                    }
+                }
+            }
+        }
+
+        private void RestoreNormalTerrainCollision()
+        {
+            SetAirbornePassThrough(false);
         }
 
         private void ResetVisualHeight()
