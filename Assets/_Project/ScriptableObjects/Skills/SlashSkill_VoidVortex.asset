@@ -16,4 +16,6 @@ MonoBehaviour:
   _displayName: "H\u1ED1 \u0110en Ch\xE9m"
   _shapeLabel: H3
   _accentColor: {r: 0.65, g: 0.25, b: 0.95, a: 1}
+  _icon: {fileID: 4298625895302027665, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
+  _sortOrder: 4
   _skillPrefab: {fileID: 765711599741980120, guid: be419b7d94018454ea7247dd1a7d9b33, type: 3}

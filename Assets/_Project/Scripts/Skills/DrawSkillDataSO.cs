@@ -11,6 +11,8 @@ namespace Swiping.Skills
         [SerializeField] private string _displayName = "Vòng Hộ Thân";
         [SerializeField] private string _shapeLabel = "O";
         [SerializeField] private Color _accentColor = new Color(0.25f, 0.75f, 1f, 1f);
+        [SerializeField] private Sprite _icon;
+        [SerializeField] private int _sortOrder;
 
         [Header("Nhận diện & Thực thi")]
         [SerializeField] private GestureTemplateSO _gestureTemplate;
@@ -23,6 +25,8 @@ namespace Swiping.Skills
         public string DisplayName => _displayName;
         public string ShapeLabel => _shapeLabel;
         public Color AccentColor => _accentColor;
+        public Sprite Icon => _icon;
+        public int SortOrder => _sortOrder;
         public GestureTemplateSO GestureTemplate => _gestureTemplate;
         public DrawSkillInstanceBase SkillPrefab => _skillPrefab;
         public float BaseCooldown => _baseCooldown;

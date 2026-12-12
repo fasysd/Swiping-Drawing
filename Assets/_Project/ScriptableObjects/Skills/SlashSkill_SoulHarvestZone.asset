@@ -16,4 +16,6 @@ MonoBehaviour:
   _displayName: "V\xF9ng H\u1ED3i Ph\u1EE5c"
   _shapeLabel: H1
   _accentColor: {r: 0.3, g: 0.9, b: 0.45, a: 1}
+  _icon: {fileID: -8273513413780075515, guid: a877faa720f994b469ffb6a0ca9ac4cf, type: 3}
+  _sortOrder: 2
   _skillPrefab: {fileID: 5719059630015542593, guid: 9bca779dd63c99b45a59191c4c6b2b9e, type: 3}

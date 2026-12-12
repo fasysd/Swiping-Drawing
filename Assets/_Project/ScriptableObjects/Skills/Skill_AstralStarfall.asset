@@ -16,6 +16,8 @@ MonoBehaviour:
   _displayName: "Tinh Tr\u1EADn H\u1EE7y Di\u1EC7t"
   _shapeLabel: "\u2605"
   _accentColor: {r: 1, g: 0.45, b: 0.8, a: 1}
+  _icon: {fileID: -3359425586960486396, guid: 154fdb79783ef834e85718a0d7c7c9fc, type: 3}
+  _sortOrder: 0
   _gestureTemplate: {fileID: 11400000, guid: 70124f6e12e9ea440a6f70fc9475a540, type: 2}
   _skillPrefab: {fileID: 2455345289309694466, guid: ce611bc1b20bc2041ac319e5cef12520, type: 3}
   _baseCooldown: 14

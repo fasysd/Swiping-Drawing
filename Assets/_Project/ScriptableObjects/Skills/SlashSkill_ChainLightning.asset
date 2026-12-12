@@ -16,4 +16,6 @@ MonoBehaviour:
   _displayName: "L\xF4i K\xEDch Lan Truy\u1EC1n"
   _shapeLabel: H4
   _accentColor: {r: 0.25, g: 0.85, b: 1, a: 1}
+  _icon: {fileID: 1180040895306208929, guid: 95fb87032914edb488f7d4c37efdbe01, type: 3}
+  _sortOrder: 1
   _skillPrefab: {fileID: 6275036604187547459, guid: 4dbf9e5876dbda943ae60698c31bca95, type: 3}

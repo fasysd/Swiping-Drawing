@@ -11,6 +11,8 @@ namespace Swiping.Skills.Slash
     {
         public SlashSkillDataSO SkillData;
         public int CardCount;
+        public float CooldownRemaining;
+        public float TotalCooldown;
     }
 
     public class SlashSkillExecutor : MonoBehaviour
@@ -33,6 +35,7 @@ namespace Swiping.Skills.Slash
         private readonly Dictionary<SlashSkillDataSO, int> _skillCardCounts = new Dictionary<SlashSkillDataSO, int>();
         private readonly Dictionary<SlashSkillDataSO, SlashSkillInstanceBase> _activeInstances = new Dictionary<SlashSkillDataSO, SlashSkillInstanceBase>();
         private readonly List<UnlockedSlashSkillSnapshot> _snapshotCache = new List<UnlockedSlashSkillSnapshot>();
+        private bool _hadActiveCooldown;
 
         public event Action<IReadOnlyList<UnlockedSlashSkillSnapshot>> OnSlashSkillsUpdated;
 
@@ -72,6 +75,32 @@ namespace Swiping.Skills.Slash
         {
             // Bước 1: Phát danh sách kỹ năng chém ban đầu cho HUD
             NotifySkillsUpdated();
+        }
+
+        private void Update()
+        {
+            // Bước 1: Chỉ cập nhật hiển thị thời gian hồi chiêu khi trận đấu đang ở trạng thái Playing
+            if (_matchStateController.CurrentState != MatchState.Playing || _unlockedSkillOrder.Count == 0)
+            {
+                return;
+            }
+
+            bool anyOnCooldown = false;
+            for (int i = 0; i < _unlockedSkillOrder.Count; i++)
+            {
+                SlashSkillDataSO skill = _unlockedSkillOrder[i];
+                if (_activeInstances.TryGetValue(skill, out SlashSkillInstanceBase instance) && instance != null && instance.CooldownRemaining > 0f)
+                {
+                    anyOnCooldown = true;
+                    break;
+                }
+            }
+
+            if (anyOnCooldown || _hadActiveCooldown)
+            {
+                _hadActiveCooldown = anyOnCooldown;
+                NotifySkillsUpdated();
+            }
         }
 
         public void AddSkillCard(SlashSkillDataSO skill)
@@ -146,10 +175,13 @@ namespace Swiping.Skills.Slash
             for (int i = 0; i < _unlockedSkillOrder.Count; i++)
             {
                 SlashSkillDataSO skill = _unlockedSkillOrder[i];
+                _activeInstances.TryGetValue(skill, out SlashSkillInstanceBase instance);
                 _snapshotCache.Add(new UnlockedSlashSkillSnapshot
                 {
                     SkillData = skill,
-                    CardCount = _skillCardCounts[skill]
+                    CardCount = _skillCardCounts[skill],
+                    CooldownRemaining = instance != null ? instance.CooldownRemaining : 0f,
+                    TotalCooldown = instance != null ? instance.TotalCooldown : 0f
                 });
             }
 

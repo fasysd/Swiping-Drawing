@@ -40,6 +40,9 @@ namespace Swiping.Skills.Slash
         private readonly List<IDamageable> _damageSnapshot = new List<IDamageable>();
         private float _spawnCooldownTimer;
 
+        public override float CooldownRemaining => _spawnCooldownTimer;
+        public override float TotalCooldown => _spawnCooldown;
+
         private void Awake()
         {
             // Bước 1: Kiểm tra template đám mây bắt buộc từ Inspector

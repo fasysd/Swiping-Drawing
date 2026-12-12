@@ -37,6 +37,9 @@ namespace Swiping.Skills.Slash
         private float _spawnCooldownTimer;
         private float _damageTickTimer;
 
+        public override float CooldownRemaining => _spawnCooldownTimer;
+        public override float TotalCooldown => _spawnCooldown;
+
         private void Awake()
         {
             // Bước 1: Kiểm tra template vùng lửa bắt buộc từ Inspector

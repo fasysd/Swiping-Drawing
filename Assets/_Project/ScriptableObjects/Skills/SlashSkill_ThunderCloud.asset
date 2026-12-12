@@ -16,4 +16,6 @@ MonoBehaviour:
   _displayName: "M\xE2y S\u1EA5m Truy \u0110u\u1ED5i"
   _shapeLabel: H5
   _accentColor: {r: 0.4, g: 0.65, b: 1, a: 1}
+  _icon: {fileID: -9114731017679798604, guid: 0ac18d34ccace9e448ca07d3937a7d83, type: 3}
+  _sortOrder: 3
   _skillPrefab: {fileID: 6715471001453520267, guid: 4ce0d7a9898386c4ab87805042adc120, type: 3}

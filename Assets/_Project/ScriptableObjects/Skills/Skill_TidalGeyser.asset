@@ -16,6 +16,8 @@ MonoBehaviour:
   _displayName: "Th\u1EE7y Tri\u1EC1u Phun Tr\xE0o"
   _shapeLabel: O
   _accentColor: {r: 0.25, g: 0.78, b: 1, a: 1}
+  _icon: {fileID: 850701001442639697, guid: d82bb683e66d6904aa2ce202f78783f7, type: 3}
+  _sortOrder: 3
   _gestureTemplate: {fileID: 11400000, guid: 36548b8490f203f408fec13ab3b950a5, type: 2}
   _skillPrefab: {fileID: 4071570290322694912, guid: 01f529aa4773ac347b262977f803f02c, type: 3}
   _baseCooldown: 6

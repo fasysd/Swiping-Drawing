@@ -16,6 +16,8 @@ MonoBehaviour:
   _displayName: "H\u1ED1 \u0110en H\u01B0 Kh\xF4ng"
   _shapeLabel: '&'
   _accentColor: {r: 0.65, g: 0.35, b: 1, a: 1}
+  _icon: {fileID: -4862556934872184507, guid: e92719ef4e7131f408b5fc9a96e0a01b, type: 3}
+  _sortOrder: 4
   _gestureTemplate: {fileID: 11400000, guid: 040693cb373cae0448c5a86d47bd6b6d, type: 2}
   _skillPrefab: {fileID: 3609461789403368228, guid: 92ff796b8fdedf54c8b6103ac3532ed1, type: 3}
   _baseCooldown: 12

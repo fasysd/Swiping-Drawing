@@ -36,6 +36,9 @@ namespace Swiping.Skills.Slash
         private readonly List<ActiveHealingZone> _activeZones = new List<ActiveHealingZone>();
         private float _spawnCooldownTimer;
 
+        public override float CooldownRemaining => _spawnCooldownTimer;
+        public override float TotalCooldown => Mathf.Max(_minSpawnCooldown, _baseSpawnCooldown - (CurrentLevel - 1) * _cooldownReductionPerLevel);
+
         private void Awake()
         {
             // Bước 1: Kiểm tra template vùng hồi máu bắt buộc từ Inspector

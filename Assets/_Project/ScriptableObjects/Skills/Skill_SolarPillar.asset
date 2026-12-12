@@ -16,6 +16,8 @@ MonoBehaviour:
   _displayName: "Th\xE1nh Quang Tr\u1EE5"
   _shapeLabel: "\u0394"
   _accentColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
+  _icon: {fileID: 7721733545830499926, guid: 1f06b34a080e47a46a87c97480e2f356, type: 3}
+  _sortOrder: 2
   _gestureTemplate: {fileID: 11400000, guid: f828a96b4918ed14fa9fb561768ff811, type: 2}
   _skillPrefab: {fileID: 8575815950372558793, guid: 53a8b053107badd4da4cee8a1e3f4fc4, type: 3}
   _baseCooldown: 8

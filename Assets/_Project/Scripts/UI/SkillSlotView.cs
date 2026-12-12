@@ -8,18 +8,18 @@ namespace Swiping.UI
     public class SkillSlotView : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Image _cooldownFillImage;
-        [SerializeField] private Text _shapeLabelText;
-        [SerializeField] private Text _skillLevelText;
+        [SerializeField] private Image _frameImage;
+        [SerializeField] private Image _iconImage;
+        [SerializeField] private Image _cooldownOverlayImage;
         [SerializeField] private Text _cooldownText;
+        [SerializeField] private Text _skillLevelText;
 
         private void Awake()
         {
-            // Bước 1: Kiểm tra các thành phần hiển thị bắt buộc của ô kỹ năng
-            if (_backgroundImage == null || _cooldownFillImage == null || _shapeLabelText == null || _skillLevelText == null || _cooldownText == null)
+            // Bước 1: Kiểm tra đầy đủ tham chiếu UI bắt buộc của ô kỹ năng từ Inspector
+            if (_frameImage == null || _iconImage == null || _cooldownOverlayImage == null || _cooldownText == null)
             {
-                Debug.LogError($"[{nameof(SkillSlotView)}] Thiếu tham chiếu UI trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
+                Debug.LogError($"[{nameof(SkillSlotView)}] Thiếu tham chiếu UI bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -27,48 +27,64 @@ namespace Swiping.UI
 
         public void Bind(UnlockedSkillSnapshot snapshot)
         {
-            // Bước 1: Hiển thị ký hiệu hình vẽ, cấp thẻ (1..5) và màu nhận diện của kỹ năng
+            // Bước 1: Hiển thị Icon, cấp thẻ và trạng thái hồi chiêu cho kỹ năng Vẽ
             if (snapshot.SkillData == null)
             {
                 return;
             }
 
-            _shapeLabelText.text = snapshot.SkillData.ShapeLabel;
-            _skillLevelText.text = $"Lv.{snapshot.CardCount}";
-
-            Color accent = snapshot.SkillData.AccentColor;
-            accent.a = 0.28f;
-            _backgroundImage.color = accent;
-
-            // Bước 2: Cập nhật lớp phủ và chữ thời gian hồi chiêu
-            bool onCooldown = snapshot.CooldownRemaining > 0.01f;
-            _cooldownFillImage.enabled = onCooldown;
-            _cooldownFillImage.fillAmount = onCooldown && snapshot.TotalCooldown > 0f
-                ? Mathf.Clamp01(snapshot.CooldownRemaining / snapshot.TotalCooldown)
-                : 0f;
-
-            _cooldownText.text = onCooldown ? $"{snapshot.CooldownRemaining:F1}s" : "READY";
+            BindCommon(
+                snapshot.SkillData.Icon,
+                snapshot.CardCount,
+                snapshot.CooldownRemaining,
+                snapshot.TotalCooldown);
         }
 
         public void Bind(UnlockedSlashSkillSnapshot snapshot)
         {
-            // Bước 1: Hiển thị ký hiệu, cấp thẻ (1..5) và màu nhận diện của kỹ năng chém
+            // Bước 1: Hiển thị Icon, cấp thẻ và trạng thái hồi chiêu cho kỹ năng Chém
             if (snapshot.SkillData == null)
             {
                 return;
             }
 
-            _shapeLabelText.text = snapshot.SkillData.ShapeLabel;
-            _skillLevelText.text = $"Lv.{snapshot.CardCount}";
+            BindCommon(
+                snapshot.SkillData.Icon,
+                snapshot.CardCount,
+                snapshot.CooldownRemaining,
+                snapshot.TotalCooldown);
+        }
 
-            Color accent = snapshot.SkillData.AccentColor;
-            accent.a = 0.28f;
-            _backgroundImage.color = accent;
+        private void BindCommon(Sprite icon, int cardCount, float cooldownRemaining, float totalCooldown)
+        {
+            // Bước 1: Gán biểu tượng kỹ năng (giữ tỉ lệ chuẩn)
+            if (icon != null)
+            {
+                _iconImage.sprite = icon;
+                _iconImage.enabled = true;
+                _iconImage.preserveAspect = true;
+            }
+            else
+            {
+                _iconImage.sprite = null;
+                _iconImage.enabled = false;
+            }
 
-            // Bước 2: Kỹ năng chém tồn tại vĩnh viễn dạng bị động nên không có lớp phủ hồi chiêu
-            _cooldownFillImage.enabled = false;
-            _cooldownFillImage.fillAmount = 0f;
-            _cooldownText.text = "PASSIVE";
+            // Bước 2: Hiển thị cấp độ thẻ nếu có text cấp độ
+            if (_skillLevelText != null)
+            {
+                _skillLevelText.text = $"Lv.{cardCount}";
+            }
+
+            // Bước 3: Bật lớp phủ mờ màu đen và đếm thời gian hồi còn lại khi kỹ năng đang CD
+            bool onCooldown = cooldownRemaining > 0.05f;
+            _cooldownOverlayImage.enabled = onCooldown;
+            _cooldownOverlayImage.fillAmount = onCooldown && totalCooldown > 0f
+                ? Mathf.Clamp01(cooldownRemaining / totalCooldown)
+                : (onCooldown ? 1f : 0f);
+
+            _cooldownText.enabled = onCooldown;
+            _cooldownText.text = onCooldown ? $"{cooldownRemaining:F1}s" : string.Empty;
         }
     }
 }

@@ -11,6 +11,9 @@ namespace Swiping.Skills.Slash
         protected int CurrentLevel { get; private set; }
         protected bool IsInitialized { get; private set; }
 
+        public virtual float CooldownRemaining => 0f;
+        public virtual float TotalCooldown => 0f;
+
         private readonly Dictionary<Component, Stack<Component>> _subHitboxPools = new Dictionary<Component, Stack<Component>>();
         private bool _isSubscribedToHitbox;
 
