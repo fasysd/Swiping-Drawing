@@ -77,6 +77,9 @@ namespace Swiping.Skills.Slash
                 return;
             }
 
+            // Bước 2: Kích hoạt lại 2 vùng va chạm con nếu đám mây vừa được lấy ra từ Pool
+            cloudHitbox.PrepareForReuse();
+
             _spawnCooldownTimer = _spawnCooldown;
             _activeClouds.Add(new ActiveCloud
             {
@@ -130,8 +133,7 @@ namespace Swiping.Skills.Slash
 
                 if (cloud.Elapsed >= duration)
                 {
-                    cloud.Hitbox.DamageZone.DeactivateAndFlush();
-                    cloud.Hitbox.DetectionZone.DeactivateAndFlush();
+                    cloud.Hitbox.DeactivateAndFlush();
                     ReturnSubHitbox(_cloudTemplate, cloud.Hitbox);
                     _activeClouds.RemoveAt(i);
                 }

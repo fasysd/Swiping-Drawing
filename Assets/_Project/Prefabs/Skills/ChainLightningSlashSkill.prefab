@@ -392,8 +392,8 @@ MonoBehaviour:
   _damageDelay: 0.5
   _strikeVisualDuration: 0.3
   _stunDuration: 1
-  _baseDamageCoeff: 1.25
-  _damageCoeffPerLevel: 0.35
+  _baseDamageCoeff: 0.9375
+  _damageCoeffPerLevel: 0.13125
 --- !u!1001 &2802388243939245764
 PrefabInstance:
   m_ObjectHideFlags: 0

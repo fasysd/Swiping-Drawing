@@ -52,8 +52,8 @@ MonoBehaviour:
   _initialDelay: 0.3
   _tickInterval: 0.25
   _maxTicks: 18
-  _baseDamageCoeff: 1
-  _damageCoeffPerLevel: 0.6
+  _baseDamageCoeff: 0.75
+  _damageCoeffPerLevel: 0.225
   _pullSpeed: 4
   _slowRatio: 0.3
   _slowDuration: 0.5

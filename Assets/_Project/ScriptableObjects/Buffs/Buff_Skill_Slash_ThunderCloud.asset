@@ -19,8 +19,8 @@ MonoBehaviour:
   _targetSkill: {fileID: 11400000, guid: 9e1ea4ca7190f67429e781622b5c21c2, type: 2}
   _maxStacks: 5
   _levelDescriptions:
-  - "[C\u1EA5p 1] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 200% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
-  - "[C\u1EA5p 2] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 250% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
-  - "[C\u1EA5p 3] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 300% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
-  - "[C\u1EA5p 4] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 350% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
-  - "[C\u1EA5p 5] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m c\u01B0\u1EDDng h\xF3a \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 4.2s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 17 l\u1EA7n g\xE2y 300% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  - "[C\u1EA5p 1] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 150% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  - "[C\u1EA5p 2] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 168.75% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  - "[C\u1EA5p 3] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 187.5% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  - "[C\u1EA5p 4] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 2.1s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 7 l\u1EA7n g\xE2y 206.25% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"
+  - "[C\u1EA5p 5] Khi ch\xE9m tr\xFAng c\xF3 15% t\u1EA1o m\xE2y s\u1EA5m c\u01B0\u1EDDng h\xF3a \u0111u\u1ED5i theo k\u1EBB \u0111\u1ECBch trong 4.2s, gi\u1EADt s\xE9t t\u1ED1i \u0111a 17 l\u1EA7n g\xE2y 180% T\u1EA5n c\xF4ng m\u1ED7i 0.2s. (H\u1ED3i chi\xEAu: 2s)"

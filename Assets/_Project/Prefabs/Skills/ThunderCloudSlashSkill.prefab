@@ -144,16 +144,16 @@ MonoBehaviour:
   _cloudTemplate: {fileID: 4506549274511390762}
   _triggerChance: 0.15
   _spawnCooldown: 2
-  _moveSpeed: 4.5
+  _moveSpeed: 9
   _initialDelay: 0.3
   _tickInterval: 0.2
   _baseDuration: 2.1
   _baseMaxTicks: 7
-  _baseDamageCoeff: 2
-  _damageCoeffPerLevel: 0.5
+  _baseDamageCoeff: 1.5
+  _damageCoeffPerLevel: 0.1875
   _level5Duration: 4.2
   _level5MaxTicks: 17
-  _level5DamageCoeff: 3
+  _level5DamageCoeff: 1.8
 --- !u!1 &5841514027641859794
 GameObject:
   m_ObjectHideFlags: 0

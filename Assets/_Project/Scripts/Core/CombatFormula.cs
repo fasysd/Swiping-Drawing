@@ -90,9 +90,9 @@ namespace Swiping.Core
             float lvSq = lvMinusOne * lvMinusOne;
             return new EnemyComputedStats
             {
-                MaxHP = baseHp * (1f + 0.18f * lvMinusOne + 0.021f * lvSq),
-                ATK = baseAtk * (1f + 0.008f * lvMinusOne + 0.013f * lvSq),
-                Armor = baseArmor + Mathf.FloorToInt(0.65f * lvMinusOne),
+                MaxHP = baseHp * (1f + 0.072f * lvMinusOne + 0.01f * lvSq),
+                ATK = baseAtk * (1f + 0.043f * lvMinusOne + 0.0073f * lvSq),
+                Armor = baseArmor + Mathf.FloorToInt(0.095f * lvMinusOne),
                 MoveSpeed = baseSpeed + 2.5f * lvMinusOne
             };
         }

@@ -52,10 +52,10 @@ MonoBehaviour:
   _initialDelay: 0.5
   _tickInterval: 0.4
   _maxHits: 8
-  _baseDamageCoeff: 2
-  _damageCoeffPerLevel: 0.5
-  _finalBaseDamageCoeff: 4.5
-  _finalDamageCoeffPerLevel: 0.9
+  _baseDamageCoeff: 1.5
+  _damageCoeffPerLevel: 0.1875
+  _finalBaseDamageCoeff: 3.375
+  _finalDamageCoeffPerLevel: 0.3375
   _stunDuration: 0.15
   _healValuePerWave: 0.1
 --- !u!135 &-2375917667665946812
@@ -77,7 +77,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.25
+  m_Radius: 1.75
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5082767401923735548
 GameObject:
@@ -241,11 +241,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.9
+      value: 0.875
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.9
+      value: 0.875
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 8fbb31787e82c9847bf72bfe30423d68, type: 3}
       propertyPath: m_LocalPosition.x

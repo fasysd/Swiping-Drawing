@@ -166,8 +166,8 @@ MonoBehaviour:
   _eruptionDelay: 1.2
   _pullInterval: 0.25
   _pullSpeed: 4
-  _baseDamageCoeff: 3
-  _damageCoeffPerLevel: 0.5
+  _baseDamageCoeff: 2.25
+  _damageCoeffPerLevel: 0.1875
   _knockbackForce: 7
   _baseShieldMaxHpRatio: 0.075
   _shieldMaxHpRatioPerLevel: 0.03

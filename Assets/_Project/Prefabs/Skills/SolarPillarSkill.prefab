@@ -52,8 +52,8 @@ MonoBehaviour:
   _initialDelay: 0.5
   _tickInterval: 0.1
   _maxHits: 10
-  _baseDamageCoeff: 1.4
-  _damageCoeffPerLevel: 0.45
+  _baseDamageCoeff: 1.05
+  _damageCoeffPerLevel: 0.16875
   _baseStunDuration: 2
   _stunDurationPerLevel: 0.2
 --- !u!135 &-120981851734801742

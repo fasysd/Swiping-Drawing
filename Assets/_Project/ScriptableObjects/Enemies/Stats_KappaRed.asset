@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Stats_KappaRed
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: KappaRed
-  _baseHP: 70
-  _baseATK: 5
-  _baseArmor: 6
+  _baseHP: 105
+  _baseATK: 6.25
+  _baseArmor: 9
   _moveSpeed: 350
   _faceset: {fileID: -7527145504033472756, guid: 8f4d3c570163c6042aaa482e950155d0, type: 3}
   _isBoss: 0

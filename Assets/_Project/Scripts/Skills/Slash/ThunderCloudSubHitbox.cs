@@ -20,5 +20,33 @@ namespace Swiping.Skills.Slash
                 enabled = false;
             }
         }
+
+        public void PrepareForReuse()
+        {
+            // Bước 1: Bật lại cả 2 GameObject vùng va chạm con khi lấy đám mây từ Pool ra tái sử dụng
+            if (_damageZone != null && !_damageZone.gameObject.activeSelf)
+            {
+                _damageZone.gameObject.SetActive(true);
+            }
+
+            if (_detectionZone != null && !_detectionZone.gameObject.activeSelf)
+            {
+                _detectionZone.gameObject.SetActive(true);
+            }
+        }
+
+        public void DeactivateAndFlush()
+        {
+            // Bước 1: Xả sạch danh sách mục tiêu đang theo dõi trên cả 2 vùng va chạm trước khi trả về Pool
+            if (_damageZone != null)
+            {
+                _damageZone.DeactivateAndFlush();
+            }
+
+            if (_detectionZone != null)
+            {
+                _detectionZone.DeactivateAndFlush();
+            }
+        }
     }
 }

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: DefaultPlayerStatsConfig
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Player.PlayerStatsConfigSO
   _pixelsPerUnit: 100
-  _baseMaxHP: 200
+  _baseMaxHP: 120
   _baseHPRegen: 5
   _baseArmor: 10
   _baseMoveSpeedPx: 360
-  _baseATK: 55
+  _baseATK: 45
   _baseCritChance: 0.08
   _baseCritDamage: 1.6
   _baseMaxInk: 100
@@ -28,7 +28,7 @@ MonoBehaviour:
   _growthHPRegen: 0.5
   _growthArmor: 1.5
   _growthMoveSpeedPx: 1
-  _growthATK: 10
+  _growthATK: 3
   _growthCritChance: 0.003
   _growthCritDamage: 0
   _growthMaxInk: 3
