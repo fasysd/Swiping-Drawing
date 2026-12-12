@@ -23,6 +23,9 @@ namespace Swiping.Skills
         [SerializeField] private PlayerHealthAndShield _playerHealth;
         [SerializeField] private PlayerExperience _playerExperience;
 
+        [Header("Starting Loadout")]
+        [SerializeField] private StartingLoadoutSO _startingLoadout;
+
         [Header("Optional Initial Unlocked Skills (Debug / Testing)")]
         [SerializeField] private List<DrawSkillDataSO> _initialUnlockedSkills = new List<DrawSkillDataSO>();
 
@@ -47,10 +50,16 @@ namespace Swiping.Skills
                 return;
             }
 
-            // Bước 2: Đăng ký các kỹ năng mở khóa sẵn (nếu có cấu hình để test)
+            // Bước 2: Mở khóa ngay thẻ kỹ năng Vẽ khởi đầu (số lượng 1) được chọn từ MainMenu nếu có
+            if (_startingLoadout != null && _startingLoadout.SelectedDrawSkillData != null)
+            {
+                AddSkillCard(_startingLoadout.SelectedDrawSkillData);
+            }
+
+            // Bước 3: Đăng ký các kỹ năng mở khóa sẵn (nếu có cấu hình để test và chưa mở từ StartingLoadout)
             for (int i = 0; i < _initialUnlockedSkills.Count; i++)
             {
-                if (_initialUnlockedSkills[i] != null)
+                if (_initialUnlockedSkills[i] != null && GetSkillCardCount(_initialUnlockedSkills[i]) == 0)
                 {
                     AddSkillCard(_initialUnlockedSkills[i]);
                 }

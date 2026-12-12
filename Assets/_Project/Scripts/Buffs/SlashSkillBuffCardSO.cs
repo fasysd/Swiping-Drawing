@@ -13,8 +13,24 @@ namespace Swiping.Buffs
 
         public SlashSkillDataSO TargetSkill => _targetSkill;
         public int MaxStacks => _maxStacks;
+        public override int MaxDisplayLevels => Mathf.Max(1, _maxStacks);
         public override BuffCardCategory Category => BuffCardCategory.Skill;
         public override BuffCardVisualType VisualType => BuffCardVisualType.SlashSkill;
+
+        public override string GetDescriptionForLevel(int level)
+        {
+            // Bước 1: Chuẩn hóa chỉ số cấp độ trong khoảng [1.._maxStacks]
+            int clampedLevel = Mathf.Clamp(level, 1, Mathf.Max(1, _maxStacks));
+            int index = clampedLevel - 1;
+
+            // Bước 2: Trả về mô tả tương ứng với cấp độ yêu cầu nếu đã cấu hình, ngược lại dùng mô tả mặc định
+            if (_levelDescriptions != null && index >= 0 && index < _levelDescriptions.Length && !string.IsNullOrWhiteSpace(_levelDescriptions[index]))
+            {
+                return _levelDescriptions[index];
+            }
+
+            return base.GetDescriptionForLevel(level);
+        }
 
         public override bool IsEligible(BuffContext context)
         {

@@ -23,6 +23,9 @@ namespace Swiping.Skills.Slash
         [SerializeField] private SlashHitbox _slashHitbox;
         [SerializeField] private Transform _worldEffectContainer;
 
+        [Header("Starting Loadout")]
+        [SerializeField] private StartingLoadoutSO _startingLoadout;
+
         [Header("Optional Initial Unlocked Skills (Debug / Testing)")]
         [SerializeField] private List<SlashSkillDataSO> _initialUnlockedSkills = new List<SlashSkillDataSO>();
 
@@ -49,10 +52,16 @@ namespace Swiping.Skills.Slash
                 _worldEffectContainer = new GameObject("WorldEffectContainer").transform;
             }
 
-            // Bước 2: Mở khóa sẵn các kỹ năng chém cấu hình để test (nếu có)
+            // Bước 2: Mở khóa ngay thẻ kỹ năng Chém khởi đầu (số lượng 1) được chọn từ MainMenu nếu có
+            if (_startingLoadout != null && _startingLoadout.SelectedSlashSkillData != null)
+            {
+                AddSkillCard(_startingLoadout.SelectedSlashSkillData);
+            }
+
+            // Bước 3: Mở khóa sẵn các kỹ năng chém cấu hình để test (nếu có và chưa được mở từ StartingLoadout)
             for (int i = 0; i < _initialUnlockedSkills.Count; i++)
             {
-                if (_initialUnlockedSkills[i] != null)
+                if (_initialUnlockedSkills[i] != null && GetSkillCardCount(_initialUnlockedSkills[i]) == 0)
                 {
                     AddSkillCard(_initialUnlockedSkills[i]);
                 }

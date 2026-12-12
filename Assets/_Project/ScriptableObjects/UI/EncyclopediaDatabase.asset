@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 066c22b2fcff5734abb3964e466ec60f, type: 3}
+  m_Name: EncyclopediaDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.UI.Encyclopedia.EncyclopediaDatabaseSO
+  _buffCards:
+  - {fileID: 11400000, guid: 73a42f41960839e4dab593847fa7c249, type: 2}
+  - {fileID: 11400000, guid: dc015e26c2d9b0041a17e79db61c6fc9, type: 2}
+  - {fileID: 11400000, guid: 7960118a476080e418e074caba52a1b0, type: 2}
+  - {fileID: 11400000, guid: b271d0a778c98ca4c924bd8d29b7f998, type: 2}
+  - {fileID: 11400000, guid: 36874584bd4d2614f8509cf465fc1b40, type: 2}
+  - {fileID: 11400000, guid: a382a09dce4615b4f9f49977bd84ec50, type: 2}
+  - {fileID: 11400000, guid: 1c0f8f6d7844f3146bc40d64ffa05a6b, type: 2}
+  - {fileID: 11400000, guid: d243283bcec33ae44bb9ff58f85747ff, type: 2}
+  - {fileID: 11400000, guid: 100437f4bcb642b42a4edf809688307e, type: 2}
+  - {fileID: 11400000, guid: 6a407a8c69c73c84dbdfacc4b46c3ef3, type: 2}
+  - {fileID: 11400000, guid: 86c2c4885517abb4a81144200408533d, type: 2}
+  - {fileID: 11400000, guid: 84f45f2061e1c8e47b706f32b6ed1147, type: 2}
+  - {fileID: 11400000, guid: e8dfcd030edde9046b547c96713dc6d4, type: 2}
+  - {fileID: 11400000, guid: e4403733e6717b84da630196b89c5cd0, type: 2}
+  - {fileID: 11400000, guid: b898f253e0306794092f59733870dbaa, type: 2}
+  - {fileID: 11400000, guid: 02aa1ec8a362c5d43b39e6a2839abbd5, type: 2}
+  - {fileID: 11400000, guid: 21f07af84ab187944aa09f74f0a0d600, type: 2}
+  - {fileID: 11400000, guid: 054cc18a49ab38b4d9ff0e4099271c9e, type: 2}
+  - {fileID: 11400000, guid: e1152e424d387844789a907cf2f8ee4f, type: 2}
+  - {fileID: 11400000, guid: 6b8d157e7cba5c849bd7b57cd09e9a59, type: 2}
+  - {fileID: 11400000, guid: 0be0cb7f881991f4ea9ec27d1f0f43de, type: 2}
+  - {fileID: 11400000, guid: a5f8e39407c6d1b4eba777f3c60d9370, type: 2}
+  _enemies:
+  - {fileID: 11400000, guid: 49bf01e5f6526db4899295ed066ea1bc, type: 2}
+  - {fileID: 11400000, guid: 88b51068b2724b74f9c0b5a5b7e1ddcd, type: 2}
+  - {fileID: 11400000, guid: 2e05eb09c701f5c4ea9052806ee24c11, type: 2}
+  - {fileID: 11400000, guid: 8bd95d64dd0a9e84ab21e4b29536477c, type: 2}
+  - {fileID: 11400000, guid: 1eb311c7a7079ba43b67eddd9cc9fe51, type: 2}
+  - {fileID: 11400000, guid: 33e3d99f046321047af5c58f05d97604, type: 2}
+  - {fileID: 11400000, guid: 8d31bd48efbb46f43b48fd66b935baef, type: 2}
+  - {fileID: 11400000, guid: 9ca7ab52ee15b0148a5f546d982b6061, type: 2}
+  - {fileID: 11400000, guid: ecc67d92f0e03ae48aa441b66c7a61ec, type: 2}
+  - {fileID: 11400000, guid: 55f7dfea0d7c5de46a1abffb9441f10c, type: 2}
+  - {fileID: 11400000, guid: 36b09767a9e4849438b67db3090a989a, type: 2}
+  _buffCardTheme: {fileID: 11400000, guid: 6409a387db181c146a950cec214304df, type: 2}
+  _normalEnemyCardSprite: {fileID: 3609959554996883812, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}
+  _bossEnemyCardSprite: {fileID: 693384124834221472, guid: 2f2cd0bb5cf73ed4e81169c3cb02e96a, type: 3}

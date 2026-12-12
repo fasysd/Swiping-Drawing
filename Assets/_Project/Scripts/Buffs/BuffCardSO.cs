@@ -17,8 +17,15 @@ namespace Swiping.Buffs
 
         public abstract BuffCardCategory Category { get; }
         public abstract BuffCardVisualType VisualType { get; }
+        public virtual int MaxDisplayLevels => 1;
         public abstract bool IsEligible(BuffContext context);
         public abstract void Apply(BuffContext context);
+
+        public virtual string GetDescriptionForLevel(int level)
+        {
+            // Bước 1: Trả về mô tả mặc định cho thẻ 1 cấp; thẻ kỹ năng nhiều cấp sẽ ghi đè để lấy mô tả theo cấp
+            return _description;
+        }
 
         public virtual string GetDescription(BuffContext context)
         {

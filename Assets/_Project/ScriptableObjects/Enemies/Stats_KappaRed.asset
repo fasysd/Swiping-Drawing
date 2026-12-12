@@ -17,3 +17,6 @@ MonoBehaviour:
   _baseATK: 5
   _baseArmor: 6
   _moveSpeed: 350
+  _faceset: {fileID: -7527145504033472756, guid: 8f4d3c570163c6042aaa482e950155d0, type: 3}
+  _isBoss: 0
+  _combatMechanicDescription: "Bi\u1EBFn th\u1EC3 Kappa \u0110\u1ECF hung h\xE3n h\u01A1n v\u1EDBi l\u01B0\u1EE3ng m\xE1u v\xE0 s\u1EE9c t\u1EA5n c\xF4ng cao. \xC1p s\xE1t li\xEAn t\u1EE5c v\xE0 tung c\xFA h\xFAc c\u1EADn chi\u1EBFn m\u1EA1nh."

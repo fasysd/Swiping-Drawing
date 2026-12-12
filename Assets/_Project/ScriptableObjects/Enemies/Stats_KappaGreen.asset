@@ -17,3 +17,6 @@ MonoBehaviour:
   _baseATK: 3
   _baseArmor: 5
   _moveSpeed: 350
+  _faceset: {fileID: -7527145504033472756, guid: 7c2560a8e579f26448b05daca208b4f0, type: 3}
+  _isBoss: 0
+  _combatMechanicDescription: "Qu\xE1i c\u1EADn chi\u1EBFn nhanh nh\u1EB9n. Khi ti\u1EBFp c\u1EADn trong t\u1EA7m t\u1EA5n c\xF4ng s\u1EBD lao ng\u01B0\u1EDDi h\xFAc th\u1EB3ng v\xE0o ng\u01B0\u1EDDi ch\u01A1i g\xE2y s\xE1t th\u01B0\u01A1ng v\u1EADt l\xFD."
