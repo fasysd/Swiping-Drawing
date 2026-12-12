@@ -212265,6 +212265,7 @@ MonoBehaviour:
   _playerHealth: {fileID: 1308801918}
   _knockbackDamping: 10
   _textSpawnHeightOffset: 1.2
+  _pullTextCooldown: 0.45
 --- !u!1 &1308873673
 GameObject:
   m_ObjectHideFlags: 0
@@ -364844,6 +364845,7 @@ MonoBehaviour:
   _skillExecutor: {fileID: 1577198816}
   _gameplayCamera: {fileID: 1547590567}
   _screenInkTrail: {fileID: 856029392}
+  _playerStatusController: {fileID: 1308801922}
   _drawAction: {fileID: -5133128564794907720, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _pointerPositionAction: {fileID: 988142338490662929, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _gestureTemplates:
@@ -364891,6 +364893,7 @@ MonoBehaviour:
   _slashHitbox: {fileID: 522796223}
   _gameplayCamera: {fileID: 1547590567}
   _drawingController: {fileID: 1577198817}
+  _playerStatusController: {fileID: 1308801922}
   _slashAction: {fileID: 7267193998432326983, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _toggleAutoSlashAction: {fileID: 3447032090407299249, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _pointerPositionAction: {fileID: 988142338490662929, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -17,6 +17,7 @@ namespace Swiping.Combat
         [SerializeField] private SlashHitbox _slashHitbox;
         [SerializeField] private Camera _gameplayCamera;
         [SerializeField] private DrawingController _drawingController;
+        [SerializeField] private PlayerStatusController _playerStatusController;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _slashAction;
@@ -27,13 +28,14 @@ namespace Swiping.Combat
         [SerializeField] private float _slashHeightOffset = 0.5f;
 
         private bool _isSlashing;
+        private bool _isManualSlashHeld;
         private bool _isAutoSlashEnabled;
 
         private void Awake()
         {
             // Bước 1: Kiểm tra đầy đủ tham chiếu bắt buộc từ Inspector
             if (_matchStateController == null || _playerStats == null || _playerExperience == null
-                || _slashHitbox == null || _gameplayCamera == null || _drawingController == null)
+                || _slashHitbox == null || _gameplayCamera == null || _drawingController == null || _playerStatusController == null)
             {
                 Debug.LogError($"[{nameof(ManualSlashController)}] Thiếu tham chiếu trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -97,24 +99,33 @@ namespace Swiping.Combat
                 _matchStateController.OnStateChanged -= HandleMatchStateChanged;
             }
 
+            _isManualSlashHeld = false;
             _isAutoSlashEnabled = false;
             StopSlash();
         }
 
         private void Update()
         {
-            // Bước 1: Khi đang chém (giữ chuột hoặc AutoSlash) ở trạng thái Playing và không vẽ hình, di chuyển hitbox theo chuột trên XZ
-            if (!_isSlashing)
-            {
-                return;
-            }
+            // Bước 1: Kiểm tra người chơi có đang yêu cầu chém (giữ chuột hoặc AutoSlash) và điều kiện hợp lệ (không bị khống chế)
+            bool wantsSlash = _isManualSlashHeld || _isAutoSlashEnabled;
+            bool canSlash = _matchStateController.CurrentState == MatchState.Playing
+                            && !_drawingController.IsDrawing
+                            && !_playerStatusController.IsCrowdControlled;
 
-            if (_matchStateController.CurrentState != MatchState.Playing || _drawingController.IsDrawing)
+            if (!wantsSlash || !canSlash)
             {
                 StopSlash();
                 return;
             }
 
+            // Bước 2: Nếu đang hợp lệ và chưa bật SlashHitbox (ví dụ vừa hết khống chế) thì tự động bật lại
+            if (!_isSlashing)
+            {
+                StartSlashAtPointer();
+                return;
+            }
+
+            // Bước 3: Di chuyển hitbox chém theo con trỏ chuột trên mặt phẳng XZ
             Vector2 screenPos = _pointerPositionAction.action.ReadValue<Vector2>();
             if (XZPlanePointerUtility.TryGetWorldPointOnXZ(_gameplayCamera, screenPos, _slashHeightOffset, out Vector3 worldPointXZ))
             {
@@ -135,8 +146,11 @@ namespace Swiping.Combat
                 return;
             }
 
-            // Bước 2: Nếu chưa kích hoạt thì bắt đầu nhát vuốt tại vị trí con trỏ
-            if (!_isSlashing)
+            // Bước 2: Luôn ghi nhận tín hiệu giữ chuột yêu cầu chém của người chơi (kể cả khi đang bị khống chế)
+            _isManualSlashHeld = true;
+
+            // Bước 3: Chỉ kích hoạt SlashHitbox khi không bị khống chế
+            if (!_isSlashing && !_playerStatusController.IsCrowdControlled)
             {
                 StartSlashAtPointer();
             }
@@ -144,7 +158,8 @@ namespace Swiping.Combat
 
         private void HandleSlashCanceled(InputAction.CallbackContext context)
         {
-            // Bước 1: Chỉ tắt nhát vuốt khi nhả chuột nếu KHÔNG bật chế độ AutoSlash
+            // Bước 1: Xóa trạng thái giữ chuột; chỉ tắt nhát vuốt nếu KHÔNG bật chế độ AutoSlash
+            _isManualSlashHeld = false;
             if (!_isAutoSlashEnabled)
             {
                 StopSlash();
@@ -164,11 +179,11 @@ namespace Swiping.Combat
                 return;
             }
 
-            // Bước 2: Đảo trạng thái AutoSlash (Double Click để bật, Double Click lại để tắt)
+            // Bước 2: Đảo trạng thái AutoSlash (vẫn ghi nhận tín hiệu bật/tắt ngay cả khi đang bị khống chế)
             _isAutoSlashEnabled = !_isAutoSlashEnabled;
             if (_isAutoSlashEnabled)
             {
-                if (!_isSlashing)
+                if (!_isSlashing && !_playerStatusController.IsCrowdControlled)
                 {
                     StartSlashAtPointer();
                 }
@@ -181,15 +196,17 @@ namespace Swiping.Combat
 
         private void HandleDrawingStateChanged(bool isDrawing)
         {
-            // Bước 1: Khi bắt đầu vẽ hình thì tạm tắt chém thường (giữ nguyên cờ _isAutoSlashEnabled)
+            // Bước 1: Khi bắt đầu vẽ hình thì tạm tắt chém thường (giữ nguyên tín hiệu _isAutoSlashEnabled / _isManualSlashHeld)
             if (isDrawing)
             {
                 StopSlash();
                 return;
             }
 
-            // Bước 2: Khi kết thúc vẽ và đang ở trạng thái Playing, nếu trước đó đang bật AutoSlash thì tự động chém tiếp
-            if (_isAutoSlashEnabled && _matchStateController.CurrentState == MatchState.Playing)
+            // Bước 2: Khi kết thúc vẽ và đang ở trạng thái Playing, nếu không bị khống chế thì tự động chém tiếp
+            if ((_isAutoSlashEnabled || _isManualSlashHeld)
+                && _matchStateController.CurrentState == MatchState.Playing
+                && !_playerStatusController.IsCrowdControlled)
             {
                 StartSlashAtPointer();
             }
@@ -197,20 +214,24 @@ namespace Swiping.Combat
 
         private void HandleMatchStateChanged(MatchState newState)
         {
-            // Bước 1: Tạm tắt hitbox nếu rời khỏi trạng thái Playing; tắt hẳn AutoSlash nếu GameOver
+            // Bước 1: Tạm tắt hitbox nếu rời khỏi trạng thái Playing; tắt hẳn yêu cầu chém nếu GameOver
             if (newState != MatchState.Playing)
             {
                 if (newState == MatchState.GameOver)
                 {
                     _isAutoSlashEnabled = false;
+                    _isManualSlashHeld = false;
                 }
 
                 StopSlash();
                 return;
             }
 
-            // Bước 2: Khi quay lại Playing, khôi phục chém liên tục nếu AutoSlash đang bật và không ở trạng thái Vẽ
-            if (_isAutoSlashEnabled && !_drawingController.IsDrawing && !_isSlashing)
+            // Bước 2: Khi quay lại Playing, khôi phục chém liên tục nếu có tín hiệu chém và không bị khống chế
+            if ((_isAutoSlashEnabled || _isManualSlashHeld)
+                && !_drawingController.IsDrawing
+                && !_playerStatusController.IsCrowdControlled
+                && !_isSlashing)
             {
                 StartSlashAtPointer();
             }

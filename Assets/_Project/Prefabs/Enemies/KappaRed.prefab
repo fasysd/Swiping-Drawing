@@ -426,6 +426,7 @@ GameObject:
   - component: {fileID: 7061799118523955457}
   - component: {fileID: 2691423600835855143}
   - component: {fileID: -2018784958773363131}
+  - component: {fileID: 5173850069042056731}
   m_Layer: 7
   m_Name: KappaRed
   m_TagString: Untagged
@@ -621,6 +622,7 @@ MonoBehaviour:
   _lungeMotion: {fileID: 7061799118523955457}
   _characterAnimator: {fileID: 502522814286668927}
   _attackCooldown: 3.2
+  _onHitEffect: {fileID: 5173850069042056731}
 --- !u!195 &-2018784958773363131
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -643,6 +645,20 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &5173850069042056731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8638233790847564567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4634387f762e4b1408a52f1cd9040833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyStunOnHitEffect
+  _chance: 0.05
+  _stunDuration: 1
 --- !u!1 &9066770717490358092
 GameObject:
   m_ObjectHideFlags: 0

@@ -283,6 +283,7 @@ GameObject:
   - component: {fileID: 7523280947469726520}
   - component: {fileID: 7720564328620816988}
   - component: {fileID: -7865292948799808891}
+  - component: {fileID: 2390596255803761072}
   m_Layer: 7
   m_Name: Larva2
   m_TagString: Untagged
@@ -478,6 +479,7 @@ MonoBehaviour:
   _lungeMotion: {fileID: 7523280947469726520}
   _characterAnimator: {fileID: 5024888332308912164}
   _attackCooldown: 3.2
+  _onHitEffect: {fileID: 2390596255803761072}
 --- !u!195 &-7865292948799808891
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -500,6 +502,21 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &2390596255803761072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5791284865013771817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd2f6e6424a12254a85a28561592140a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemySlowOnHitEffect
+  _chance: 0.25
+  _slowRatio: 0.25
+  _slowDuration: 2
 --- !u!1 &5917234636147285648
 GameObject:
   m_ObjectHideFlags: 0

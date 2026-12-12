@@ -20,6 +20,8 @@ namespace Swiping.Enemies
         private int _attackerLevel;
         private float _elapsedLifetime;
         private bool _isInitialized;
+        private Transform _homingTarget;
+        private float _homingTurnSpeedDeg;
 
         private void Awake()
         {
@@ -47,9 +49,11 @@ namespace Swiping.Enemies
             float speed,
             float rawDamage,
             int attackerLevel,
-            MatchStateController matchStateController)
+            MatchStateController matchStateController,
+            Transform homingTarget = null,
+            float homingTurnSpeedDeg = 0f)
         {
-            // Bước 1: Khởi tạo hướng bay thẳng, vận tốc và thông số sát thương của viên đạn
+            // Bước 1: Khởi tạo hướng bay thẳng, vận tốc, thông số sát thương và mục tiêu bám nhẹ (nếu có)
             _directionXZ = new Vector3(directionXZ.x, 0f, directionXZ.z).normalized;
             if (_directionXZ.sqrMagnitude < 0.001f)
             {
@@ -60,6 +64,8 @@ namespace Swiping.Enemies
             _rawDamage = rawDamage;
             _attackerLevel = attackerLevel;
             _matchStateController = matchStateController;
+            _homingTarget = homingTarget;
+            _homingTurnSpeedDeg = Mathf.Max(0f, homingTurnSpeedDeg);
             _elapsedLifetime = 0f;
             _isInitialized = true;
         }
@@ -86,6 +92,18 @@ namespace Swiping.Enemies
             {
                 _rb.linearVelocity = Vector3.zero;
                 return;
+            }
+
+            // Bước 2: Nếu bật bám mục tiêu nhẹ thì xoay dần hướng bay trên mặt phẳng XZ về phía mục tiêu
+            if (_homingTarget != null && _homingTurnSpeedDeg > 0f)
+            {
+                Vector3 toTargetXZ = _homingTarget.position - transform.position;
+                toTargetXZ.y = 0f;
+                if (toTargetXZ.sqrMagnitude > 0.001f)
+                {
+                    float maxRadiansDelta = _homingTurnSpeedDeg * Mathf.Deg2Rad * Time.fixedDeltaTime;
+                    _directionXZ = Vector3.RotateTowards(_directionXZ, toTargetXZ.normalized, maxRadiansDelta, 0f).normalized;
+                }
             }
 
             _rb.linearVelocity = _directionXZ * _speed;

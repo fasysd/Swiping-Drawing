@@ -278,6 +278,7 @@ GameObject:
   - component: {fileID: 7648593226131049302}
   - component: {fileID: 4120405807810949402}
   - component: {fileID: 5699573250897996965}
+  - component: {fileID: 5386546639102615981}
   m_Layer: 7
   m_Name: Mollusc2
   m_TagString: Untagged
@@ -473,6 +474,7 @@ MonoBehaviour:
   _lungeMotion: {fileID: 7648593226131049302}
   _characterAnimator: {fileID: 1553452275503413608}
   _attackCooldown: 3.2
+  _onHitEffect: {fileID: 5386546639102615981}
 --- !u!195 &5699573250897996965
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -495,6 +497,20 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &5386546639102615981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6046477016307913457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f75c9b04a86f0d748b1b54eaa124982e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyKnockbackOnHitEffect
+  _chance: 0.15
+  _knockbackForce: 8
 --- !u!1 &6434676393964999490
 GameObject:
   m_ObjectHideFlags: 0

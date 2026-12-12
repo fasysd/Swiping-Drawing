@@ -13,6 +13,10 @@ namespace Swiping.Enemies
         [SerializeField] private float _projectileSpeed = 7.5f;
         [SerializeField] private float _castCheckHeight = 0.55f;
 
+        [Header("Homing Settings")]
+        [SerializeField] private bool _enableHoming;
+        [SerializeField] private float _homingTurnSpeedDeg = 45f;
+
         protected override void Awake()
         {
             base.Awake();
@@ -80,7 +84,9 @@ namespace Swiping.Enemies
                             _projectileSpeed,
                             _enemyController.CurrentATK,
                             _enemyController.CurrentLevel,
-                            _enemyController.MatchStateController);
+                            _enemyController.MatchStateController,
+                            homingTarget: _enableHoming ? targetTf : null,
+                            homingTurnSpeedDeg: _enableHoming ? _homingTurnSpeedDeg : 0f);
                     }
                 },
                 onCompleted: () =>

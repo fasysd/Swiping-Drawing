@@ -302,7 +302,7 @@ namespace Swiping.Core
             SpawnTextInternal(TextValueType.EnemyHeal, Mathf.RoundToInt(healAmount).ToString(), worldPosition, isCritical);
         }
 
-        public void ShowShieldDamageBlocked(float absorbedAmount, Vector3 worldPosition, bool isCritical = false)
+        public void ShowShieldDamageBlocked(float absorbedAmount,    Vector3 worldPosition, bool isCritical = false)
         {
             // Bước 1: Định dạng lượng sát thương bị khiên chặn sang số nguyên và hiển thị
             SpawnTextInternal(TextValueType.ShieldDamageBlocked, Mathf.RoundToInt(absorbedAmount).ToString(), worldPosition, isCritical);

@@ -5,6 +5,9 @@ namespace Swiping.Enemies
 {
     public class EnemyMeleeLungeAttack : EnemyAttackBehaviourBase
     {
+        [Header("Optional On-Hit Effect")]
+        [SerializeField] private EnemyMeleeHitEffectBase _onHitEffect;
+
         protected override void ExecuteAttack()
         {
             // Bước 1: Lấy mục tiêu hiện tại và xoay hướng nhìn về phía mục tiêu
@@ -36,7 +39,11 @@ namespace Swiping.Enemies
                             IsCritical = false,
                             ArmorPenetrationRatio = 0f
                         };
-                        targetDamageable.TakeDamage(payload);
+                        DamageResult result = targetDamageable.TakeDamage(payload);
+                        if (_onHitEffect != null && result.FinalDamage > 0f && !targetDamageable.IsDead)
+                        {
+                            _onHitEffect.OnMeleeHit(_enemyController, targetTf, targetDamageable, result);
+                        }
                     }
                 },
                 onCompleted: () =>

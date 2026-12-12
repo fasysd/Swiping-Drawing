@@ -13,11 +13,14 @@ namespace Swiping.Player
         [Header("Status Settings")]
         [SerializeField] private float _knockbackDamping = 10f;
         [SerializeField] private float _textSpawnHeightOffset = 1.2f;
+        [SerializeField] private float _pullTextCooldown = 0.45f;
 
         private float _stunTimer;
         private float _slowTimer;
+        private float _pullTextTimer;
 
         public bool IsStunned => _stunTimer > 0f;
+        public bool IsCrowdControlled => IsStunned;
         public float SlowRatio { get; private set; }
         public Vector3 KnockbackVelocity { get; private set; }
 
@@ -56,7 +59,13 @@ namespace Swiping.Player
                 }
             }
 
-            // Bước 4: Tắt dần vận tốc đẩy lùi trên mặt phẳng XZ
+            // Bước 4: Giảm thời gian giãn cách hiển thị chữ Hút
+            if (_pullTextTimer > 0f)
+            {
+                _pullTextTimer = Mathf.Max(0f, _pullTextTimer - Time.deltaTime);
+            }
+
+            // Bước 5: Tắt dần vận tốc đẩy lùi trên mặt phẳng XZ
             if (KnockbackVelocity.sqrMagnitude > 0.001f)
             {
                 KnockbackVelocity = Vector3.MoveTowards(KnockbackVelocity, Vector3.zero, _knockbackDamping * Time.deltaTime);
@@ -133,6 +142,13 @@ namespace Swiping.Player
             if (toCenter.sqrMagnitude > 0.01f)
             {
                 KnockbackVelocity += toCenter.normalized * (pullSpeed * deltaTime);
+            }
+
+            // Bước 2: Hiển thị chữ Hút theo nhịp cooldown để tránh spam
+            if (_pullTextTimer <= 0f && TextValueManager.Instance != null)
+            {
+                _pullTextTimer = _pullTextCooldown;
+                TextValueManager.Instance.ShowStatusPull(GetTextSpawnPosition());
             }
         }
 

@@ -19,5 +19,5 @@ MonoBehaviour:
   _moveSpeed: 350
   _faceset: {fileID: -7527145504033472756, guid: e61a210350846d64798652c6d3ba125a, type: 3}
   _isBoss: 0
-  _combatMechanicDescription: "Qu\xE1i c\u1EADn chi\u1EBFn s\u1EDF h\u1EEFu l\u1EDBp v\u1ECF c\u1EE9ng c\xE1p v\u1EDBi gi\xE1p v\xE0 m\xE1u t\u1ED1t. Ti\u1EBFn ch\u1EADm nh\u01B0ng b\u1EC1n b\u1EC9, h\xFAc c\u1EADn chi\u1EBFn khi \xE1p s\xE1t."
-  _combatMechanicDescriptionEn: Armored melee monster with sturdy Armor and HP. Advances steadily and lunges when within melee range.
+  _combatMechanicDescription: "Qu\xE1i c\u1EADn chi\u1EBFn s\u1EDF h\u1EEFu l\u1EDBp v\u1ECF c\u1EE9ng c\xE1p. Ti\u1EBFn ch\u1EADm nh\u01B0ng b\u1EC1n b\u1EC9, khi t\u1EA5n c\xF4ng tr\xFAng c\xF3 15% g\xE2y th\xEAm m\u1ED9t \u0111\xF2n b\u1EB1ng 50% ATK."
+  _combatMechanicDescriptionEn: Armored melee monster with sturdy Armor and HP. Advances steadily and has a 15% chance on hit to deal an extra strike for 50% ATK.

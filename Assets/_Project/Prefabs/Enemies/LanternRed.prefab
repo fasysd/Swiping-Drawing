@@ -707,6 +707,8 @@ MonoBehaviour:
   _lungeDistance: 0.45
   _projectileSpeed: 5
   _castCheckHeight: 0.55
+  _enableHoming: 1
+  _homingTurnSpeedDeg: 45
 --- !u!195 &5190101496480289077
 NavMeshAgent:
   m_ObjectHideFlags: 0

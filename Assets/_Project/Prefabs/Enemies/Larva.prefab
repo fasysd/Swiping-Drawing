@@ -505,6 +505,7 @@ GameObject:
   - component: {fileID: 591098534730967990}
   - component: {fileID: 6523052399337290622}
   - component: {fileID: 8491003012649245300}
+  - component: {fileID: 8968894258316259200}
   m_Layer: 7
   m_Name: Larva
   m_TagString: Untagged
@@ -700,6 +701,7 @@ MonoBehaviour:
   _lungeMotion: {fileID: 591098534730967990}
   _characterAnimator: {fileID: 7755840336247306211}
   _attackCooldown: 3.2
+  _onHitEffect: {fileID: 8968894258316259200}
 --- !u!195 &8491003012649245300
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -722,3 +724,17 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &8968894258316259200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8737791393404466069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22914306443c7ea4295f3e45df5b0ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyPullOnHitEffect
+  _chance: 0.15
+  _pullStrength: 7

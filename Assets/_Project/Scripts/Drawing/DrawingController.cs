@@ -18,6 +18,7 @@ namespace Swiping.Drawing
         [SerializeField] private DrawSkillExecutor _skillExecutor;
         [SerializeField] private Camera _gameplayCamera;
         [SerializeField] private ScreenInkTrailGraphic _screenInkTrail;
+        [SerializeField] private PlayerStatusController _playerStatusController;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _drawAction;
@@ -43,7 +44,7 @@ namespace Swiping.Drawing
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _screenInkTrail == null)
+            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _screenInkTrail == null || _playerStatusController == null)
             {
                 Debug.LogError($"[{nameof(DrawingController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -148,8 +149,8 @@ namespace Swiping.Drawing
 
         private void HandleDrawStarted(InputAction.CallbackContext context)
         {
-            // Bước 1: Kiểm tra trạng thái Playing, không bấm lên UI và còn mực
-            if (_matchStateController.CurrentState != MatchState.Playing)
+            // Bước 1: Kiểm tra trạng thái Playing, không bị khống chế, không bấm lên UI và còn mực
+            if (_matchStateController.CurrentState != MatchState.Playing || _playerStatusController.IsCrowdControlled)
             {
                 return;
             }
