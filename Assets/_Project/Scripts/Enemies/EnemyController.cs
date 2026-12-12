@@ -53,6 +53,7 @@ namespace Swiping.Enemies
 
         public event Action<EnemyController> OnEnemyDied;
         public event Action<IDamageable> OnDeath;
+        public event Action<DamageResult> OnDamaged;
 
         private void Awake()
         {
@@ -213,13 +214,20 @@ namespace Swiping.Enemies
 
             UpdateVisuals();
 
-            return new DamageResult
+            DamageResult result = new DamageResult
             {
                 FinalDamage = finalDamage,
                 ShieldAbsorbed = 0f,
                 HealthLost = finalDamage,
                 TargetKilled = killed
             };
+
+            if (finalDamage > 0f)
+            {
+                OnDamaged?.Invoke(result);
+            }
+
+            return result;
         }
 
         public void ApplyKnockback(Vector3 directionXZ, float force)

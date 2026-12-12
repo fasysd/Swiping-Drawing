@@ -11,6 +11,7 @@ namespace Swiping.Player
         [SerializeField] private PlayerStats _stats;
         [SerializeField] private MatchStateController _matchStateController;
         [SerializeField] private CharacterAnimatorController _characterAnimator;
+        [SerializeField] private PlayerStatusController _statusController;
 
         [Header("Input")]
         [SerializeField] private InputActionReference _moveAction;
@@ -57,8 +58,8 @@ namespace Swiping.Player
 
         private void Update()
         {
-            // Bước 1: Đọc vector di chuyển 8 hướng từ Unity Input System (khóa khi trận đấu tạm dừng hoặc đang vẽ)
-            if (_matchStateController.IsSimulationPaused)
+            // Bước 1: Đọc vector di chuyển 8 hướng từ Unity Input System (khóa khi trận đấu tạm dừng, đang vẽ hoặc bị choáng)
+            if (_matchStateController.IsSimulationPaused || (_statusController != null && _statusController.IsStunned))
             {
                 _moveInput = Vector2.zero;
                 _characterAnimator.SetAction(CharacterAnimAction.Idle);
@@ -81,14 +82,24 @@ namespace Swiping.Player
                 return;
             }
 
-            // Bước 2: Quy đổi hướng 2D thành vận tốc 3D trên mặt phẳng XZ theo MoveSpeedUnits (MoveSpeed / PPU)
+            // Bước 2: Quy đổi hướng 2D thành vận tốc 3D trên mặt phẳng XZ có tính Làm chậm và Đẩy lùi
             Vector3 moveDirectionXZ = new Vector3(_moveInput.x, 0f, _moveInput.y);
             if (moveDirectionXZ.sqrMagnitude > 1f)
             {
                 moveDirectionXZ.Normalize();
             }
 
-            _rb.linearVelocity = moveDirectionXZ * _stats.MoveSpeedUnits;
+            float slowMultiplier = _statusController != null ? (1f - _statusController.SlowRatio) : 1f;
+            Vector3 knockbackXZ = _statusController != null ? _statusController.KnockbackVelocity : Vector3.zero;
+
+            Vector3 voluntaryVelocity = (_statusController != null && _statusController.IsStunned)
+                ? Vector3.zero
+                : moveDirectionXZ * (_stats.MoveSpeedUnits * slowMultiplier);
+
+            _rb.linearVelocity = new Vector3(
+                voluntaryVelocity.x + knockbackXZ.x,
+                0f,
+                voluntaryVelocity.z + knockbackXZ.z);
         }
     }
 }
