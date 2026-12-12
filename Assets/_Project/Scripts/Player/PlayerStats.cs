@@ -69,6 +69,19 @@ namespace Swiping.Player
             }
         }
 
+        public float GetBaseStatAtCurrentLevel(StatType statType)
+        {
+            // Bước 1: Lấy chỉ số gốc theo cấp độ hiện tại của nhân vật (chưa cộng thẻ buff)
+            int level = _experience != null ? _experience.Level : 1;
+            return _config != null ? _config.GetBaseAtLevel(statType, level) : 0f;
+        }
+
+        public float GetFlatBonus(StatType statType)
+        {
+            // Bước 1: Lấy tổng giá trị cộng thêm từ các thẻ buff chỉ số đã thu thập
+            return _flatBonuses.TryGetValue(statType, out float bonus) ? bonus : 0f;
+        }
+
         public float GetStat(StatType statType)
         {
             // Bước 1: Lấy chỉ số gốc theo cấp hiện tại của nhân vật

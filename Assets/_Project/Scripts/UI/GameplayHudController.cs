@@ -40,16 +40,13 @@ namespace Swiping.UI
         [SerializeField] private Text _matchInfoText;
         [SerializeField] private Text _playerStatsSummaryText;
 
-        [Header("Unlocked Skills Bar")]
-        [SerializeField] private Transform _skillsContainer;
-        [SerializeField] private SkillSlotView _skillSlotPrefab;
-
         [Header("Pending Buffs Button")]
         [SerializeField] private Button _openBuffButton;
         [SerializeField] private Image _openBuffButtonImage;
         [SerializeField] private Text _pendingPicksText;
 
         [Header("Pause Panel")]
+        [SerializeField] private Button _pauseButton;
         [SerializeField] private GameObject _pausePanel;
         [SerializeField] private Button _resumeButton;
         [SerializeField] private Button _pauseRestartButton;
@@ -59,9 +56,6 @@ namespace Swiping.UI
         [SerializeField] private Color _alertPendingColorA = new Color(0.95f, 0.55f, 0.1f, 1f);
         [SerializeField] private Color _alertPendingColorB = new Color(1f, 0.25f, 0.2f, 1f);
 
-        private readonly List<SkillSlotView> _spawnedSlots = new List<SkillSlotView>();
-        private IReadOnlyList<UnlockedSkillSnapshot> _cachedDrawSnapshots;
-        private IReadOnlyList<UnlockedSlashSkillSnapshot> _cachedSlashSnapshots;
         private Coroutine _alertBlinkCoroutine;
 
         private float _cachedHp;
@@ -82,8 +76,7 @@ namespace Swiping.UI
             if (_hpFillImage == null || _shieldFillImage == null
                 || _inkFillImage == null
                 || _expFillImage == null
-                || _openBuffButton == null || _pendingPicksText == null
-                || _skillsContainer == null || _skillSlotPrefab == null)
+                || _openBuffButton == null || _pendingPicksText == null)
             {
                 Debug.LogError($"[{nameof(GameplayHudController)}] Thiếu tham chiếu thành phần UI trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -104,14 +97,17 @@ namespace Swiping.UI
             _playerInk.OnInkChanged += HandleInkChanged;
             _playerExperience.OnExpChanged += HandleExpChanged;
             _playerStats.OnStatsChanged += HandleStatsChanged;
-            _skillExecutor.OnSkillsUpdated += HandleSkillsUpdated;
-            _slashSkillExecutor.OnSlashSkillsUpdated += HandleSlashSkillsUpdated;
             _buffDeckController.OnPendingPicksChanged += HandlePendingPicksChanged;
             _buffDeckController.OnPendingPicksAlertStateChanged += HandlePendingAlertChanged;
             _matchStateController.OnStateChanged += HandleMatchStateChanged;
             _matchStateController.OnMatchStatsChanged += HandleMatchStatsChanged;
 
             _openBuffButton.onClick.AddListener(HandleOpenBuffButtonClicked);
+
+            if (_pauseButton != null)
+            {
+                _pauseButton.onClick.AddListener(HandlePauseButtonClicked);
+            }
 
             if (_resumeButton != null)
             {
@@ -158,16 +154,6 @@ namespace Swiping.UI
                 _playerStats.OnStatsChanged -= HandleStatsChanged;
             }
 
-            if (_skillExecutor != null)
-            {
-                _skillExecutor.OnSkillsUpdated -= HandleSkillsUpdated;
-            }
-
-            if (_slashSkillExecutor != null)
-            {
-                _slashSkillExecutor.OnSlashSkillsUpdated -= HandleSlashSkillsUpdated;
-            }
-
             if (_buffDeckController != null)
             {
                 _buffDeckController.OnPendingPicksChanged -= HandlePendingPicksChanged;
@@ -183,6 +169,11 @@ namespace Swiping.UI
             if (_openBuffButton != null)
             {
                 _openBuffButton.onClick.RemoveListener(HandleOpenBuffButtonClicked);
+            }
+
+            if (_pauseButton != null)
+            {
+                _pauseButton.onClick.RemoveListener(HandlePauseButtonClicked);
             }
 
             if (_resumeButton != null)
@@ -259,54 +250,6 @@ namespace Swiping.UI
             _matchInfoText.text = $"Thời gian: {mins:00}:{secs:00}   |   Cấp độ: {_playerExperience.Level}   |   Tiêu diệt: {kills}";
         }
 
-        private void HandleSkillsUpdated(IReadOnlyList<UnlockedSkillSnapshot> snapshots)
-        {
-            // Bước 1: Lưu danh sách kỹ năng vẽ và cập nhật thanh kỹ năng chung
-            _cachedDrawSnapshots = snapshots;
-            RefreshCombinedSkillSlots();
-        }
-
-        private void HandleSlashSkillsUpdated(IReadOnlyList<UnlockedSlashSkillSnapshot> snapshots)
-        {
-            // Bước 1: Lưu danh sách kỹ năng chém và cập nhật thanh kỹ năng chung
-            _cachedSlashSnapshots = snapshots;
-            RefreshCombinedSkillSlots();
-        }
-
-        private void RefreshCombinedSkillSlots()
-        {
-            // Bước 1: Tính tổng số kỹ năng (Vẽ + Chém) và mở rộng số lượng slot hiển thị nếu cần
-            int drawCount = _cachedDrawSnapshots != null ? _cachedDrawSnapshots.Count : 0;
-            int slashCount = _cachedSlashSnapshots != null ? _cachedSlashSnapshots.Count : 0;
-            int totalCount = drawCount + slashCount;
-
-            while (_spawnedSlots.Count < totalCount)
-            {
-                SkillSlotView slot = Instantiate(_skillSlotPrefab, _skillsContainer);
-                _spawnedSlots.Add(slot);
-            }
-
-            // Bước 2: Hiển thị lần lượt kỹ năng vẽ rồi tới kỹ năng chém, ẩn các slot dư
-            for (int i = 0; i < _spawnedSlots.Count; i++)
-            {
-                bool active = i < totalCount;
-                _spawnedSlots[i].gameObject.SetActive(active);
-                if (!active)
-                {
-                    continue;
-                }
-
-                if (i < drawCount)
-                {
-                    _spawnedSlots[i].Bind(_cachedDrawSnapshots[i]);
-                }
-                else
-                {
-                    _spawnedSlots[i].Bind(_cachedSlashSnapshots[i - drawCount]);
-                }
-            }
-        }
-
         private void HandlePendingPicksChanged(int pendingPicks, bool isAlert)
         {
             _openBuffButton.interactable = pendingPicks >= 1;
@@ -351,6 +294,11 @@ namespace Swiping.UI
         private void HandleOpenBuffButtonClicked()
         {
             _buffDeckController.OpenBuffSelection(forced: false);
+        }
+
+        private void HandlePauseButtonClicked()
+        {
+            _matchStateController.TogglePause();
         }
 
         private void HandleResumeClicked()

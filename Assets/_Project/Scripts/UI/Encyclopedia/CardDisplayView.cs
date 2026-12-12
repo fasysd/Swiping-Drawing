@@ -78,6 +78,29 @@ namespace Swiping.UI.Encyclopedia
             ResetDescriptionScroll();
         }
 
+        public void BindOwnedBuffCard(BuffCardSO card, BuffCardThemeSO theme, int ownedCount)
+        {
+            // Bước 1: Bỏ qua nếu thiếu dữ liệu thẻ hoặc bộ giao diện thẻ
+            if (card == null || theme == null)
+            {
+                return;
+            }
+
+            // Bước 2: Gán khung mặt trước tương ứng với loại thẻ buff và ảnh biểu tượng
+            _frameImage.sprite = theme.GetFrontSprite(card.VisualType);
+            _frameImage.color = Color.white;
+            ApplyArtwork(card.Icon);
+
+            // Bước 3: Hiển thị tên thẻ kèm số lượng sở hữu (x1, x2, ...) và mô tả đúng cấp độ (nếu là thẻ kỹ năng)
+            _titleText.text = $"{card.Title} x{ownedCount}";
+            _descriptionText.text = card.MaxDisplayLevels > 1
+                ? card.GetDescriptionForLevel(ownedCount)
+                : card.Description;
+
+            // Bước 4: Cập nhật lại bố cục và cuộn khung mô tả về đầu
+            ResetDescriptionScroll();
+        }
+
         public void BindEnemyCard(EnemyBaseStatsSO enemy, Sprite frameSprite)
         {
             // Bước 1: Bỏ qua nếu thiếu dữ liệu kẻ địch

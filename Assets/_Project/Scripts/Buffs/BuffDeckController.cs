@@ -32,10 +32,12 @@ namespace Swiping.Buffs
         [SerializeField] private float _utilityCategoryWeight = 5f;
 
         private readonly List<BuffCardSO> _currentOfferedCards = new List<BuffCardSO>();
+        private readonly Dictionary<BuffCardSO, int> _collectedCardCounts = new Dictionary<BuffCardSO, int>();
 
         public int PendingPicks { get; private set; }
         public int RemainingRerolls { get; private set; }
         public bool HasSpentPickInCurrentSession { get; private set; }
+        public IReadOnlyList<BuffCardSO> CardPool => _cardPool;
         public IReadOnlyList<BuffCardSO> CurrentOfferedCards => _currentOfferedCards;
         public bool IsPendingAlertActive => PendingPicks >= _alertPendingThreshold;
         public bool CanOpenSelection => PendingPicks >= 1 && _matchStateController.CurrentState == MatchState.Playing;
@@ -70,6 +72,7 @@ namespace Swiping.Buffs
             HasSpentPickInCurrentSession = false;
             _lastAlertState = false;
             _currentOfferedCards.Clear();
+            _collectedCardCounts.Clear();
         }
 
         private void OnEnable()
@@ -105,6 +108,17 @@ namespace Swiping.Buffs
         {
             // Bước 1: Phát trạng thái PendingPicks ban đầu cho HUD
             NotifyPendingState();
+        }
+
+        public int GetCollectedCardCount(BuffCardSO card)
+        {
+            // Bước 1: Trả về số lần thẻ đã được chọn trong trận đấu hiện tại
+            if (card == null)
+            {
+                return 0;
+            }
+
+            return _collectedCardCounts.TryGetValue(card, out int count) ? count : 0;
         }
 
         public BuffContext CreateBuffContext()
@@ -167,8 +181,9 @@ namespace Swiping.Buffs
                 return;
             }
 
-            // Bước 2: Thực thi hiệu ứng thẻ, trừ 1 lượt PendingPicks và đánh dấu đã tiêu lượt
+            // Bước 2: Thực thi hiệu ứng thẻ, ghi nhận số lượng thẻ đã sở hữu, trừ 1 lượt PendingPicks và đánh dấu đã tiêu lượt
             chosenCard.Apply(CreateBuffContext());
+            _collectedCardCounts[chosenCard] = GetCollectedCardCount(chosenCard) + 1;
             PendingPicks = Mathf.Max(0, PendingPicks - 1);
             HasSpentPickInCurrentSession = true;
             _currentOfferedCards.Clear();
