@@ -21,7 +21,7 @@ namespace Swiping.Skills.Slash
         [SerializeField] [Range(0f, 1f)] private float _triggerChance = 0.15f;
         [SerializeField] private float _spawnCooldown = 0.5f;
         [SerializeField] private float _detonateDelay = 0.5f;
-        [SerializeField] private float _lingerAfterDetonate = 0.2f;
+        [SerializeField] private float _lingerAfterDetonate = 0.5f;
         [SerializeField] private float _pullSpeed = 12f;
         [SerializeField] private float _pullDuration = 0.25f;
 

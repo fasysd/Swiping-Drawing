@@ -54,7 +54,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 3
+  m_Radius: 6
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &7768088600782242477
 Rigidbody:
@@ -146,7 +146,7 @@ MonoBehaviour:
   _triggerChance: 0.15
   _spawnCooldown: 2.5
   _detonateDelay: 0.5
-  _lingerAfterDetonate: 0.2
+  _lingerAfterDetonate: 0.5
   _pullSpeed: 12
   _pullDuration: 0.25
   _baseDamageCoeff: 150
@@ -313,11 +313,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a55f84a2f75b0664885c4e7908a3c26c, type: 2}
     - target: {fileID: 7878350319992209165, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 66bed66c13559db4c95d917dd2899e4c, type: 3}
       propertyPath: m_LocalPosition.x
