@@ -18,6 +18,7 @@ namespace Swiping.UI.MainMenu
         [SerializeField] private Button _startButton;
         [SerializeField] private Button _quitButton;
         [SerializeField] private Button _encyclopediaButton;
+        [SerializeField] private Button _guideButton;
 
         [Header("Starting Skill Slots")]
         [SerializeField] private CardDisplayView _startingSlashSlotView;
@@ -26,14 +27,15 @@ namespace Swiping.UI.MainMenu
         [Header("Popups")]
         [SerializeField] private StartingSkillPickerUI _startingSkillPickerUI;
         [SerializeField] private EncyclopediaUI _encyclopediaUI;
+        [SerializeField] private GuidePopupUI _guidePopupUI;
 
         private void Awake()
         {
             // Bước 1: Kiểm tra đầy đủ tham chiếu dữ liệu, nút bấm và popup từ Inspector
             if (_startingLoadout == null || _encyclopediaDatabase == null
-                || _startButton == null || _quitButton == null || _encyclopediaButton == null
+                || _startButton == null || _quitButton == null || _encyclopediaButton == null || _guideButton == null
                 || _startingSlashSlotView == null || _startingDrawSlotView == null
-                || _startingSkillPickerUI == null || _encyclopediaUI == null)
+                || _startingSkillPickerUI == null || _encyclopediaUI == null || _guidePopupUI == null)
             {
                 Debug.LogError($"[{nameof(MainMenuController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -50,6 +52,7 @@ namespace Swiping.UI.MainMenu
             _startButton.onClick.AddListener(HandleStartClicked);
             _quitButton.onClick.AddListener(HandleQuitClicked);
             _encyclopediaButton.onClick.AddListener(HandleEncyclopediaClicked);
+            _guideButton.onClick.AddListener(HandleGuideClicked);
 
             // Bước 2: Gán sự kiện click lên 2 ô thẻ khởi đầu để mở popup chọn thẻ
             _startingSlashSlotView.SetClickCallback(HandleSlashSlotClicked);
@@ -75,6 +78,11 @@ namespace Swiping.UI.MainMenu
             if (_encyclopediaButton != null)
             {
                 _encyclopediaButton.onClick.RemoveListener(HandleEncyclopediaClicked);
+            }
+
+            if (_guideButton != null)
+            {
+                _guideButton.onClick.RemoveListener(HandleGuideClicked);
             }
 
             if (_startingSlashSlotView != null)
@@ -159,6 +167,12 @@ namespace Swiping.UI.MainMenu
         {
             // Bước 1: Mở giao diện Tra cứu mặc định ở Tab "Thẻ"
             _encyclopediaUI.Open(EncyclopediaTabType.Cards);
+        }
+
+        private void HandleGuideClicked()
+        {
+            // Bước 1: Mở hộp thoại Hướng dẫn chơi game
+            _guidePopupUI.Open();
         }
 
         private void HandleStartClicked()

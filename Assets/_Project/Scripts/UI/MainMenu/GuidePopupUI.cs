@@ -1,0 +1,96 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Swiping.UI.MainMenu
+{
+    public class GuidePopupUI : MonoBehaviour
+    {
+        [Header("UI References")]
+        [SerializeField] private GameObject _panelRoot;
+        [SerializeField] private Text _guideBodyText;
+        [SerializeField] private ScrollRect _guideScrollRect;
+        [SerializeField] private Button _closeButton;
+
+        [Header("Nội dung Hướng dẫn")]
+        [SerializeField] [TextArea(12, 30)] private string _guideContent =
+            "=== HƯỚNG DẪN CHƠI GAME ===\n\n" +
+            "1. ĐIỀU KHIỂN CƠ BẢN\n" +
+            "- Di chuyển: Nhấn W / A / S / D hoặc các phím Mũi tên để di chuyển 8 hướng.\n" +
+            "- Tạm dừng: Nhấn phím Esc để mở/đóng tạm dừng.\n\n" +
+            "2. CƠ CHẾ CHÉM (SLASH)\n" +
+            "- Giữ Chuột trái và vuốt theo hướng mong muốn để tung đòn chém cận chiến.\n" +
+            "- Nhấn đúp Chuột trái (Double-click) để bật hoặc tắt chế độ tự động chém (Auto-Slash).\n" +
+            "- Khi mở khóa Thẻ Kỹ Năng Chém, các đòn chém trúng mục tiêu hoặc hạ gục kẻ địch sẽ có xác suất kích hoạt hiệu ứng kỹ năng đi kèm.\n\n" +
+            "3. CƠ CHẾ VẼ KỸ NĂNG (DRAW)\n" +
+            "- Giữ Chuột phải để tạm ngưng thời gian (Bullet Time) và vẽ hình mẫu lên màn hình.\n" +
+            "- Các hình mẫu kỹ năng gồm: Tròn (O), Tam Giác (Δ), Chữ Z (Z), Ngôi Sao (★), và Ký tự (&).\n" +
+            "- Vẽ tiêu tốn Mực (Ink) theo độ dài nét vẽ; nếu vẽ không khớp hình mẫu sẽ được hoàn lại 50% lượng mực đã dùng.\n\n" +
+            "4. THẺ NÂNG CẤP & CHỌN THẺ\n" +
+            "- Mỗi lần lên cấp hoặc hạ gục Boss, bạn nhận thêm lượt chọn thẻ nâng cấp.\n" +
+            "- Nhấn phím Tab hoặc E khi có lượt để mở giao diện chọn 1 trong 3 thẻ (Chỉ số, Kỹ năng Chém, Kỹ năng Vẽ, Tiện ích).\n" +
+            "- Nếu tích lũy đạt 8 lượt chọn chưa dùng, giao diện chọn thẻ sẽ tự động ép mở.\n\n" +
+            "5. CHUẨN BỊ TRƯỚC TRẬN TẠI MAIN MENU\n" +
+            "- Bấm vào 2 ô thẻ bên phải màn hình để chọn sẵn 1 Thẻ Kỹ Năng Chém và 1 Thẻ Kỹ Năng Vẽ khởi đầu (ở Cấp 1) hoặc chọn Từ bỏ.\n" +
+            "- Bấm nút Tra cứu để xem toàn bộ danh sách thẻ bài theo từng cấp độ và thông tin cơ chế của từng Quái vật / Boss.";
+
+        public bool IsOpen => _panelRoot != null && _panelRoot.activeSelf;
+
+        private void Awake()
+        {
+            // Bước 1: Kiểm tra đầy đủ tham chiếu UI bắt buộc từ Inspector
+            if (_panelRoot == null || _guideBodyText == null || _guideScrollRect == null || _closeButton == null)
+            {
+                Debug.LogError($"[{nameof(GuidePopupUI)}] Thiếu tham chiếu UI bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
+                enabled = false;
+                return;
+            }
+
+            // Bước 2: Ẩn hộp thoại Hướng dẫn khi mới khởi chạy MainMenu
+            _panelRoot.SetActive(false);
+        }
+
+        private void OnEnable()
+        {
+            // Bước 1: Đăng ký sự kiện bấm nút Đóng
+            if (_closeButton != null)
+            {
+                _closeButton.onClick.AddListener(Close);
+            }
+        }
+
+        private void OnDisable()
+        {
+            // Bước 1: Hủy đăng ký sự kiện khi tắt component
+            if (_closeButton != null)
+            {
+                _closeButton.onClick.RemoveListener(Close);
+            }
+        }
+
+        public void Open()
+        {
+            // Bước 1: Hiển thị hộp thoại và gán nội dung văn bản hướng dẫn
+            _panelRoot.SetActive(true);
+            _guideBodyText.text = string.IsNullOrEmpty(_guideContent)
+                ? "Chưa có nội dung hướng dẫn."
+                : _guideContent;
+
+            // Bước 2: Tính lại kích thước Content và đưa thanh cuộn về đầu
+            if (_guideScrollRect.content != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_guideScrollRect.content);
+            }
+
+            _guideScrollRect.verticalNormalizedPosition = 1f;
+        }
+
+        public void Close()
+        {
+            // Bước 1: Đóng hộp thoại Hướng dẫn
+            if (_panelRoot != null)
+            {
+                _panelRoot.SetActive(false);
+            }
+        }
+    }
+}
