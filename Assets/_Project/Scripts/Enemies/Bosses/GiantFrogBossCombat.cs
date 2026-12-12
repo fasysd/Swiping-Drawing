@@ -140,7 +140,7 @@ namespace Swiping.Enemies.Bosses
 
             if (_state == FrogState.Chasing && _moveDirXZ.sqrMagnitude > 0.001f && !_enemyController.IsStunned)
             {
-                float speed = _enemyController.MoveSpeed * (1f - _enemyController.SlowRatio);
+                float speed = _enemyController.MoveSpeed * 0.01f * (1f - _enemyController.SlowRatio);
                 _rb.linearVelocity = _moveDirXZ * speed;
             }
             else

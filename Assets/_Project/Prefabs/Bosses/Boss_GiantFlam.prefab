@@ -168,10 +168,10 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967231
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -192,9 +192,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.Bosses.BossTriggerZone
   _triggerCollider: {fileID: 8484667221010572701}
-  _targetLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &8757565356596709727
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,9 +277,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 1
-  m_Height: 2.2
+  m_Height: 3.7870288
   m_Direction: 1
-  m_Center: {x: 0, y: 1.1, z: 0}
+  m_Center: {x: 0, y: 1.8935144, z: 0}
 --- !u!195 &3171855690502366172
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -372,16 +369,17 @@ MonoBehaviour:
   _rb: {fileID: 5076969363138826524}
   _animator: {fileID: 9042644232287472184}
   _hitTriggerName: Hit
+  _hitAnimCooldown: 1
   _navAgent: {fileID: 3171855690502366172}
   _scalableBodyRoot: {fileID: 3781919928078375878}
   _burnAuraZone: {fileID: 7785367452093384835}
   _repathInterval: 0.3
   _auraTickInterval: 0.45
-  _auraTickDamageMultiplier: 0.65
+  _auraTickDamageMultiplier: 0.25
   _dashCooldown: 5
   _dashSpeed: 13
   _dashDuration: 0.65
-  _enlargeCooldown: 9
+  _enlargeCooldown: 10
   _enlargeDuration: 5
   _enlargedScaleMultiplier: 1.8
   _scaleTransitionSpeed: 6

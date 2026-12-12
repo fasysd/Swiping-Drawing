@@ -17,7 +17,6 @@ namespace Swiping.Enemies.Bosses
     {
         [Header("References")]
         [SerializeField] private Collider _triggerCollider;
-        [SerializeField] private LayerMask _targetLayerMask;
 
         private readonly Dictionary<Collider, BossTriggerTarget> _targetsInside = new Dictionary<Collider, BossTriggerTarget>();
 
@@ -76,13 +75,7 @@ namespace Swiping.Enemies.Bosses
 
         private void OnTriggerEnter(Collider other)
         {
-            // Bước 1: Lọc đúng Layer mục tiêu (Player)
-            if ((_targetLayerMask.value & (1 << other.gameObject.layer)) == 0)
-            {
-                return;
-            }
-
-            // Bước 2: Tìm IDamageable và IStatusReceiver trên đối tượng va chạm (hoặc cha gắn Rigidbody)
+            // Bước 1: Tìm IDamageable và IStatusReceiver trên đối tượng va chạm (lọc Layer đã cấu hình sẵn bằng Include/Exclude Layers trên Collider)
             IDamageable damageable = other.GetComponent<IDamageable>() ?? other.GetComponentInParent<IDamageable>();
             if (damageable == null || damageable.IsDead)
             {

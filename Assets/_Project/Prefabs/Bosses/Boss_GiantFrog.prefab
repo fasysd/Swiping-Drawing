@@ -43,16 +43,16 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967231
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 4.2
+  m_Radius: 2.2
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8188570722730547050
 MonoBehaviour:
@@ -67,9 +67,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.Bosses.BossTriggerZone
   _triggerCollider: {fileID: 3729113686808571818}
-  _targetLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &2581222774600174082
 GameObject:
   m_ObjectHideFlags: 0
@@ -96,7 +93,7 @@ Transform:
   m_GameObject: {fileID: 2581222774600174082}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.9, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -341,13 +338,14 @@ MonoBehaviour:
   _rb: {fileID: 5329276508695736716}
   _animator: {fileID: 1617497762250303617}
   _hitTriggerName: Hit
+  _hitAnimCooldown: 1
   _navAgent: {fileID: 8426434611999363681}
   _visualSpriteRenderer: {fileID: 8465292512839706375}
   _attackTriggerZone: {fileID: 8188570722730547050}
   _roarDamageZone: {fileID: 8921911927418597299}
   _repathInterval: 0.35
   _attackCooldown: 3.5
-  _chargeDuration: 1.2
+  _chargeDuration: 1
   _attackDuration: 0.55
   _postAttackIdleDuration: 0.6
   _roarDamageMultiplier: 1.6
@@ -399,10 +397,10 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967231
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -423,6 +421,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.Bosses.BossTriggerZone
   _triggerCollider: {fileID: 415758789200855622}
-  _targetLayerMask:
-    serializedVersion: 2
-    m_Bits: 64

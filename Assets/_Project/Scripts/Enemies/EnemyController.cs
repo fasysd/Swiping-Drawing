@@ -46,7 +46,7 @@ namespace Swiping.Enemies
         public float SlowRatio { get; private set; }
         public bool IsAttacking { get; private set; }
         public Vector3 KnockbackVelocity { get; private set; }
-        public float MoveSpeed => _baseStats != null ? _baseStats.MoveSpeed : 0f;
+        public float MoveSpeed => _computedStats.MoveSpeed;
         public float CurrentATK => _computedStats.ATK;
         public Transform TargetTransform => _targetPlayerHealth != null ? _targetPlayerHealth.transform : null;
         public MatchStateController MatchStateController => _matchStateController;

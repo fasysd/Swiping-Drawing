@@ -156,6 +156,7 @@ MonoBehaviour:
   _rb: {fileID: 3313367678203843653}
   _animator: {fileID: 7806814588645649074}
   _hitTriggerName: Hit
+  _hitAnimCooldown: 1
   _navAgent: {fileID: 4735994145480141539}
   _visualRoot: {fileID: 6808530701127188487}
   _slamDamageZone: {fileID: 574572620769891465}
@@ -164,7 +165,7 @@ MonoBehaviour:
   _jumpDuration: 0.95
   _maxJumpDistance: 7
   _jumpArcHeight: 2.2
-  _slamDamageMultiplier: 1.5
+  _slamDamageMultiplier: 1
   _stunDuration: 1.1
   _isJumpingBoolName: IsJumping
 --- !u!195 &4735994145480141539
@@ -264,16 +265,16 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967231
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.4
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &574572620769891465
 MonoBehaviour:
@@ -288,9 +289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.Bosses.BossTriggerZone
   _triggerCollider: {fileID: 1807930443821031933}
-  _targetLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &8252747248846542857
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +315,7 @@ Transform:
   m_GameObject: {fileID: 8252747248846542857}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

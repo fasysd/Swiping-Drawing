@@ -7,7 +7,6 @@ namespace Swiping.Enemies
     {
         [Header("References")]
         [SerializeField] private SphereCollider _rangeCollider;
-        [SerializeField] private LayerMask _targetLayerMask;
 
         public IDamageable CurrentTargetDamageable { get; private set; }
         public Transform CurrentTargetTransform { get; private set; }
@@ -38,12 +37,7 @@ namespace Swiping.Enemies
 
         private void OnTriggerEnter(Collider other)
         {
-            // Bước 1: Lọc đúng Layer mục tiêu (Player) và kiểm tra IDamageable
-            if ((_targetLayerMask.value & (1 << other.gameObject.layer)) == 0)
-            {
-                return;
-            }
-
+            // Bước 1: Kiểm tra IDamageable trên mục tiêu (lọc Layer đã cấu hình sẵn bằng Include/Exclude Layers trên Collider)
             if (other.TryGetComponent<IDamageable>(out var damageable) && !damageable.IsDead)
             {
                 CurrentTargetDamageable = damageable;

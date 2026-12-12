@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Enemies.EnemyBaseStatsSO
   _enemyName: Giant Slime
   _baseHP: 2500
-  _baseATK: 35
+  _baseATK: 30
   _baseArmor: 15
-  _moveSpeed: 3.5
+  _moveSpeed: 350

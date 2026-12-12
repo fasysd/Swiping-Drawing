@@ -13,6 +13,9 @@ namespace Swiping.Enemies.Bosses
 
         [Header("Base Boss Animation")]
         [SerializeField] private string _hitTriggerName = "Hit";
+        [SerializeField] private float _hitAnimCooldown = 0.6f;
+
+        private float _lastHitAnimTime = float.NegativeInfinity;
 
         protected bool IsCombatActive
         {
@@ -44,7 +47,8 @@ namespace Swiping.Enemies.Bosses
 
         protected virtual void OnEnable()
         {
-            // Bước 1: Đăng ký sự kiện nhận sát thương để kích hoạt animation Hit nếu Boss có Animator
+            // Bước 1: Đặt lại bộ đếm giãn cách Hit và đăng ký sự kiện nhận sát thương
+            _lastHitAnimTime = float.NegativeInfinity;
             if (_enemyController != null)
             {
                 _enemyController.OnDamaged += HandleBossDamaged;
@@ -82,11 +86,20 @@ namespace Swiping.Enemies.Bosses
 
         protected virtual void HandleBossDamaged(DamageResult result)
         {
-            // Bước 1: Kích hoạt Trigger Hit trên Animator khi Boss còn sống và có cấu hình tên Trigger
-            if (_animator != null && !string.IsNullOrEmpty(_hitTriggerName) && !result.TargetKilled)
+            // Bước 1: Kiểm tra Boss còn sống, có Animator và đủ thời gian giãn cách giữa các lần chạy animation Hit
+            if (_animator == null || string.IsNullOrEmpty(_hitTriggerName) || result.TargetKilled)
             {
-                _animator.SetTrigger(_hitTriggerName);
+                return;
             }
+
+            if (_hitAnimCooldown > 0f && Time.time - _lastHitAnimTime < _hitAnimCooldown)
+            {
+                return;
+            }
+
+            // Bước 2: Lưu mốc thời gian và kích hoạt Trigger Hit trên Animator
+            _lastHitAnimTime = Time.time;
+            _animator.SetTrigger(_hitTriggerName);
         }
     }
 }

@@ -10,9 +10,7 @@ namespace Swiping.Enemies
         [SerializeField] private Rigidbody _rb;
         [SerializeField] private SphereCollider _triggerCollider;
 
-        [Header("Collision & Lifetime")]
-        [SerializeField] private LayerMask _playerLayerMask;
-        [SerializeField] private LayerMask _obstacleLayerMask;
+        [Header("Lifetime")]
         [SerializeField] private float _maxLifetime = 4f;
 
         private MatchStateController _matchStateController;
@@ -100,17 +98,9 @@ namespace Swiping.Enemies
                 return;
             }
 
-            int otherLayerBit = 1 << other.gameObject.layer;
-
-            // Bước 1: Nếu chạm vật cản (Obstacle) thì hủy đạn ngay
-            if ((_obstacleLayerMask.value & otherLayerBit) != 0)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            // Bước 2: Nếu chạm Player (IDamageable) thì gây sát thương Damage_taken và hủy đạn
-            if ((_playerLayerMask.value & otherLayerBit) != 0 && other.TryGetComponent<IDamageable>(out var target) && !target.IsDead)
+            // Bước 1: Lọc Layer (Player | Obstacle) đã được cấu hình sẵn trên Collider (Include/Exclude Layers)
+            // Nếu chạm mục tiêu nhận sát thương (IDamageable) thì gây sát thương Damage_taken rồi hủy đạn
+            if (other.TryGetComponent<IDamageable>(out var target) && !target.IsDead)
             {
                 DamagePayload payload = new DamagePayload
                 {
@@ -121,7 +111,11 @@ namespace Swiping.Enemies
                 };
                 target.TakeDamage(payload);
                 Destroy(gameObject);
+                return;
             }
+
+            // Bước 2: Đối tượng còn lại lọt qua Include Layers của Collider là vật cản (Obstacle) -> hủy đạn ngay
+            Destroy(gameObject);
         }
     }
 }

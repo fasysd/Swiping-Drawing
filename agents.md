@@ -29,6 +29,7 @@
 * **Input:** Use the **Unity Input System** (`InputAction` / `PlayerInput`) for keyboard, mouse, and gamepad input. Never use legacy `UnityEngine.Input` (`Input.GetKey`, `Input.GetAxis`).
 * **Object Detection & 3D Physics (Top-Down `XZ`):**
     * **MUST prioritize 3D `Collider` callbacks (`OnTriggerEnter`, `OnTriggerExit`, `OnCollisionEnter`, etc.)** on the GameObject (or a child trigger object for detection/attack/pickup ranges) to detect targets.
+    * **MUST use Unity's built-in `Collider` Layer Overrides (`Include Layers` / `Exclude Layers`)** in the Inspector to filter target layers for trigger/collision callbacks—**DO NOT add redundant `[SerializeField] private LayerMask` fields or manual bitwise layer checks (`(mask.value & (1 << other.gameObject.layer))`) inside `OnTriggerEnter` / `OnCollisionEnter`** when `Collider` Layer Overrides can handle it at the PhysX level. (Only use `LayerMask` in code when required by explicit Physics query APIs such as `Physics.Linecast` / `Physics.Raycast`.)
     * **DO NOT use `Physics.OverlapSphere`, `Physics.OverlapBox`, `Physics.OverlapCapsule`, etc.**—even for single-frame/one-time queries. Instead, track objects entering/exiting a trigger collider or toggle a collider when needed.
     * Use standard Unity components: `Rigidbody` (with `useGravity = false` and `Freeze Position Y` + `Freeze Rotation` configured for top-down `XZ` movement), `Animator`, `UGUI` / `TextMeshPro`, and `AudioSource`.
 

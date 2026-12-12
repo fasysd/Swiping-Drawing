@@ -185,7 +185,7 @@ namespace Swiping.Enemies.Bosses
 
             if (!_enemyController.IsStunned && _moveDirXZ.sqrMagnitude > 0.001f)
             {
-                float speed = _enemyController.MoveSpeed * (1f - _enemyController.SlowRatio);
+                float speed = _enemyController.MoveSpeed * 0.01f * (1f - _enemyController.SlowRatio);
                 _rb.linearVelocity = _moveDirXZ * speed;
             }
             else
