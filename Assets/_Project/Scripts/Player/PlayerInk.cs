@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Swiping.Core;
 using UnityEngine;
 
@@ -10,9 +11,11 @@ namespace Swiping.Player
         [SerializeField] private PlayerStats _stats;
         [SerializeField] private MatchStateController _matchStateController;
 
+        private readonly HashSet<object> _regenPauseSources = new HashSet<object>();
+
         public float CurrentInk { get; private set; }
         public float MaxInk => _stats != null ? _stats.MaxInk : 100f;
-        public bool IsRegenPaused { get; private set; }
+        public bool IsRegenPaused => _regenPauseSources.Count > 0;
 
         public event Action<float, float, bool> OnInkChanged;
         public event Action OnInkDepleted;
@@ -29,7 +32,7 @@ namespace Swiping.Player
 
             // Bước 2: Khởi tạo bình mực đầy khi vào trận
             CurrentInk = _stats.MaxInk;
-            IsRegenPaused = false;
+            _regenPauseSources.Clear();
         }
 
         private void OnEnable()
@@ -73,14 +76,29 @@ namespace Swiping.Player
 
         public void SetRegenPaused(bool isPaused)
         {
-            // Bước 1: Tạm dừng hoặc khôi phục cơ chế hồi mực tự động khi Vẽ
-            if (IsRegenPaused == isPaused)
+            // Bước 1: Hỗ trợ gọi tương thích ngược bằng nguồn mặc định là chính PlayerInk
+            SetRegenPaused(this, isPaused);
+        }
+
+        public void SetRegenPaused(object source, bool isPaused)
+        {
+            // Bước 1: Ghi nhận hoặc gỡ bỏ nguồn đang tạm dừng hồi mực (tránh xung đột giữa Vẽ và Giảm tốc thời không)
+            object key = source ?? this;
+            bool wasPaused = IsRegenPaused;
+
+            if (isPaused)
             {
-                return;
+                _regenPauseSources.Add(key);
+            }
+            else
+            {
+                _regenPauseSources.Remove(key);
             }
 
-            IsRegenPaused = isPaused;
-            OnInkChanged?.Invoke(CurrentInk, MaxInk, IsRegenPaused);
+            if (wasPaused != IsRegenPaused)
+            {
+                OnInkChanged?.Invoke(CurrentInk, MaxInk, IsRegenPaused);
+            }
         }
 
         public bool TryConsumeInk(float amount)

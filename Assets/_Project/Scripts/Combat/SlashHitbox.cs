@@ -74,7 +74,7 @@ namespace Swiping.Combat
 
             if (_visualIndicator != null)
             {
-                _visualIndicator.enabled = true;
+                _visualIndicator.gameObject.SetActive(true);
             }
 
             if (_trailRenderer != null)
@@ -110,7 +110,7 @@ namespace Swiping.Combat
 
             if (_visualIndicator != null)
             {
-                _visualIndicator.enabled = false;
+                _visualIndicator.gameObject.SetActive(false);
             }
 
             if (_trailRenderer != null)

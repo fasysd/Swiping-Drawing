@@ -26,11 +26,15 @@ namespace Swiping.UI.MainMenu
             "- Hold Right Mouse Button to slow time (Bullet Time) and draw a gesture shape on screen.\n" +
             "- Available shapes: Circle (O), Triangle (Δ), Z-Shape (Z), Star (★), and Ampersand (&).\n" +
             "- Drawing consumes Ink based on stroke length; failed gestures refund 50% of the Ink spent.\n\n" +
-            "4. UPGRADE CARDS & LEVELING\n" +
+            "4. TIME SLOW MECHANIC\n" +
+            "- Hold Space to slow down the entire game (monsters, player, and skills) to 10% speed.\n" +
+            "- Sustaining Time Slow drains Ink each real-time second; every 5 seconds held, the Ink drain rate increases by x1.25 from the base rate (e.g., x1.25 after 5s, x1.25 x 1.25 after 10s).\n" +
+            "- Releasing Space, running out of Ink, or entering Draw/Pause resets the Ink drain rate back to normal.\n\n" +
+            "5. UPGRADE CARDS & LEVELING\n" +
             "- Leveling up or defeating Bosses grants Buff Card picks.\n" +
             "- Press Tab or E when you have pending picks to choose 1 of 3 cards (Stat, Slash Skill, Draw Skill, or Utility).\n" +
             "- Reaching 8 unspent picks automatically opens the card selection screen.\n\n" +
-            "5. MAIN MENU PREPARATION\n" +
+            "6. MAIN MENU PREPARATION\n" +
             "- Click the 2 card slots on the right to choose 1 starting Slash Card and 1 starting Draw Card (at Lv.1), or abandon them.\n" +
             "- Open the Encyclopedia to inspect all cards by level and view enemy/Boss combat mechanics.";
 
@@ -48,11 +52,15 @@ namespace Swiping.UI.MainMenu
             "- Giữ Chuột phải để tạm ngưng thời gian (Bullet Time) và vẽ hình mẫu lên màn hình.\n" +
             "- Các hình mẫu kỹ năng gồm: Tròn (O), Tam Giác (Δ), Chữ Z (Z), Ngôi Sao (★), và Ký tự (&).\n" +
             "- Vẽ tiêu tốn Mực (Ink) theo độ dài nét vẽ; nếu vẽ không khớp hình mẫu sẽ được hoàn lại 50% lượng mực đã dùng.\n\n" +
-            "4. THẺ NÂNG CẤP & CHỌN THẺ\n" +
+            "4. CƠ CHẾ GIẢM TỐC THỜI KHÔNG (TIME SLOW)\n" +
+            "- Giữ phím Space để làm chậm toàn bộ trận đấu (quái vật, nhân vật và kỹ năng) xuống còn 10% tốc độ.\n" +
+            "- Duy trì giảm tốc sẽ tiêu hao Mực mỗi giây thực; cứ mỗi 5 giây giữ liên tục, mức tiêu hao mực tăng x1.25 so với gốc (sau 5s là x1.25, sau 10s là x1.25 x 1.25...).\n" +
+            "- Khi thả phím Space, cạn mực hoặc chuyển sang Vẽ/Tạm dừng, mức tiêu hao sẽ reset về ban đầu.\n\n" +
+            "5. THẺ NÂNG CẤP & CHỌN THẺ\n" +
             "- Mỗi lần lên cấp hoặc hạ gục Boss, bạn nhận thêm lượt chọn thẻ nâng cấp.\n" +
             "- Nhấn phím Tab hoặc E khi có lượt để mở giao diện chọn 1 trong 3 thẻ (Chỉ số, Kỹ năng Chém, Kỹ năng Vẽ, Tiện ích).\n" +
             "- Nếu tích lũy đạt 8 lượt chọn chưa dùng, giao diện chọn thẻ sẽ tự động ép mở.\n\n" +
-            "5. CHUẨN BỊ TRƯỚC TRẬN TẠI MAIN MENU\n" +
+            "6. CHUẨN BỊ TRƯỚC TRẬN TẠI MAIN MENU\n" +
             "- Bấm vào 2 ô thẻ bên phải màn hình để chọn sẵn 1 Thẻ Kỹ Năng Chém và 1 Thẻ Kỹ Năng Vẽ khởi đầu (ở Cấp 1) hoặc chọn Từ bỏ.\n" +
             "- Bấm nút Tra cứu để xem toàn bộ danh sách thẻ bài theo từng cấp độ và thông tin cơ chế của từng Quái vật / Boss.";
 
