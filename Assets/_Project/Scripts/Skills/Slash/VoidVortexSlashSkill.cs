@@ -29,6 +29,10 @@ namespace Swiping.Skills.Slash
         [SerializeField] private float _baseDamageCoeff = 0.55f;
         [SerializeField] private float _damageCoeffPerLevel = 0.15f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _absorbClip;
+        [SerializeField] private AudioClip _explodeClip;
+
         private readonly List<ActiveVortex> _activeVortices = new List<ActiveVortex>();
         private readonly List<IDamageable> _targetSnapshot = new List<IDamageable>();
         private float _spawnCooldownTimer;
@@ -36,8 +40,14 @@ namespace Swiping.Skills.Slash
         public override float CooldownRemaining => _spawnCooldownTimer;
         public override float TotalCooldown => _spawnCooldown;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
             // Bước 1: Kiểm tra template hố đen bắt buộc từ Inspector
             if (_vortexTemplate == null)
             {
@@ -74,6 +84,7 @@ namespace Swiping.Skills.Slash
             }
 
             _spawnCooldownTimer = _spawnCooldown;
+            PlaySkillSfx(_absorbClip, 0.85f, 1.0f, 1.12f, 0.15f);
             _activeVortices.Add(new ActiveVortex
             {
                 Hitbox = vortexHitbox,
@@ -124,6 +135,8 @@ namespace Swiping.Skills.Slash
             {
                 return;
             }
+
+            PlaySkillSfx(_explodeClip, 1f, 0.95f, 1.08f, 0.12f);
 
             vortex.Hitbox.GetAliveTargetsSnapshot(_targetSnapshot, Context.PlayerHealth);
             float coeff = _baseDamageCoeff + Mathf.Max(0, CurrentLevel - 1) * _damageCoeffPerLevel;

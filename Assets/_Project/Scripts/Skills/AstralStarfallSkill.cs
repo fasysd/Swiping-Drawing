@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Combat;
 using UnityEngine;
 
@@ -21,11 +22,80 @@ namespace Swiping.Skills
         [SerializeField] private float _stunDuration = 0.15f;
         [SerializeField] private float _healValuePerWave = 0.2f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioSource _loopAudioSource;
+        [SerializeField] private AudioClip _loopClip;
+        [SerializeField] private AudioClip _finalExplosionClip;
+        [SerializeField] [Range(0f, 1f)] private float _loopVolume = 0.75f;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
+            // Bước 1: Kiểm tra AudioSource phụ dùng riêng cho vòng lặp giáng sao
+            if (_loopAudioSource == null)
+            {
+                Debug.LogError($"[{nameof(AstralStarfallSkill)}] Thiếu _loopAudioSource trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                enabled = false;
+            }
+        }
+
         public override void Initialize(SkillCastContext context)
         {
-            // Bước 1: Khởi tạo vùng tinh trận và bắt đầu chuỗi giáng sao
+            // Bước 1: Khởi tạo vùng tinh trận, tự phát loop âm thanh giáng sao và bắt đầu chuỗi giáng sao
             base.Initialize(context);
+            StartCoroutine(PlayLoopAudioRoutine());
             StartCoroutine(StarfallRoutine());
+        }
+
+        protected override void OnPrepareForPoolReturn()
+        {
+            // Bước 1: Dừng loop âm thanh giáng sao khi kết thúc kỹ năng
+            if (_loopAudioSource != null && _loopAudioSource.isPlaying)
+            {
+                _loopAudioSource.Stop();
+            }
+        }
+
+        private IEnumerator PlayLoopAudioRoutine()
+        {
+            if (_loopAudioSource == null || _loopClip == null)
+            {
+                yield break;
+            }
+
+            float globalSfxScale = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f;
+            float baseVol = _loopVolume * globalSfxScale;
+
+            _loopAudioSource.Stop();
+            _loopAudioSource.clip = _loopClip;
+            _loopAudioSource.loop = false;
+            _loopAudioSource.volume = baseVol;
+            _loopAudioSource.Play();
+
+            float fadeDuration = Mathf.Min(0.45f, _duration * 0.25f);
+            float holdDuration = Mathf.Max(0f, _duration - fadeDuration);
+            float elapsed = 0f;
+
+            while (elapsed < holdDuration)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            float fadeElapsed = 0f;
+            while (fadeElapsed < fadeDuration)
+            {
+                fadeElapsed += Time.unscaledDeltaTime;
+                _loopAudioSource.volume = Mathf.Lerp(baseVol, 0f, Mathf.Clamp01(fadeElapsed / Mathf.Max(0.01f, fadeDuration)));
+                yield return null;
+            }
+
+            _loopAudioSource.Stop();
         }
 
         private IEnumerator StarfallRoutine()
@@ -47,6 +117,10 @@ namespace Swiping.Skills
                 if (executedHits < _maxHits && elapsed >= nextHitTime)
                 {
                     bool isFinalHit = executedHits == _maxHits - 1;
+                    if (isFinalHit)
+                    {
+                        PlaySkillSfx(_finalExplosionClip, 1f, 0.95f, 1.05f);
+                    }
                     ExecuteStarfallHit(isFinalHit ? finalCoeff : normalCoeff);
                     executedHits++;
                     nextHitTime += _tickInterval;

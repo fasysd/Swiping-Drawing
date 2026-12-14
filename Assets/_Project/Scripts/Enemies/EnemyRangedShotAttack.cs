@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Swiping.Audio;
 using UnityEngine;
 
 namespace Swiping.Enemies
@@ -17,6 +19,12 @@ namespace Swiping.Enemies
         [SerializeField] private bool _enableHoming;
         [SerializeField] private float _homingTurnSpeedDeg = 45f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _projectileLaunchClip;
+
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
+
         protected override void Awake()
         {
             base.Awake();
@@ -25,10 +33,10 @@ namespace Swiping.Enemies
                 return;
             }
 
-            // Bước 1: Kiểm tra Prefab đạn thật từ Inspector
-            if (_projectilePrefab == null)
+            // Bước 1: Kiểm tra Prefab đạn thật và AudioSource từ Inspector
+            if (_projectilePrefab == null || _audioSource == null)
             {
-                Debug.LogError($"[{nameof(EnemyRangedShotAttack)}] Thiếu _projectilePrefab trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(EnemyRangedShotAttack)}] Thiếu _projectilePrefab hoặc _audioSource trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
             }
         }
@@ -87,6 +95,8 @@ namespace Swiping.Enemies
                             _enemyController.MatchStateController,
                             homingTarget: _enableHoming ? targetTf : null,
                             homingTurnSpeedDeg: _enableHoming ? _homingTurnSpeedDeg : 0f);
+
+                        LocalAudioUtility.TryPlayThrottled(_audioSource, _projectileLaunchClip, _lastPlayedSfxTimes, 0.1f, 0.6f, 0.95f, 1.05f);
                     }
                 },
                 onCompleted: () =>

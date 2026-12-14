@@ -20,10 +20,14 @@ namespace Swiping.Skills
         [SerializeField] [Range(0f, 1f)] private float _slowRatio = 0.30f;
         [SerializeField] private float _slowDuration = 0.5f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _absorbClip;
+
         public override void Initialize(SkillCastContext context)
         {
-            // Bước 1: Khởi tạo vị trí, kích thước và bắt đầu chu kỳ hút + gây sát thương
+            // Bước 1: Khởi tạo vị trí, kích thước, tự phát SFX và bắt đầu chu kỳ hút + gây sát thương
             base.Initialize(context);
+            PlaySkillSfx(_absorbClip, 1f, 0.95f, 1.05f);
             StartCoroutine(SingularityRoutine());
         }
 

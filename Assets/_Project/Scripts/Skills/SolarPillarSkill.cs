@@ -19,10 +19,14 @@ namespace Swiping.Skills
         [SerializeField] private float _baseStunDuration = 2.0f;
         [SerializeField] private float _stunDurationPerLevel = 0.2f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _castClip;
+
         public override void Initialize(SkillCastContext context)
         {
-            // Bước 1: Khởi tạo cột thánh quang và bắt đầu chuỗi đánh đa nhịp
+            // Bước 1: Khởi tạo cột thánh quang, tự phát SFX và bắt đầu chuỗi đánh đa nhịp
             base.Initialize(context);
+            PlaySkillSfx(_castClip, 1f, 0.95f, 1.05f);
             StartCoroutine(PillarRoutine());
         }
 

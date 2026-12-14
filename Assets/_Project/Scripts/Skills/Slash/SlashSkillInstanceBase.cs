@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Combat;
 using Swiping.Core;
 using UnityEngine;
@@ -7,6 +8,10 @@ namespace Swiping.Skills.Slash
 {
     public abstract class SlashSkillInstanceBase : MonoBehaviour
     {
+        [Header("Base Skill Audio")]
+        [SerializeField] protected AudioSource _audioSource;
+        [SerializeField] [Range(0f, 1f)] protected float _sfxVolume = 0.75f;
+
         protected SlashSkillContext Context { get; private set; }
         protected int CurrentLevel { get; private set; }
         protected bool IsInitialized { get; private set; }
@@ -15,7 +20,18 @@ namespace Swiping.Skills.Slash
         public virtual float TotalCooldown => 0f;
 
         private readonly Dictionary<Component, Stack<Component>> _subHitboxPools = new Dictionary<Component, Stack<Component>>();
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
         private bool _isSubscribedToHitbox;
+
+        protected virtual void Awake()
+        {
+            // Bước 1: Kiểm tra AudioSource riêng của kỹ năng chém từ Inspector
+            if (_audioSource == null)
+            {
+                Debug.LogError($"[{GetType().Name}] Thiếu tham chiếu _audioSource trên {gameObject.name}. Hãy gán AudioSource trong Inspector.", this);
+                enabled = false;
+            }
+        }
 
         public virtual void Initialize(SlashSkillContext context)
         {
@@ -40,6 +56,17 @@ namespace Swiping.Skills.Slash
 
             CurrentLevel = clamped;
             OnLevelUpdated(CurrentLevel);
+        }
+
+        protected void PlaySkillSfx(
+            AudioClip clip,
+            float volumeMultiplier = 1f,
+            float pitchMin = 0.95f,
+            float pitchMax = 1.05f,
+            float minInterval = 0.1f)
+        {
+            // Bước 1: Phát SFX trực tiếp trên AudioSource của chính kỹ năng chém kèm giãn cách chống spam
+            LocalAudioUtility.TryPlayThrottled(_audioSource, clip, _lastPlayedSfxTimes, minInterval, _sfxVolume * volumeMultiplier, pitchMin, pitchMax);
         }
 
         protected virtual void OnDestroy()

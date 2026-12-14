@@ -29,6 +29,11 @@ namespace Swiping.Enemies.Bosses
         [SerializeField] private float _enlargedScaleMultiplier = 1.8f;
         [SerializeField] private float _scaleTransitionSpeed = 6f;
 
+        [Header("GiantFlam Audio")]
+        [SerializeField] private AudioClip _burnClip;
+        [SerializeField] private AudioClip _dashClip;
+        [SerializeField] private AudioClip _enlargeClip;
+
         private readonly List<BossTriggerTarget> _auraHitSnapshot = new List<BossTriggerTarget>();
 
         private Vector3 _baseBodyScale;
@@ -206,6 +211,7 @@ namespace Swiping.Enemies.Bosses
             if (_auraTickTimer <= 0f)
             {
                 _auraTickTimer = Mathf.Max(0.1f, _auraTickInterval);
+                PlayBossSfx(_burnClip, 0.65f, 0.92f, 1.08f, 0.85f);
                 _burnAuraZone.GetAliveTargetsSnapshot(_auraHitSnapshot);
                 for (int i = 0; i < _auraHitSnapshot.Count; i++)
                 {
@@ -220,6 +226,8 @@ namespace Swiping.Enemies.Bosses
             _isEnlarged = true;
             _enlargeRemainingTimer = Mathf.Max(0.5f, _enlargeDuration);
             _dashCooldownTimer = 0f;
+
+            PlayBossSfx(_enlargeClip, 1f, 0.9f, 1.02f, 0.3f);
         }
 
         private void UpdateEnlargeState(float dt)
@@ -257,6 +265,8 @@ namespace Swiping.Enemies.Bosses
             _dashRemainingTimer = Mathf.Max(0.1f, _dashDuration);
             _dashCooldownTimer = Mathf.Max(0.5f, _dashCooldown);
             _enemyController.SetAttacking(true);
+
+            PlayBossSfx(_dashClip, 0.9f, 0.95f, 1.05f, 0.2f);
         }
 
         private Vector3 ResolveMoveDirectionXZ(Vector3 targetPosition, Vector3 directXZ)

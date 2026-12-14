@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Combat;
 using Swiping.Core;
 using UnityEngine;
@@ -15,6 +17,11 @@ namespace Swiping.Player
         [SerializeField] private float _textSpawnHeightOffset = 1.2f;
         [SerializeField] private float _pullTextCooldown = 0.45f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _statusDebuffClip;
+
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
         private float _stunTimer;
         private float _slowTimer;
         private float _pullTextTimer;
@@ -27,9 +34,9 @@ namespace Swiping.Player
         private void Awake()
         {
             // Bước 1: Kiểm tra tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerHealth == null)
+            if (_matchStateController == null || _playerHealth == null || _audioSource == null)
             {
-                Debug.LogError($"[{nameof(PlayerStatusController)}] Thiếu tham chiếu (_matchStateController hoặc _playerHealth) trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(PlayerStatusController)}] Thiếu tham chiếu (_matchStateController, _playerHealth hoặc _audioSource) trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -107,9 +114,14 @@ namespace Swiping.Player
 
             bool isNewStun = _stunTimer <= 0f;
             _stunTimer = resetTimer ? duration : Mathf.Max(_stunTimer, duration);
-            if (isNewStun && TextValueManager.Instance != null)
+            if (isNewStun)
             {
-                TextValueManager.Instance.ShowStatusStun(GetTextSpawnPosition());
+                if (TextValueManager.Instance != null)
+                {
+                    TextValueManager.Instance.ShowStatusStun(GetTextSpawnPosition());
+                }
+
+                LocalAudioUtility.TryPlayThrottled(_audioSource, _statusDebuffClip, _lastPlayedSfxTimes, 0.2f, 0.8f, 0.95f, 1.05f);
             }
         }
 
@@ -124,9 +136,14 @@ namespace Swiping.Player
             bool isNewSlow = _slowTimer <= 0f;
             SlowRatio = Mathf.Max(SlowRatio, Mathf.Clamp(slowRatio, 0f, 0.9f));
             _slowTimer = Mathf.Max(_slowTimer, duration);
-            if (isNewSlow && TextValueManager.Instance != null)
+            if (isNewSlow)
             {
-                TextValueManager.Instance.ShowStatusSlow(GetTextSpawnPosition(), slowRatio);
+                if (TextValueManager.Instance != null)
+                {
+                    TextValueManager.Instance.ShowStatusSlow(GetTextSpawnPosition(), slowRatio);
+                }
+
+                LocalAudioUtility.TryPlayThrottled(_audioSource, _statusDebuffClip, _lastPlayedSfxTimes, 0.2f, 0.75f, 0.9f, 1.0f);
             }
         }
 

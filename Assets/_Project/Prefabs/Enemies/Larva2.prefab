@@ -388,6 +388,7 @@ MonoBehaviour:
   _hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _textSpawnHeightOffset: 1.2
   _pullTextCooldown: 0.6
+  _deathClip: {fileID: 8300000, guid: 5b8fa5f32933e29449a2faf55d515288, type: 3}
 --- !u!114 &5024888332308912164
 MonoBehaviour:
   m_ObjectHideFlags: 0

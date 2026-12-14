@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Combat;
 using Swiping.Core;
 using UnityEngine;
@@ -15,6 +17,15 @@ namespace Swiping.Player
         [Header("Floating Text")]
         [SerializeField] private float _textSpawnHeightOffset = 1.2f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _playerHitClip;
+        [SerializeField] private AudioClip _shieldBlockClip;
+        [SerializeField] private AudioClip _shieldGainClip;
+        [SerializeField] private AudioClip _healClip;
+
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
+
         public float CurrentHP { get; private set; }
         public float CurrentShield { get; private set; }
         public float MaxHP => _stats != null ? _stats.MaxHP : 100f;
@@ -29,9 +40,9 @@ namespace Swiping.Player
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_stats == null || _experience == null || _matchStateController == null)
+            if (_stats == null || _experience == null || _matchStateController == null || _audioSource == null)
             {
-                Debug.LogError($"[{nameof(PlayerHealthAndShield)}] Thiếu tham chiếu (_stats, _experience hoặc _matchStateController) trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(PlayerHealthAndShield)}] Thiếu tham chiếu (_stats, _experience, _matchStateController hoặc _audioSource) trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -106,6 +117,7 @@ namespace Swiping.Player
                 CurrentShield -= absorbed;
                 OnShieldChanged?.Invoke(CurrentShield);
                 TextValueManager.Instance.ShowShieldDamageBlocked(absorbed, GetTextSpawnPosition());
+                LocalAudioUtility.TryPlayThrottled(_audioSource, _shieldBlockClip, _lastPlayedSfxTimes, 0.1f, 0.85f, 0.95f, 1.05f);
             }
 
             float overflow = damageTaken - absorbed;
@@ -114,6 +126,7 @@ namespace Swiping.Player
                 CurrentHP = Mathf.Max(0f, CurrentHP - overflow);
                 OnHealthChanged?.Invoke(CurrentHP, MaxHP);
                 TextValueManager.Instance.ShowCharacterDamageReceived(overflow, GetTextSpawnPosition(), payload.IsCritical);
+                LocalAudioUtility.TryPlayThrottled(_audioSource, _playerHitClip, _lastPlayedSfxTimes, 0.12f, 0.85f, 0.95f, 1.05f);
             }
 
             // Bước 4: Kiểm tra điều kiện Game Over nếu máu chạm 0
@@ -145,6 +158,7 @@ namespace Swiping.Player
 
             CurrentShield += amount;
             OnShieldChanged?.Invoke(CurrentShield);
+            LocalAudioUtility.TryPlayThrottled(_audioSource, _shieldGainClip, _lastPlayedSfxTimes, 0.15f, 0.75f, 0.95f, 1.05f);
         }
 
         public void StripAllShield()
@@ -175,6 +189,7 @@ namespace Swiping.Player
             if (actualHeal > 0f)
             {
                 TextValueManager.Instance.ShowCharacterHeal(actualHeal, GetTextSpawnPosition());
+                LocalAudioUtility.TryPlayThrottled(_audioSource, _healClip, _lastPlayedSfxTimes, 0.2f, 0.75f, 0.95f, 1.05f);
             }
         }
 

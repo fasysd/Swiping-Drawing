@@ -1,4 +1,5 @@
 using System;
+using Swiping.Audio;
 using Swiping.Combat;
 using Swiping.Core;
 using Swiping.Player;
@@ -31,6 +32,9 @@ namespace Swiping.Enemies
         [Header("Floating Text")]
         [SerializeField] private float _textSpawnHeightOffset = 1.2f;
         [SerializeField] private float _pullTextCooldown = 0.6f;
+
+        [Header("Audio")]
+        [SerializeField] private AudioClip _deathClip;
 
         private EnemyComputedStats _computedStats;
         private float _currentHP;
@@ -315,6 +319,11 @@ namespace Swiping.Enemies
             _matchStateController.RegisterEnemyKill();
             OnEnemyDied?.Invoke(this);
             OnDeath?.Invoke(this);
+
+            if (GameAudioManager.Instance != null)
+            {
+                GameAudioManager.Instance.PlaySfx(_deathClip, 0.65f, 0.92f, 1.08f, 0.08f);
+            }
 
             // Bước 2: Hủy GameObject sau độ trễ ngắn
             Destroy(gameObject, _destroyDelayOnDeath);

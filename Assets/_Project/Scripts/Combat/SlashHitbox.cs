@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Swiping.Audio;
 using UnityEngine;
 
 namespace Swiping.Combat
@@ -11,11 +13,19 @@ namespace Swiping.Combat
         [SerializeField] private TrailRenderer _trailRenderer;
         [SerializeField] private SpriteRenderer _visualIndicator;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip[] _slashClips;
+        [SerializeField] private AudioClip[] _enemyHitClips;
+        [SerializeField] private AudioClip _critHitClip;
+
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
         private float _atk;
         private float _critChance;
         private float _critDamage;
         private int _attackerLevel;
         private bool _isStrokeActive;
+        private Vector3 _lastSlashAudioPos;
 
         public bool IsStrokeActive => _isStrokeActive;
 
@@ -27,9 +37,9 @@ namespace Swiping.Combat
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_triggerCollider == null || _rb == null)
+            if (_triggerCollider == null || _rb == null || _audioSource == null)
             {
-                Debug.LogError($"[{nameof(SlashHitbox)}] Thiếu _triggerCollider hoặc _rb trên {gameObject.name}. Hãy gán trong Inspector.", this);
+                Debug.LogError($"[{nameof(SlashHitbox)}] Thiếu _triggerCollider, _rb hoặc _audioSource trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -69,6 +79,7 @@ namespace Swiping.Combat
 
             // Bước 2: Đặt vị trí ban đầu và bật Trigger + TrailRenderer
             transform.position = startPositionXZ;
+            _lastSlashAudioPos = startPositionXZ;
             _isStrokeActive = true;
             _triggerCollider.enabled = true;
 
@@ -93,6 +104,11 @@ namespace Swiping.Combat
             if (_isStrokeActive)
             {
                 transform.position = positionXZ;
+                if ((positionXZ - _lastSlashAudioPos).sqrMagnitude >= 0.35f * 0.35f)
+                {
+                    _lastSlashAudioPos = positionXZ;
+                    LocalAudioUtility.PlayRandomOneShot(_audioSource, _slashClips, _lastPlayedSfxTimes, 0.22f, 0.7f, 0.92f, 1.08f);
+                }
                 OnStrokeMoved?.Invoke(positionXZ);
             }
         }
@@ -153,6 +169,19 @@ namespace Swiping.Combat
             };
 
             DamageResult result = target.TakeDamage(payload);
+
+            // Bước 3.1: Phát SFX trúng đòn thường hoặc chí mạng trực tiếp trên AudioSource của SlashHitbox
+            if (result.FinalDamage > 0f)
+            {
+                if (isCrit)
+                {
+                    LocalAudioUtility.TryPlayThrottled(_audioSource, _critHitClip, _lastPlayedSfxTimes, 0.06f, 0.9f, 0.95f, 1.05f);
+                }
+                else
+                {
+                    LocalAudioUtility.PlayRandomOneShot(_audioSource, _enemyHitClips, _lastPlayedSfxTimes, 0.05f, 0.75f, 0.92f, 1.08f);
+                }
+            }
 
             // Bước 4: Thông báo mục tiêu vừa trúng đòn kèm kết quả sát thương cho các kỹ năng chém
             OnTargetHit?.Invoke(target, other.transform.position, result);

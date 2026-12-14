@@ -35,6 +35,9 @@ namespace Swiping.Skills.Slash
         [SerializeField] private int _level5MaxTicks = 17;
         [SerializeField] private float _level5DamageCoeff = 0.50f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _thunderTickClip;
+
         private readonly List<ActiveCloud> _activeClouds = new List<ActiveCloud>();
         private readonly List<IDamageable> _detectSnapshot = new List<IDamageable>();
         private readonly List<IDamageable> _damageSnapshot = new List<IDamageable>();
@@ -43,8 +46,14 @@ namespace Swiping.Skills.Slash
         public override float CooldownRemaining => _spawnCooldownTimer;
         public override float TotalCooldown => _spawnCooldown;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
             // Bước 1: Kiểm tra template đám mây bắt buộc từ Inspector
             if (_cloudTemplate == null)
             {
@@ -176,6 +185,8 @@ namespace Swiping.Skills.Slash
 
         private void ExecuteCloudTick(ThunderCloudSubHitbox cloudHitbox, float coeff)
         {
+            PlaySkillSfx(_thunderTickClip, 0.75f, 1.05f, 1.2f, 0.18f);
+
             // Bước 1: Gây sát thương cho tất cả kẻ địch bên trong vùng gây sát thương của đám mây
             cloudHitbox.DamageZone.GetAliveTargetsSnapshot(_damageSnapshot, Context.PlayerHealth);
             for (int i = 0; i < _damageSnapshot.Count; i++)

@@ -514,6 +514,7 @@ GameObject:
   - component: {fileID: 9042644232287472184}
   - component: {fileID: 7365748273826977055}
   - component: {fileID: 351455705979584180}
+  - component: {fileID: 4275542089648676392}
   m_Layer: 7
   m_Name: Boss_GiantFlam
   m_TagString: Untagged
@@ -661,6 +662,7 @@ MonoBehaviour:
   _hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _textSpawnHeightOffset: 1.2
   _pullTextCooldown: 0.6
+  _deathClip: {fileID: 8300000, guid: 5b8fa5f32933e29449a2faf55d515288, type: 3}
 --- !u!114 &351455705979584180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -676,6 +678,8 @@ MonoBehaviour:
   _enemyController: {fileID: 7365748273826977055}
   _rb: {fileID: 5076969363138826524}
   _animator: {fileID: 9042644232287472184}
+  _audioSource: {fileID: 4275542089648676392}
+  _sfxVolume: 0.9
   _hitTriggerName: Hit
   _hitAnimCooldown: 1
   _navAgent: {fileID: 3171855690502366172}
@@ -691,6 +695,106 @@ MonoBehaviour:
   _enlargeDuration: 5
   _enlargedScaleMultiplier: 1.8
   _scaleTransitionSpeed: 6
+  _burnClip: {fileID: 8300000, guid: 36950f585b8d934499646c7ba16e778a, type: 3}
+  _dashClip: {fileID: 8300000, guid: 64debeb180778114ab5f732af383f424, type: 3}
+  _enlargeClip: {fileID: 8300000, guid: e799fef2691452c4f86bbae4a0bc232f, type: 3}
+--- !u!82 &4275542089648676392
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8757565356596709727}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &8819052593856742343
 PrefabInstance:
   m_ObjectHideFlags: 0

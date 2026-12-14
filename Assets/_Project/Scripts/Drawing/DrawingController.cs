@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Core;
 using Swiping.Player;
 using Swiping.Skills;
@@ -32,9 +33,17 @@ namespace Swiping.Drawing
         [SerializeField] private int _minAnchorCount = 6;
         [SerializeField] [Range(0.5f, 0.95f)] private float _minRecognitionScore = 0.75f;
 
+        [Header("Drawing Audio")]
+        [SerializeField] private AudioSource _drawLoopSource;
+        [SerializeField] private AudioClip _drawPaintbrushLoopClip;
+        [SerializeField] [Range(0f, 1f)] private float _drawLoopVolume = 0.55f;
+        [SerializeField] private float _drawStrokeActiveHoldSeconds = 0.14f;
+        [SerializeField] private float _drawFadeSpeed = 12f;
+
         private readonly List<Vector2> _screenAnchors = new List<Vector2>();
         private readonly List<Vector3> _worldAnchorsXZ = new List<Vector3>();
         private float _consumedInkThisStroke;
+        private float _drawMotionHoldTimer;
 
         public bool IsDrawing { get; private set; }
 
@@ -44,7 +53,7 @@ namespace Swiping.Drawing
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
-            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _screenInkTrail == null || _playerStatusController == null)
+            if (_matchStateController == null || _playerInk == null || _skillExecutor == null || _gameplayCamera == null || _screenInkTrail == null || _playerStatusController == null || _drawLoopSource == null)
             {
                 Debug.LogError($"[{nameof(DrawingController)}] Thiếu tham chiếu bắt buộc trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -58,9 +67,12 @@ namespace Swiping.Drawing
                 return;
             }
 
-            // Bước 2: Khởi tạo nét vẽ trên màn hình trống lúc bắt đầu
+            // Bước 2: Khởi tạo nét vẽ trên màn hình trống và kênh âm thanh cọ vẽ lúc bắt đầu
             _screenInkTrail.Clear();
             IsDrawing = false;
+            _drawLoopSource.loop = true;
+            _drawLoopSource.clip = _drawPaintbrushLoopClip;
+            _drawLoopSource.volume = 0f;
         }
 
         private void OnEnable()
@@ -106,6 +118,9 @@ namespace Swiping.Drawing
 
         private void Update()
         {
+            // Bước 0: Cập nhật fade âm thanh cọ vẽ theo thời gian thực ngay cả khi đã ngừng vẽ hoặc đang TimeScale = 0
+            UpdateDrawingLoopAudio(Time.unscaledDeltaTime);
+
             // Bước 1: Chỉ lấy mẫu điểm neo và tiêu hao mực khi đang Vẽ ở trạng thái Playing
             if (!IsDrawing)
             {
@@ -138,6 +153,7 @@ namespace Swiping.Drawing
                 _screenAnchors.Add(screenPos);
                 _worldAnchorsXZ.Add(worldPointXZ);
                 UpdateLineRenderer();
+                NotifyDrawingStrokeMoved();
 
                 // Nếu cạn mực và OnInkDepleted chưa kết thúc nét vẽ thì kết thúc ngay
                 if (!hasRemainingInk && IsDrawing)
@@ -223,6 +239,7 @@ namespace Swiping.Drawing
 
             // Bước 2: Kết thúc trạng thái vẽ, bật lại hồi mực, khôi phục thời gian trận đấu và xóa nét vẽ tạm
             IsDrawing = false;
+            _drawMotionHoldTimer = 0f;
             _playerInk.SetRegenPaused(false);
             _matchStateController.SetDrawingPaused(false);
             _screenInkTrail.Clear();
@@ -282,6 +299,7 @@ namespace Swiping.Drawing
             // Bước 1: Hủy trạng thái vẽ hiện tại, khôi phục hồi mực và thời gian trận đấu
             bool wasDrawing = IsDrawing;
             IsDrawing = false;
+            _drawMotionHoldTimer = 0f;
             _consumedInkThisStroke = 0f;
 
             if (_playerInk != null)
@@ -305,6 +323,41 @@ namespace Swiping.Drawing
             if (wasDrawing)
             {
                 OnDrawingStateChanged?.Invoke(false);
+            }
+        }
+
+        private void NotifyDrawingStrokeMoved()
+        {
+            // Bước 1: Gia hạn thời gian phát tiếng cọ vẽ khi con trỏ tạo điểm neo mới
+            _drawMotionHoldTimer = _drawStrokeActiveHoldSeconds;
+            if (_drawLoopSource != null && _drawLoopSource.clip != null && !_drawLoopSource.isPlaying)
+            {
+                _drawLoopSource.Play();
+            }
+        }
+
+        private void UpdateDrawingLoopAudio(float dt)
+        {
+            // Bước 1: Fade âm lượng tiếng cọ vẽ mượt mà dựa theo Time.unscaledDeltaTime
+            if (_drawLoopSource == null)
+            {
+                return;
+            }
+
+            if (_drawMotionHoldTimer > 0f)
+            {
+                _drawMotionHoldTimer = Mathf.Max(0f, _drawMotionHoldTimer - dt);
+            }
+
+            float globalSfxScale = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f;
+            float targetVol = (IsDrawing && _drawMotionHoldTimer > 0f)
+                ? (_drawLoopVolume * globalSfxScale)
+                : 0f;
+
+            _drawLoopSource.volume = Mathf.MoveTowards(_drawLoopSource.volume, targetVol, _drawFadeSpeed * dt);
+            if (_drawLoopSource.volume <= 0.001f && _drawLoopSource.isPlaying && targetVol <= 0f)
+            {
+                _drawLoopSource.Pause();
             }
         }
 

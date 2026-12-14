@@ -27,6 +27,9 @@ namespace Swiping.Skills.Slash
         [SerializeField] private float _baseDamageCoeff = 0.15f;
         [SerializeField] private float _damageCoeffPerLevel = 0.05f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _fireSpawnClip;
+
         private readonly List<ActiveFireZone> _activeZones = new List<ActiveFireZone>();
         private readonly HashSet<IDamageable> _targetsInFire = new HashSet<IDamageable>();
         private readonly HashSet<IDamageable> _spawnedFireTargets = new HashSet<IDamageable>();
@@ -40,8 +43,14 @@ namespace Swiping.Skills.Slash
         public override float CooldownRemaining => _spawnCooldownTimer;
         public override float TotalCooldown => _spawnCooldown;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
             // Bước 1: Kiểm tra template vùng lửa bắt buộc từ Inspector
             if (_fireZoneTemplate == null)
             {
@@ -167,6 +176,8 @@ namespace Swiping.Skills.Slash
                 Hitbox = fireHitbox,
                 RemainingTime = _zoneDuration
             });
+
+            PlaySkillSfx(_fireSpawnClip, 0.9f, 0.95f, 1.08f, 0.18f);
         }
 
         private void HandleFireZoneTargetEntered(SlashSkillSubHitbox source, IDamageable target, Collider other)

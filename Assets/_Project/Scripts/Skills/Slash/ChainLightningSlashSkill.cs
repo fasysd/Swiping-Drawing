@@ -24,13 +24,22 @@ namespace Swiping.Skills.Slash
         [SerializeField] private float _baseDamageCoeff = 0.55f;
         [SerializeField] private float _damageCoeffPerLevel = 0.15f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _lightningZapClip;
+
         private float _spawnCooldownTimer;
 
         public override float CooldownRemaining => _spawnCooldownTimer;
         public override float TotalCooldown => _spawnCooldown;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
             // Bước 1: Kiểm tra 2 template sub-hitbox bắt buộc từ Inspector
             if (_searchSensorTemplate == null || _strikeHitboxTemplate == null)
             {
@@ -76,6 +85,7 @@ namespace Swiping.Skills.Slash
 
             _spawnCooldownTimer = _spawnCooldown;
             Vector3 originPosXZ = GetTargetPositionXZ(target, hitWorldPos);
+            PlaySkillSfx(_lightningZapClip, 1.05f, 0.92f, 1.08f, 0.1f);
             StartCoroutine(ChainLightningRoutine(target, originPosXZ));
         }
 

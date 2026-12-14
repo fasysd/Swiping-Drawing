@@ -69,6 +69,9 @@ namespace Swiping.Enemies
         public int CurrentBaseLevel => _currentBaseLevel;
         public bool IsReducedSpawnActive => _reducedSpawnTimer > 0f;
 
+        public event System.Action<EnemyController> OnBossSpawned;
+        public event System.Action<EnemyController> OnBossDefeated;
+
         private void Awake()
         {
             // Bước 1: Kiểm tra các tham chiếu bắt buộc từ Inspector
@@ -451,6 +454,7 @@ namespace Swiping.Enemies
 
             // Bước 4: Kích hoạt / làm mới thời gian duy trì trạng thái giảm một nửa Min/Max Monster (10s)
             _reducedSpawnTimer = _bossReducedSpawnDuration;
+            OnBossSpawned?.Invoke(bossInstance);
             return true;
         }
 
@@ -513,6 +517,8 @@ namespace Swiping.Enemies
             {
                 _buffDeckController.GrantBonusPick(1);
             }
+
+            OnBossDefeated?.Invoke(deadBoss);
         }
 
         private void PruneDeadOrDestroyedEnemies()

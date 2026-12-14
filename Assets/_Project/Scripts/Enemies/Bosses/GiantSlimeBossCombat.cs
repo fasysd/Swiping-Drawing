@@ -34,6 +34,10 @@ namespace Swiping.Enemies.Bosses
         [Header("Animator Parameters")]
         [SerializeField] private string _isJumpingBoolName = "IsJumping";
 
+        [Header("GiantSlime Audio")]
+        [SerializeField] private AudioClip _jumpClip;
+        [SerializeField] private AudioClip _slamClip;
+
         private readonly List<BossTriggerTarget> _hitSnapshot = new List<BossTriggerTarget>();
 
         private SlimeState _state;
@@ -233,6 +237,8 @@ namespace Swiping.Enemies.Bosses
             _enemyController.SetAttacking(true);
             _animator.SetBool(_isJumpingBoolName, true);
 
+            PlayBossSfx(_jumpClip, 0.95f, 0.92f, 1.05f, 0.2f);
+
             // Bước 3: Đặt Effect tại đúng vị trí chuẩn bị đáp xuống và bật lên (tự SetActive(false) qua TimedAutoDisable)
             if (_landingEffectTransform != null)
             {
@@ -273,6 +279,8 @@ namespace Swiping.Enemies.Bosses
             _cooldownTimer = Mathf.Max(0.2f, _jumpCooldown);
             _enemyController.SetAttacking(false);
             _animator.SetBool(_isJumpingBoolName, false);
+
+            PlayBossSfx(_slamClip, 1.05f, 0.92f, 1.05f, 0.2f);
 
             // Bước 2: Gây sát thương và Choáng cho mọi mục tiêu nằm trong SlamDamageZone
             _slamDamageZone.GetAliveTargetsSnapshot(_hitSnapshot);

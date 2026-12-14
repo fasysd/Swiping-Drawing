@@ -249,6 +249,7 @@ GameObject:
   - component: {fileID: 1617497762250303617}
   - component: {fileID: 7406119538883973272}
   - component: {fileID: 3836926679685400954}
+  - component: {fileID: 760502471374093863}
   m_Layer: 7
   m_Name: Boss_GiantFrog
   m_TagString: Untagged
@@ -398,6 +399,7 @@ MonoBehaviour:
   _hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _textSpawnHeightOffset: 1.2
   _pullTextCooldown: 0.6
+  _deathClip: {fileID: 8300000, guid: 5b8fa5f32933e29449a2faf55d515288, type: 3}
 --- !u!114 &3836926679685400954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,6 +415,8 @@ MonoBehaviour:
   _enemyController: {fileID: 7406119538883973272}
   _rb: {fileID: 5329276508695736716}
   _animator: {fileID: 1617497762250303617}
+  _audioSource: {fileID: 760502471374093863}
+  _sfxVolume: 0.9
   _hitTriggerName: Hit
   _hitAnimCooldown: 1
   _navAgent: {fileID: 8426434611999363681}
@@ -431,6 +435,107 @@ MonoBehaviour:
   _isMovingBoolName: IsMoving
   _isChargingBoolName: IsCharging
   _attackTriggerName: Attack
+  _chargeClip: {fileID: 8300000, guid: 295a7d178636d8e4caa849469db37ec4, type: 3}
+  _roarClips:
+  - {fileID: 8300000, guid: 38b3426e75e86bf48b108f0f21b2baf1, type: 3}
+  - {fileID: 8300000, guid: 021e12f70a46f024f8ed00f8b22ec63a, type: 3}
+--- !u!82 &760502471374093863
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4569102185892542179}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4684293731447177698
 GameObject:
   m_ObjectHideFlags: 0

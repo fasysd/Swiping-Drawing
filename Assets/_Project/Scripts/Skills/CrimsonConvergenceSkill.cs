@@ -19,14 +19,18 @@ namespace Swiping.Skills
         [SerializeField] private float _killHealWindowSeconds = 1.0f;
         [SerializeField] [Range(0f, 1f)] private float _killHealMaxHpRatio = 0.01f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _castClip;
+
         private readonly HashSet<IDamageable> _markedTargets = new HashSet<IDamageable>();
         private readonly Dictionary<IDamageable, float> _markExpireTimes = new Dictionary<IDamageable, float>();
 
         public override void Initialize(SkillCastContext context)
         {
-            // Bước 1: Dọn sạch dấu ấn cũ (nếu có) và bắt đầu chuỗi xích quang hội tụ
+            // Bước 1: Dọn sạch dấu ấn cũ (nếu có), tự phát SFX và bắt đầu chuỗi xích quang hội tụ
             ClearAllMarkedTargets();
             base.Initialize(context);
+            PlaySkillSfx(_castClip, 1f, 0.95f, 1.05f);
             StartCoroutine(ConvergenceRoutine());
         }
 

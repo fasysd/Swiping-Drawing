@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using Swiping.Audio;
 using UnityEngine;
 
 namespace Swiping.UI
@@ -10,6 +12,10 @@ namespace Swiping.UI
         [SerializeField] private GameObject _backFaceRoot;
         [SerializeField] private GameObject _frontFaceRoot;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _flipClip;
+
         [Header("Flip Settings")]
         [SerializeField] private int _flipHalfTurns = 5;
         [SerializeField] private float _appearDuration = 0.55f;
@@ -19,15 +25,17 @@ namespace Swiping.UI
         [Header("Slide Settings")]
         [SerializeField] private AnimationCurve _slideEaseCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
+
         public float AppearDuration => _appearDuration;
         public float RetractDuration => _retractDuration;
 
         private void Awake()
         {
-            // Bước 1: Kiểm tra đầy đủ tham chiếu cấu trúc 2 mặt của thẻ từ Inspector
-            if (_visualRoot == null || _backFaceRoot == null || _frontFaceRoot == null)
+            // Bước 1: Kiểm tra đầy đủ tham chiếu cấu trúc 2 mặt của thẻ và AudioSource từ Inspector
+            if (_visualRoot == null || _backFaceRoot == null || _frontFaceRoot == null || _audioSource == null)
             {
-                Debug.LogError($"[{nameof(BuffCardAnimator)}] Thiếu tham chiếu VisualRoot/BackFaceRoot/FrontFaceRoot trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
+                Debug.LogError($"[{nameof(BuffCardAnimator)}] Thiếu tham chiếu VisualRoot/BackFaceRoot/FrontFaceRoot hoặc _audioSource trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
                 return;
             }
@@ -98,6 +106,8 @@ namespace Swiping.UI
             // Bước 1: Đặt thẻ về đúng mặt bắt đầu và chuẩn bị tổng góc xoay
             SetFace(startWithFront);
             _visualRoot.localScale = Vector3.one;
+
+            LocalAudioUtility.TryPlayThrottled(_audioSource, _flipClip, _lastPlayedSfxTimes, 0.06f, 0.8f, 1.1f, 1.2f);
 
             int halfTurns = Mathf.Max(1, _flipHalfTurns);
             float totalAngleDegrees = halfTurns * 180f;

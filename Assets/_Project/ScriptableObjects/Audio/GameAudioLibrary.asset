@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74799cdd24672d443bc78a19830312f4, type: 3}
+  m_Name: GameAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Swiping.Audio.AudioLibrarySO
+  _bgmDay: {fileID: 8300000, guid: 4b280c9710f136d46bc8f921e97a98a8, type: 3}
+  _bgmNight: {fileID: 8300000, guid: 3378016367e12e8459b6b3b01faba813, type: 3}
+  _bgmBoss: {fileID: 8300000, guid: 949c1c0df5b933942a83f50ed519fe22, type: 3}
+  _ambientNightWind: {fileID: 8300000, guid: 9afc9bac5ff27374899baeb62bf85dea, type: 3}
+  _jingleLevelUp: {fileID: 8300000, guid: 8d49d4b0092cdd640a33e494d1175ea4, type: 3}
+  _jingleGameOver: {fileID: 8300000, guid: 48ff2a90e9af7d145a87768e16ec4078, type: 3}
+  _jingleBossDefeated: {fileID: 8300000, guid: f54b1d59feac095459e88b35361f1c53, type: 3}
+  _alertBossSpawn: {fileID: 8300000, guid: 6fc88156fa5c08e418d7adb0aa4f940f, type: 3}
+  _alertPendingBuff: {fileID: 8300000, guid: 077390a0c31c67e4591efe0b75cd495c, type: 3}
+  _uiHover: {fileID: 8300000, guid: aabd0fdcf00cccf4786ef2cab7be04da, type: 3}
+  _uiConfirm: {fileID: 8300000, guid: 7cefbb1388f35d544b08d322efeaa559, type: 3}
+  _uiCancel: {fileID: 8300000, guid: fef8bb35bb173f9438cccb22b13339a1, type: 3}
+  _uiDenied: {fileID: 8300000, guid: 0ab1648d625e79c4484c34ca97240774, type: 3}
+  _uiPause: {fileID: 8300000, guid: 9352e1a134b090c4e8fadee4ef492eea, type: 3}
+  _uiUnpause: {fileID: 8300000, guid: 82589d3c709eece4d8e7fc8332e0a600, type: 3}
+  _uiCardFlip: {fileID: 8300000, guid: 236204a22d769a148a4070d7bde69848, type: 3}
+  _uiCardSlide: {fileID: 8300000, guid: 0c3fcd05dcecb1343af5d04b2062c55b, type: 3}
+  _uiBuffStat: {fileID: 8300000, guid: ee9fc326fcd2b5140ac0d334ead63332, type: 3}
+  _uiBuffSkill: {fileID: 8300000, guid: 53b861773e0da4144b7efc4a8a93b2a0, type: 3}
+  _uiBuffUtility: {fileID: 8300000, guid: ede9578d82ad63c4abe9ee4d33e54a90, type: 3}
+  _slashClips:
+  - {fileID: 8300000, guid: 030c7ade1bfd1b949bbd7ebb5a400d83, type: 3}
+  - {fileID: 8300000, guid: d54ba3d45cf756b48a646b35d67e1039, type: 3}
+  - {fileID: 8300000, guid: 7712e39b2d60bf746b9d2d656f6e906f, type: 3}
+  - {fileID: 8300000, guid: b77b8f09311e15549ba81eca2bef28fe, type: 3}
+  - {fileID: 8300000, guid: 886105105a51a164f82911d4ab9a7df7, type: 3}
+  - {fileID: 8300000, guid: 26a4030464316c84eacc1af13eb37fa7, type: 3}
+  _enemyHitClips:
+  - {fileID: 8300000, guid: adf28a32bfda75b42a45d1ac3912cd0c, type: 3}
+  - {fileID: 8300000, guid: 79a0be2c26364e247a1bc72ace583963, type: 3}
+  _critHitClip: {fileID: 8300000, guid: 48aab1907d64adc498c851e5b801f2e1, type: 3}
+  _playerHitClip: {fileID: 8300000, guid: 31b3268c84666054cbdc1faa50b4dbaa, type: 3}
+  _shieldBlockClip: {fileID: 8300000, guid: 353c729703191cb40b100729d8a350ef, type: 3}
+  _shieldGainClip: {fileID: 8300000, guid: e2051d6c68d8d274d9e899ae5e8ef426, type: 3}
+  _healClip: {fileID: 8300000, guid: 8e74d11233a23814f8aa6a7819873baf, type: 3}
+  _statusDebuffClip: {fileID: 8300000, guid: 5cbf2a9ab664e6c4391ecd46768ac7a1, type: 3}
+  _enemyDeathClip: {fileID: 8300000, guid: 5b8fa5f32933e29449a2faf55d515288, type: 3}
+  _enemyProjectileLaunchClip: {fileID: 8300000, guid: 81f4803da0a7448458d7191d7049d039, type: 3}
+  _playerStepClip: {fileID: 8300000, guid: 52896829612107849ae715c8a5e09694, type: 3}
+  _drawPaintbrushLoopClip: {fileID: 8300000, guid: 2c04c0e3203eac54984ead97454401c6, type: 3}
+  _skillAstralStarfallLoop: {fileID: 8300000, guid: 25f290e90b3a4124f97d2b3ae50ae6f1, type: 3}
+  _skillAstralStarfallFinal: {fileID: 8300000, guid: 12facf1f444f0a34eb56cdc089d1b50e, type: 3}
+  _skillSolarPillarCast: {fileID: 8300000, guid: a2580312c17299c44b2c585b74e612cf, type: 3}
+  _skillCrimsonConvergenceCast: {fileID: 8300000, guid: 7ee8462b462a18c4099ef2f81c6d109c, type: 3}
+  _skillTidalGeyserPull: {fileID: 8300000, guid: 517c0eaa085270e49984f8bf8ac9f22b, type: 3}
+  _skillTidalGeyserErupt: {fileID: 8300000, guid: 179a656b766c3e54596f856c1a64527b, type: 3}
+  _skillVoidAbsorb: {fileID: 8300000, guid: 6f196364276e5194599ebd8688e196a2, type: 3}
+  _skillVoidVortexExplode: {fileID: 8300000, guid: 04cf7bd2a28637d4fb1e8acf0208b01a, type: 3}
+  _skillBlazingTrailFire: {fileID: 8300000, guid: fa2b6acc9a999804aa13f7b1bf605b34, type: 3}
+  _skillLightningZap: {fileID: 8300000, guid: 6eecb4f126b651d41bdd0bcf6cf4198a, type: 3}
+  _skillSoulHarvestSpawn: {fileID: 8300000, guid: fc4354f7809d89f43a27206a368a6789, type: 3}
+  _bossGiantSlimeJump: {fileID: 8300000, guid: e0d12e46094b58f46bc8f7e5ced0673f, type: 3}
+  _bossGiantSlimeSlam: {fileID: 8300000, guid: 04670cc92fd4aba409b9f7e12d3ac00c, type: 3}
+  _bossGiantFrogJump: {fileID: 8300000, guid: 29cc42a9098c46642a20a1440b6362c8, type: 3}
+  _bossGiantFrogCharge: {fileID: 8300000, guid: 295a7d178636d8e4caa849469db37ec4, type: 3}
+  _bossGiantFrogRoarClips:
+  - {fileID: 8300000, guid: 38b3426e75e86bf48b108f0f21b2baf1, type: 3}
+  - {fileID: 8300000, guid: 021e12f70a46f024f8ed00f8b22ec63a, type: 3}
+  _bossGiantFlamBurn: {fileID: 8300000, guid: 36950f585b8d934499646c7ba16e778a, type: 3}
+  _bossGiantFlamDash: {fileID: 8300000, guid: 64debeb180778114ab5f732af383f424, type: 3}
+  _bossGiantFlamEnlarge: {fileID: 8300000, guid: e799fef2691452c4f86bbae4a0bc232f, type: 3}

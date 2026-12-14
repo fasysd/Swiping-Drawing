@@ -343,6 +343,7 @@ MonoBehaviour:
   _hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   _textSpawnHeightOffset: 1.2
   _pullTextCooldown: 0.6
+  _deathClip: {fileID: 8300000, guid: 5b8fa5f32933e29449a2faf55d515288, type: 3}
 --- !u!114 &6815606904046289993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,6 +435,7 @@ MonoBehaviour:
   _lungeMotion: {fileID: 6699297133128825765}
   _characterAnimator: {fileID: 6815606904046289993}
   _attackCooldown: 3.2
+  _onHitEffect: {fileID: 0}
 --- !u!195 &-5878406477632506260
 NavMeshAgent:
   m_ObjectHideFlags: 0

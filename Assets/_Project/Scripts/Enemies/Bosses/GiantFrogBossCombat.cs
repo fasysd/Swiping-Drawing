@@ -38,6 +38,10 @@ namespace Swiping.Enemies.Bosses
         [SerializeField] private string _isChargingBoolName = "IsCharging";
         [SerializeField] private string _attackTriggerName = "Attack";
 
+        [Header("GiantFrog Audio")]
+        [SerializeField] private AudioClip _chargeClip;
+        [SerializeField] private AudioClip[] _roarClips;
+
         private readonly List<BossTriggerTarget> _hitSnapshot = new List<BossTriggerTarget>();
 
         private FrogState _state;
@@ -202,6 +206,8 @@ namespace Swiping.Enemies.Bosses
             Vector3 toTarget = _enemyController.TargetTransform.position - transform.position;
             UpdateFacingLeftRight(toTarget.x);
             SyncAnimatorFlags(isMoving: false, isCharging: true);
+
+            PlayBossSfx(_chargeClip, 0.95f, 0.95f, 1.05f, 0.2f);
         }
 
         private void UpdateChargingState()
@@ -222,7 +228,9 @@ namespace Swiping.Enemies.Bosses
             SyncAnimatorFlags(isMoving: false, isCharging: false);
             _animator.SetTrigger(_attackTriggerName);
 
-            // Bước 2: Bật Effect kỹ năng (Effect sẽ tự SetActive(false) sau thời lượng cấu hình)
+            // Bước 2: Phát tiếng ếch gầm và bật Effect kỹ năng (Effect sẽ tự SetActive(false) sau thời lượng cấu hình)
+            PlayRandomBossSfx(_roarClips, 1.1f, 0.78f, 0.86f, 0.2f);
+
             if (_roarEffectObject != null)
             {
                 _roarEffectObject.SetActive(false);

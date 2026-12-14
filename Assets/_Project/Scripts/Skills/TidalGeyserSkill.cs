@@ -22,10 +22,15 @@ namespace Swiping.Skills
         [SerializeField] private float _baseShieldMaxHpRatio = 0.10f;
         [SerializeField] private float _shieldMaxHpRatioPerLevel = 0.02f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _pullClip;
+        [SerializeField] private AudioClip _eruptClip;
+
         public override void Initialize(SkillCastContext context)
         {
-            // Bước 1: Khởi tạo xoáy nước và bắt đầu đếm trễ phun trào
+            // Bước 1: Khởi tạo xoáy nước, tự phát SFX hút xoáy và bắt đầu đếm trễ phun trào
             base.Initialize(context);
+            PlaySkillSfx(_pullClip, 0.95f, 0.95f, 1.05f);
             StartCoroutine(GeyserRoutine());
         }
 
@@ -84,7 +89,9 @@ namespace Swiping.Skills
             float coeff = _baseDamageCoeff + levelOffset * _damageCoeffPerLevel;
             float shieldRatio = _baseShieldMaxHpRatio + levelOffset * _shieldMaxHpRatioPerLevel;
 
-            // Bước 1: Cộng Khiên theo % Máu tối đa vào bể Khiên dùng chung của nhân vật
+            // Bước 1: Cộng Khiên theo % Máu tối đa vào bể Khiên dùng chung của nhân vật và tự phát SFX phun trào
+            PlaySkillSfx(_eruptClip, 1.1f, 0.95f, 1.05f);
+
             if (Context.PlayerHealth != null && shieldRatio > 0f)
             {
                 Context.PlayerHealth.AddShield(Context.PlayerHealth.MaxHP * shieldRatio * Context.ScaleBonus);

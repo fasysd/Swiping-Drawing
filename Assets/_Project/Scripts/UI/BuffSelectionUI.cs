@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Swiping.Audio;
 using Swiping.Buffs;
 using Swiping.Core;
 using Swiping.Core.Localization;
@@ -30,6 +31,16 @@ namespace Swiping.UI
         [SerializeField] private float _slideUpDistance = 900f;
         [SerializeField] private float _slideDownDistance = -900f;
 
+        [Header("UI Audio")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _confirmClip;
+        [SerializeField] private AudioClip _cancelClip;
+        [SerializeField] private AudioClip _cardSlideClip;
+        [SerializeField] private AudioClip _buffStatClip;
+        [SerializeField] private AudioClip _buffSkillClip;
+        [SerializeField] private AudioClip _buffUtilityClip;
+
+        private readonly Dictionary<AudioClip, float> _lastPlayedSfxTimes = new Dictionary<AudioClip, float>();
         private BuffCardItemView[] _setA;
         private BuffCardItemView[] _setB;
         private BuffCardItemView[] _activeSet;
@@ -44,7 +55,7 @@ namespace Swiping.UI
             if (_matchStateController == null || _buffDeckController == null || _panelRoot == null
                 || _cardSlots == null || _cardSlots.Length == 0 || _cardPrefab == null
                 || _pendingCountText == null || _rerollButton == null || _rerollButtonText == null
-                || _closeButton == null)
+                || _closeButton == null || _audioSource == null)
             {
                 Debug.LogError($"[{nameof(BuffSelectionUI)}] Thiếu tham chiếu trên {gameObject.name}. Hãy gán đầy đủ trong Inspector.", this);
                 enabled = false;
@@ -206,6 +217,20 @@ namespace Swiping.UI
             _isAnimating = true;
             SetAllInteractionsEnabled(false);
 
+            LocalAudioUtility.TryPlayThrottled(_audioSource, _confirmClip, _lastPlayedSfxTimes, 0.05f, 0.85f, 1f, 1f);
+
+            IReadOnlyList<BuffCardSO> offered = _buffDeckController.CurrentOfferedCards;
+            if (offered != null && selectedSlotIndex >= 0 && selectedSlotIndex < offered.Count && offered[selectedSlotIndex] != null)
+            {
+                AudioClip buffClip = offered[selectedSlotIndex].VisualType switch
+                {
+                    BuffCardVisualType.Stat => _buffStatClip,
+                    BuffCardVisualType.Utility => _buffUtilityClip,
+                    _ => _buffSkillClip
+                };
+                LocalAudioUtility.TryPlayThrottled(_audioSource, buffClip, _lastPlayedSfxTimes, 0.05f, 0.8f, 1f, 1f);
+            }
+
             BuffCardItemView[] currentSet = _activeSet;
             int currentCount = _activeCardCount;
 
@@ -242,6 +267,8 @@ namespace Swiping.UI
             int remainingTasks = 0;
 
             // Bước 4a: Cả 3 thẻ cũ bắt đầu di chuyển cùng lúc (thẻ chọn đi lên, 2 thẻ còn lại đi xuống)
+            LocalAudioUtility.TryPlayThrottled(_audioSource, _cardSlideClip, _lastPlayedSfxTimes, 0.05f, 0.7f, 0.95f, 1.05f);
+
             for (int i = 0; i < currentCount; i++)
             {
                 float targetOffsetY = i == selectedSlotIndex ? _slideUpDistance : _slideDownDistance;
@@ -365,6 +392,8 @@ namespace Swiping.UI
             {
                 return;
             }
+
+            LocalAudioUtility.TryPlayThrottled(_audioSource, _cancelClip, _lastPlayedSfxTimes, 0.05f, 0.85f, 1f, 1f);
 
             _buffDeckController.TryCloseBuffSelection();
         }

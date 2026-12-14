@@ -31,6 +31,9 @@ namespace Swiping.Skills.Slash
         [SerializeField] private float _baseShieldPercent = 0.05f;
         [SerializeField] private float _shieldPercentPerLevel = 0.01f;
 
+        [Header("Skill Audio")]
+        [SerializeField] private AudioClip _zoneSpawnClip;
+
         private readonly Dictionary<IDamageable, float> _trackedTargets = new Dictionary<IDamageable, float>();
         private readonly List<IDamageable> _expiredTargetsBuffer = new List<IDamageable>();
         private readonly List<ActiveHealingZone> _activeZones = new List<ActiveHealingZone>();
@@ -39,8 +42,14 @@ namespace Swiping.Skills.Slash
         public override float CooldownRemaining => _spawnCooldownTimer;
         public override float TotalCooldown => Mathf.Max(_minSpawnCooldown, _baseSpawnCooldown - (CurrentLevel - 1) * _cooldownReductionPerLevel);
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (!enabled)
+            {
+                return;
+            }
+
             // Bước 1: Kiểm tra template vùng hồi máu bắt buộc từ Inspector
             if (_zoneTemplate == null)
             {
@@ -187,6 +196,8 @@ namespace Swiping.Skills.Slash
             // Bước 3: Đặt lại giãn cách tạo vùng: 10s (-1.5s/level)
             float cooldown = Mathf.Max(_minSpawnCooldown, _baseSpawnCooldown - (CurrentLevel - 1) * _cooldownReductionPerLevel);
             _spawnCooldownTimer = cooldown;
+
+            PlaySkillSfx(_zoneSpawnClip, 0.95f, 0.95f, 1.05f, 0.15f);
         }
 
         private void HandleZoneTargetEntered(SlashSkillSubHitbox sourceHitbox, IDamageable enteredTarget, Collider other)
