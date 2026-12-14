@@ -1,0 +1,71 @@
+================================================================================
+TỔNG HỢP NGUỒN ASSET & CREDITS — DỰ ÁN SWIPING & DRAWING
+================================================================================
+
+--------------------------------------------------------------------------------
+1. ÂM THANH (AUDIO — BGM & SFX)
+--------------------------------------------------------------------------------
+
+[1.1] Pixabay Sound Effects
+- Nguồn nền tảng : https://pixabay.com/sound-effects/
+- Giấy phép      : Pixabay Content License (miễn phí sử dụng thương mại & phi thương mại)
+- Danh sách file gốc & ánh xạ trong dự án:
+  * freesound_community-flipcard-91468.mp3
+      - Tác giả  : freesound_community (Pixabay ID: 91468)
+      - Trong PJ : Assets/Audio/Card Flip.mp3 -> Assets/Audio/GameAudio/UI/UI_CardFlip.mp3
+      - Mục đích : SFX lật thẻ bài chọn Buff
+  * freesound_community-brush_paper-68648.mp3
+      - Tác giả  : freesound_community (Pixabay ID: 68648)
+      - Trong PJ : Assets/Audio/paintbrush.mp3 -> Assets/Audio/GameAudio/Combat/Draw_PaintbrushLoop.mp3
+      - Mục đích : SFX cọ vẽ mực khi giữ chuột vẽ kỹ năng
+  * freesound_community-magic-spell-6005.mp3 / soumages-magic-spell-333896.mp3
+      - Tác giả  : freesound_community (Pixabay ID: 6005) / soumages (Pixabay ID: 333896)
+      - Trong PJ : Assets/Audio/soumages-magic-spell-333896.mp3 -> Assets/Audio/GameAudio/Skills/Skill_AstralStarfall_Loop.mp3
+      - Mục đích : SFX thi triển kỹ năng phép
+
+[1.2] Animals!
+- Tác giả        : Olan
+- Nền tảng       : Unity Asset Store
+- Link           : https://assetstore.unity.com/packages/audio/sound-fx/animals/animals-95444#content
+- Giấy phép      : Standard Unity Asset Store EULA
+- Mục đích       : Bộ âm thanh tiếng ếch kêu (Assets/Audio/Animals!/Ogg/Frog/) dùng cho kỹ năng Attack (Roar) của Boss_GiantFrog.
+
+[1.3] RPG Essentials Sound Effects - FREE!
+- Tác giả        : Leohpaz
+- Nền tảng       : Unity Asset Store
+- Link           : https://assetstore.unity.com/packages/audio/sound-fx/rpg-essentials-sound-effects-free-227708
+- Giấy phép      : Standard Unity Asset Store EULA
+- Mục đích       : SFX chiến đấu (chém, trúng đòn, đỡ khiên, quái chết, Boss xuất hiện), bước chân nhân vật, hiệu ứng phép nguyên tố (sấm sét, lửa, nước, đất, gió, tụ lực Charge, hút năng lượng Absorb), hiệu ứng buff/debuff/hồi máu, và SFX giao diện UI Menu / Pause.
+
+--------------------------------------------------------------------------------
+2. ĐỒ HỌA 2D / PIXEL ART & ÂM THANH TỔNG HỢP
+--------------------------------------------------------------------------------
+
+[2.1] Ninja Adventure - Asset Pack
+- Tác giả        : Pixel-Boy & AAA
+- Nền tảng       : itch.io
+- Link           : https://pixel-boy.itch.io/ninja-adventure-asset-pack
+- Giấy phép      : Creative Commons Zero (CC0 1.0 Universal / Public Domain)
+- Mục đích       :
+  * Âm thanh     : Nhạc nền (BGM Ngày/Đêm/Boss), Jingles (Level Up, Game Over, Success), và các SFX cơ bản (chém, va chạm, nhảy, lửa, nước, cảnh báo, gió nền).
+  * Đồ họa       : Sprite cho quái vật (Monsters), Bosses (GiantSlime, GiantFrog, GiantFlam), cây cối, vật trang trí, Tilemap địa hình và bộ giao diện UI (Assets/_Sprites/UI/).
+
+[2.2] Blueberry Assets
+- Tác giả        : blueberry (Blueberry Assets)
+- Nền tảng       : itch.io
+- Link           : https://blueberry-assets.itch.io
+- Mục đích       : Sprite hiệu ứng VFX kỹ năng (Draw Skills, Slash Skills, Boss Skills) và bộ Icon kỹ năng / thẻ Buff.
+
+[2.3] Free Pixel Art Card Template Pack
+- Tác giả        : Luminous Dice
+- Nền tảng       : itch.io
+- Link           : https://luminous-dice.itch.io/free-pixel-art-card-template-pack
+- Giấy phép      : Free for personal & commercial use (không phân phối lại dưới dạng asset pack)
+- Mục đích       : Khung thẻ bài chọn Buff (Assets/_Sprites/Card.png — mặt lưng và 4 mặt trước phân loại thẻ).
+
+[2.4] Pixel Skies DEMO Background pack
+- Tác giả        : Digital Moons
+- Nền tảng       : Unity Asset Store
+- Link           : https://assetstore.unity.com/packages/p/pixel-skies-demo-background-pack-226622
+- Giấy phép      : Standard Unity Asset Store EULA
+- Mục đích       : Bộ nền trời Parallax nhiều lớp cho hệ thống Ngày / Đêm (DaySky & NightSky).
