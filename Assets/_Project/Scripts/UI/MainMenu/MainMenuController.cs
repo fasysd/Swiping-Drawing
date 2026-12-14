@@ -48,6 +48,11 @@ namespace Swiping.UI.MainMenu
 
             // Bước 2: Đảm bảo Time.timeScale bình thường khi vào MainMenu
             Time.timeScale = 1f;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // Bước 3: Ẩn nút Thoát trên bản WebGL vì trình duyệt không cho đóng tab bằng Application.Quit()
+            _quitButton.gameObject.SetActive(false);
+#endif
         }
 
         private void OnEnable()
