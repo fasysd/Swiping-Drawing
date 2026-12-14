@@ -68,13 +68,11 @@ namespace Swiping.Skills
                 yield break;
             }
 
-            float globalSfxScale = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f;
-            float baseVol = _loopVolume * globalSfxScale;
-
             _loopAudioSource.Stop();
             _loopAudioSource.clip = _loopClip;
             _loopAudioSource.loop = false;
-            _loopAudioSource.volume = baseVol;
+            _loopAudioSource.pitch = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxPitchMultiplier : 1f;
+            _loopAudioSource.volume = _loopVolume * (GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f);
             _loopAudioSource.Play();
 
             float fadeDuration = Mathf.Min(0.45f, _duration * 0.25f);
@@ -83,6 +81,11 @@ namespace Swiping.Skills
 
             while (elapsed < holdDuration)
             {
+                if (GameAudioManager.Instance != null)
+                {
+                    _loopAudioSource.pitch = GameAudioManager.Instance.SfxPitchMultiplier;
+                    _loopAudioSource.volume = _loopVolume * GameAudioManager.Instance.SfxVolumeMultiplier;
+                }
                 elapsed += Time.deltaTime;
                 yield return null;
             }
@@ -91,7 +94,12 @@ namespace Swiping.Skills
             while (fadeElapsed < fadeDuration)
             {
                 fadeElapsed += Time.unscaledDeltaTime;
-                _loopAudioSource.volume = Mathf.Lerp(baseVol, 0f, Mathf.Clamp01(fadeElapsed / Mathf.Max(0.01f, fadeDuration)));
+                float currentBaseVol = _loopVolume * (GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f);
+                if (GameAudioManager.Instance != null)
+                {
+                    _loopAudioSource.pitch = GameAudioManager.Instance.SfxPitchMultiplier;
+                }
+                _loopAudioSource.volume = Mathf.Lerp(currentBaseVol, 0f, Mathf.Clamp01(fadeElapsed / Mathf.Max(0.01f, fadeDuration)));
                 yield return null;
             }
 

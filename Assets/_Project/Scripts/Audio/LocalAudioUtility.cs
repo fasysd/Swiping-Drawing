@@ -18,9 +18,11 @@ namespace Swiping.Audio
                 return;
             }
 
-            // Bước 2: Áp dụng biến thiên pitch và nhân với hệ số âm lượng SFX chung (nếu có GameAudioManager)
-            source.pitch = Mathf.Approximately(pitchMin, pitchMax) ? pitchMin : Random.Range(pitchMin, pitchMax);
+            // Bước 2: Áp dụng biến thiên pitch (kết hợp hệ số giảm tốc nếu có) và nhân với hệ số âm lượng SFX chung
+            float basePitch = Mathf.Approximately(pitchMin, pitchMax) ? pitchMin : Random.Range(pitchMin, pitchMax);
+            float globalPitchScale = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxPitchMultiplier : 1f;
             float globalSfxScale = GameAudioManager.Instance != null ? GameAudioManager.Instance.SfxVolumeMultiplier : 1f;
+            source.pitch = basePitch * globalPitchScale;
             source.PlayOneShot(clip, Mathf.Clamp01(volumeScale) * globalSfxScale);
         }
 

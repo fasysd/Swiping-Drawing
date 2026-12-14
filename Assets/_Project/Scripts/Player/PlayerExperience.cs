@@ -49,5 +49,21 @@ namespace Swiping.Player
             // Bước 3: Phát sự kiện cập nhật thanh EXP trên giao diện
             OnExpChanged?.Invoke(CurrentEXP, ExpToNextLevel, Level);
         }
+
+        [ContextMenu("PlusLevel")]
+        private void PlusLevel()
+        {
+            this.AddExp(ExpToNextLevel);
+        }
+
+        [ContextMenu("Plus5Level")]
+        private void Plus5Level()
+        {
+            this.AddExp(ExpToNextLevel);
+            this.AddExp(ExpToNextLevel);
+            this.AddExp(ExpToNextLevel);
+            this.AddExp(ExpToNextLevel);
+            this.AddExp(ExpToNextLevel);
+        }
     }
 }

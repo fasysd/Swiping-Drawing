@@ -49,6 +49,13 @@ namespace Swiping.Audio
         [Header("Fade Settings")]
         [SerializeField] private float _bgmCrossfadeDuration = 1.6f;
 
+        [Header("Time Slow Audio Settings")]
+        [SerializeField] [Range(0.2f, 1f)] private float _timeSlowBgmPitch = 0.65f;
+        [SerializeField] [Range(0.1f, 1f)] private float _timeSlowBgmVolumeMultiplier = 0.6f;
+        [SerializeField] [Range(0.2f, 1f)] private float _timeSlowSfxPitchMultiplier = 0.55f;
+        [SerializeField] [Range(0.1f, 1f)] private float _timeSlowSfxVolumeMultiplier = 0.7f;
+        [SerializeField] private float _timeSlowAudioFadeSpeed = 10f;
+
         private readonly Dictionary<AudioClip, float> _lastPlayedUnscaledTime = new Dictionary<AudioClip, float>();
 
         private AudioSource _activeBgmSource;
@@ -56,9 +63,14 @@ namespace Swiping.Audio
         private float _crossfadeProgress = 1f;
         private float _bgmDuckFactor = 1f;
         private float _targetBgmDuckFactor = 1f;
+        private float _currentTimeSlowBgmPitch = 1f;
+        private float _currentTimeSlowBgmVolFactor = 1f;
+        private float _lastNightFactor;
         private MatchState _lastMatchState = MatchState.Playing;
 
-        public float SfxVolumeMultiplier => _sfxVolume * _masterVolume;
+        public bool IsTimeSlowActive => _matchStateController != null && _matchStateController.IsTimeSlowActive;
+        public float SfxVolumeMultiplier => _sfxVolume * _masterVolume * (IsTimeSlowActive ? _timeSlowSfxVolumeMultiplier : 1f);
+        public float SfxPitchMultiplier => IsTimeSlowActive ? _timeSlowSfxPitchMultiplier : 1f;
 
         private void Awake()
         {
@@ -166,9 +178,16 @@ namespace Swiping.Audio
 
         private void Update()
         {
-            // Bước 1: Dùng Time.unscaledDeltaTime để crossfade BGM và ducking mượt ngay cả khi Time.timeScale = 0
+            // Bước 1: Dùng Time.unscaledDeltaTime để crossfade BGM, ducking và hiệu ứng giảm tốc âm thanh mượt ngay cả khi Time.timeScale != 1
             float dt = Time.unscaledDeltaTime;
             _bgmDuckFactor = Mathf.MoveTowards(_bgmDuckFactor, _targetBgmDuckFactor, dt * 3f);
+
+            float targetSlowPitch = IsTimeSlowActive ? _timeSlowBgmPitch : 1f;
+            float targetSlowVol = IsTimeSlowActive ? _timeSlowBgmVolumeMultiplier : 1f;
+            _currentTimeSlowBgmPitch = Mathf.MoveTowards(_currentTimeSlowBgmPitch, targetSlowPitch, dt * _timeSlowAudioFadeSpeed);
+            _currentTimeSlowBgmVolFactor = Mathf.MoveTowards(_currentTimeSlowBgmVolFactor, targetSlowVol, dt * _timeSlowAudioFadeSpeed);
+
+            ApplyTimeSlowToAmbientAndBgm();
             UpdateBgmCrossfade(dt);
         }
 
@@ -219,10 +238,28 @@ namespace Swiping.Audio
 
         private void HandleNightFactorChanged(float nightFactor)
         {
-            // Bước 1: Tăng/giảm âm lượng gió đêm Ambient mượt mà theo tiến độ chuyển Ngày <-> Đêm
+            // Bước 1: Lưu lại hệ số đêm để cập nhật âm lượng gió đêm (kết hợp giảm tốc nếu đang kích hoạt)
+            _lastNightFactor = Mathf.Clamp01(nightFactor);
+            ApplyTimeSlowToAmbientAndBgm();
+        }
+
+        private void ApplyTimeSlowToAmbientAndBgm()
+        {
+            // Bước 1: Giảm pitch và âm lượng của BGM + gió đêm khi đang kích hoạt cơ chế giảm tốc thời không
+            if (_activeBgmSource != null)
+            {
+                _activeBgmSource.pitch = _currentTimeSlowBgmPitch;
+            }
+
+            if (_fadingOutBgmSource != null)
+            {
+                _fadingOutBgmSource.pitch = _currentTimeSlowBgmPitch;
+            }
+
             if (_ambientSource != null)
             {
-                _ambientSource.volume = Mathf.Clamp01(nightFactor) * _ambientNightVolume * _masterVolume;
+                _ambientSource.pitch = _currentTimeSlowBgmPitch;
+                _ambientSource.volume = _lastNightFactor * _ambientNightVolume * _masterVolume * _currentTimeSlowBgmVolFactor;
             }
         }
 
@@ -291,7 +328,7 @@ namespace Swiping.Audio
 
         private void UpdateBgmCrossfade(float dt)
         {
-            float targetVol = _bgmVolume * _masterVolume * _bgmDuckFactor;
+            float targetVol = _bgmVolume * _masterVolume * _bgmDuckFactor * _currentTimeSlowBgmVolFactor;
             if (_crossfadeProgress < 1f)
             {
                 _crossfadeProgress = Mathf.Clamp01(_crossfadeProgress + dt / Mathf.Max(0.05f, _bgmCrossfadeDuration));
