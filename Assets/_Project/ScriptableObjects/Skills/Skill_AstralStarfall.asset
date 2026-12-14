@@ -20,6 +20,6 @@ MonoBehaviour:
   _sortOrder: 0
   _gestureTemplate: {fileID: 11400000, guid: 70124f6e12e9ea440a6f70fc9475a540, type: 2}
   _skillPrefab: {fileID: 2455345289309694466, guid: ce611bc1b20bc2041ac319e5cef12520, type: 3}
-  _baseCooldown: 14
+  _baseCooldown: 15
   _minWorldSize: 0.25
   _maxWorldSize: 9

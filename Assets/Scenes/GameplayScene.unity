@@ -14522,6 +14522,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SlashHitbox
       objectReference: {fileID: 0}
+    - target: {fileID: 2647251845054768622, guid: 6cf994355fda8344fb02f09d2b7ef97d, type: 3}
+      propertyPath: Priority
+      value: 54
+      objectReference: {fileID: 0}
+    - target: {fileID: 2647251845054768622, guid: 6cf994355fda8344fb02f09d2b7ef97d, type: 3}
+      propertyPath: m_Volume
+      value: 0.358
+      objectReference: {fileID: 0}
     - target: {fileID: 3015415331186305037, guid: 6cf994355fda8344fb02f09d2b7ef97d, type: 3}
       propertyPath: m_Radius
       value: 0.75
@@ -197935,6 +197943,11 @@ MonoBehaviour:
   _sfxVolume: 0.85
   _pausedBgmMultiplier: 0.45
   _bgmCrossfadeDuration: 1.6
+  _timeSlowBgmPitch: 0.65
+  _timeSlowBgmVolumeMultiplier: 0.6
+  _timeSlowSfxPitchMultiplier: 0.55
+  _timeSlowSfxVolumeMultiplier: 0.7
+  _timeSlowAudioFadeSpeed: 10
 --- !u!4 &715898173
 Transform:
   m_ObjectHideFlags: 0
@@ -368291,8 +368304,8 @@ MonoBehaviour:
   _bossReducedSpawnDuration: 10
   _minRadius: 6
   _maxRadius: 11
-  _minEnemy: 5
-  _maxEnemy: 18
+  _minEnemy: 2
+  _maxEnemy: 10
   _baseSpawnInterval: 2.3
   _maxSpawnAttempts: 12
   _navMeshSampleRadius: 0.5

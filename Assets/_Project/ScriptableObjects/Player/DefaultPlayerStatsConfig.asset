@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: DefaultPlayerStatsConfig
   m_EditorClassIdentifier: Assembly-CSharp::Swiping.Player.PlayerStatsConfigSO
   _pixelsPerUnit: 100
-  _baseMaxHP: 200
+  _baseMaxHP: 120
   _baseHPRegen: 5
   _baseArmor: 15
-  _baseMoveSpeedPx: 360
+  _baseMoveSpeedPx: 320
   _baseATK: 45
   _baseCritChance: 0.08
   _baseCritDamage: 1.6
