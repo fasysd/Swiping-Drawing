@@ -68,8 +68,7 @@ namespace Swiping.Enemies.Bosses
             }
 
             // Bước 2: Tách điều khiển vị trí/xoay khỏi NavMeshAgent để Rigidbody kiểm soát trên XZ
-            _navAgent.updatePosition = false;
-            _navAgent.updateRotation = false;
+            ConfigureBossNavAgent(_navAgent);
         }
 
         protected override void OnEnable()
@@ -97,10 +96,7 @@ namespace Swiping.Enemies.Bosses
         private void Update()
         {
             // Bước 1: Đồng bộ vị trí thực tế của Rigidbody vào NavMeshAgent
-            if (_navAgent.enabled && _navAgent.isOnNavMesh)
-            {
-                _navAgent.nextPosition = transform.position;
-            }
+            SyncNavAgentTransform(_navAgent);
 
             if (!IsCombatActive)
             {
@@ -181,7 +177,7 @@ namespace Swiping.Enemies.Bosses
             Vector3 directXZ = target.position - transform.position;
             directXZ.y = 0f;
 
-            Vector3 resolvedDir = ResolveMoveDirectionXZ(target.position, directXZ);
+            Vector3 resolvedDir = ResolveNavMeshMoveDirectionXZ(_navAgent, target.position, directXZ, ref _repathTimer, _repathInterval);
             if (resolvedDir.sqrMagnitude > 0.001f)
             {
                 _moveDirXZ = resolvedDir.normalized;
@@ -272,29 +268,14 @@ namespace Swiping.Enemies.Bosses
             }
         }
 
-        private Vector3 ResolveMoveDirectionXZ(Vector3 targetPosition, Vector3 directXZ)
+        public override void OnTeleported(Vector3 newPosXZ)
         {
-            if (_navAgent.enabled && _navAgent.isOnNavMesh)
+            base.OnTeleported(newPosXZ);
+            _repathTimer = 0f;
+            if (_navAgent != null && _navAgent.enabled)
             {
-                _repathTimer -= Time.deltaTime;
-                if (_repathTimer <= 0f)
-                {
-                    _repathTimer = Mathf.Max(0.05f, _repathInterval);
-                    _navAgent.SetDestination(targetPosition);
-                }
-
-                if (_navAgent.hasPath && !_navAgent.pathPending)
-                {
-                    Vector3 toSteering = _navAgent.steeringTarget - transform.position;
-                    toSteering.y = 0f;
-                    if (toSteering.sqrMagnitude > 0.001f)
-                    {
-                        return toSteering;
-                    }
-                }
+                _navAgent.Warp(newPosXZ);
             }
-
-            return directXZ.sqrMagnitude > 0.01f ? directXZ : Vector3.zero;
         }
 
         private void UpdateFacingLeftRight(float dirX)

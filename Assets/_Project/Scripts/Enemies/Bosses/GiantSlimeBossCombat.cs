@@ -66,8 +66,7 @@ namespace Swiping.Enemies.Bosses
             }
 
             // Bước 2: Tách điều khiển vị trí/xoay khỏi NavMeshAgent để giữ chuyển động nhảy tự chủ trên XZ
-            _navAgent.updatePosition = false;
-            _navAgent.updateRotation = false;
+            ConfigureBossNavAgent(_navAgent);
             _visualOriginLocalPos = _visualRoot.localPosition;
             if (_landingEffectTransform != null)
             {
@@ -113,10 +112,10 @@ namespace Swiping.Enemies.Bosses
 
         private void Update()
         {
-            // Bước 1: Đồng bộ vị trí thực tế của Rigidbody vào NavMeshAgent
-            if (_navAgent.enabled && _navAgent.isOnNavMesh)
+            // Bước 1: Đồng bộ vị trí thực tế của Rigidbody vào NavMeshAgent khi không ở trạng thái nhảy xuyên địa hình
+            if (_state != SlimeState.Jumping)
             {
-                _navAgent.nextPosition = transform.position;
+                SyncNavAgentTransform(_navAgent);
             }
 
             // Bước 2: Dừng xử lý nếu trận đấu đang tạm dừng hoặc Boss đã chết
@@ -316,6 +315,27 @@ namespace Swiping.Enemies.Bosses
                         _navAgent.Warp(transform.position);
                     }
                 }
+            }
+        }
+
+        public override void OnTeleported(Vector3 newPosXZ)
+        {
+            // Bước 1: Hủy trạng thái nhảy (nếu đang nhảy), khôi phục va chạm và Warp NavMeshAgent tới vị trí mới
+            RestoreNormalTerrainCollision();
+            ResetVisualHeight();
+            _state = SlimeState.IdleCooldown;
+            _cooldownTimer = Mathf.Max(0.2f, _jumpCooldown * 0.5f);
+            _enemyController.SetAttacking(false);
+            if (_animator != null)
+            {
+                _animator.SetBool(_isJumpingBoolName, false);
+            }
+
+            base.OnTeleported(newPosXZ);
+
+            if (_navAgent != null && _navAgent.enabled)
+            {
+                _navAgent.Warp(newPosXZ);
             }
         }
 

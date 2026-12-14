@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Swiping.Buffs;
 using Swiping.Core;
+using Swiping.Enemies.Bosses;
 using Swiping.Player;
 using UnityEngine;
 using UnityEngine.AI;
@@ -164,10 +165,11 @@ namespace Swiping.Enemies
                 _reducedSpawnTimer = Mathf.Max(0f, _reducedSpawnTimer - Time.deltaTime);
             }
 
-            // Bước 3: Dọn dẹp tham chiếu quái/Boss đã chết và thu hồi Monster đi ra khỏi phạm vi MaxRadius về Pool
+            // Bước 3: Dọn dẹp tham chiếu quái/Boss đã chết, thu hồi Monster ngoài MaxRadius và dịch chuyển Boss ngoài MaxRadius vào trong MinRadius
             PruneDeadOrDestroyedEnemies();
             PruneDeadOrDestroyedBosses();
             DespawnOutOfRangeEnemies();
+            TeleportOutOfRangeBosses();
 
             // Bước 4: Triệu hồi Boss đang chờ nếu vừa đạt mốc tiêu diệt Monster (kể cả khi Boss cũ còn sống)
             while (_pendingBossSpawns > 0)
@@ -395,24 +397,81 @@ namespace Swiping.Enemies
             }
         }
 
+        private void TeleportOutOfRangeBosses()
+        {
+            // Bước 1: Kiểm tra từng Boss đang sống, nếu khoảng cách XZ tới nhân vật > _maxRadius thì dịch chuyển vào trong _minRadius
+            if (_activeBosses.Count == 0 || _playerTransform == null)
+            {
+                return;
+            }
+
+            float maxRadiusSq = _maxRadius * _maxRadius;
+            float innerSafeRadius = Mathf.Min(1.5f, _minRadius * 0.35f);
+            Vector3 playerPosXZ = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
+
+            for (int i = 0; i < _activeBosses.Count; i++)
+            {
+                EnemyController boss = _activeBosses[i];
+                if (boss == null || boss.IsDead)
+                {
+                    continue;
+                }
+
+                Vector3 bossPosXZ = new Vector3(boss.transform.position.x, 0f, boss.transform.position.z);
+                if ((bossPosXZ - playerPosXZ).sqrMagnitude <= maxRadiusSq)
+                {
+                    continue;
+                }
+
+                // Bước 2: Tìm vị trí hợp lệ trên NavMesh nằm trong phạm vi [0, _minRadius] quanh nhân vật
+                if (!TryFindValidNavMeshPosition(innerSafeRadius, _minRadius, out Vector3 teleportPosXZ)
+                    && !TryFindValidNavMeshPosition(0f, _minRadius, out teleportPosXZ))
+                {
+                    continue;
+                }
+
+                if (boss.TryGetComponent<BossCombatBase>(out var bossCombat))
+                {
+                    bossCombat.OnTeleported(teleportPosXZ);
+                }
+                else
+                {
+                    boss.transform.position = teleportPosXZ;
+                    if (boss.TryGetComponent<NavMeshAgent>(out var agent) && agent.enabled)
+                    {
+                        agent.Warp(teleportPosXZ);
+                    }
+                }
+            }
+        }
+
         private bool TryFindValidSpawnPosition(out Vector3 validPosXZ)
         {
+            return TryFindValidNavMeshPosition(_minRadius, _maxRadius, out validPosXZ);
+        }
+
+        private bool TryFindValidNavMeshPosition(float minDistance, float maxDistance, out Vector3 validPosXZ)
+        {
             Vector3 playerPosXZ = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
+            float clampedMin = Mathf.Max(0f, minDistance);
+            float clampedMax = Mathf.Max(clampedMin, maxDistance);
+            float minDistSq = clampedMin * clampedMin;
+            float maxDistSq = clampedMax * clampedMax;
 
             for (int attempt = 0; attempt < _maxSpawnAttempts; attempt++)
             {
-                // Bước 1: Lấy ngẫu nhiên một điểm trong vành khuyên [minRadius, maxRadius] quanh Player trên mặt phẳng XZ
+                // Bước 1: Lấy ngẫu nhiên một điểm trong vành khuyên [minDistance, maxDistance] quanh Player trên mặt phẳng XZ
                 float angleRad = Random.Range(0f, Mathf.PI * 2f);
-                float radius = Random.Range(_minRadius, _maxRadius);
+                float radius = Random.Range(clampedMin, clampedMax);
                 Vector3 offsetXZ = new Vector3(Mathf.Cos(angleRad) * radius, 0f, Mathf.Sin(angleRad) * radius);
                 Vector3 candidatePosXZ = playerPosXZ + offsetXZ;
 
-                // Bước 2: Kiểm tra điểm ứng viên có nằm trên vùng đi được của NavMesh hay không (loại bỏ vùng Obstacle và Water)
+                // Bước 2: Kiểm tra điểm ứng viên có nằm trên vùng đi được của NavMesh và đúng khoảng bán kính yêu cầu hay không
                 if (NavMesh.SamplePosition(candidatePosXZ, out NavMeshHit hit, _navMeshSampleRadius, NavMesh.AllAreas))
                 {
                     Vector3 snappedPosXZ = new Vector3(hit.position.x, 0f, hit.position.z);
                     float distanceToPlayerSq = (snappedPosXZ - playerPosXZ).sqrMagnitude;
-                    if (distanceToPlayerSq >= _minRadius * _minRadius)
+                    if (distanceToPlayerSq >= minDistSq && distanceToPlayerSq <= maxDistSq)
                     {
                         validPosXZ = snappedPosXZ;
                         return true;
